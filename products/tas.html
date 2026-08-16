@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="KRISEVA TAS: a bid-side assistant for defence MSMEs on GeM and DefProc. What it does, its maturity, and a fictional walkthrough from discovery to approval brief.">
+    <title>KRISEVA TAS · Eureka 2026</title>
+    <link rel="stylesheet" href="../styles/tokens.css">
+    <link rel="stylesheet" href="../styles/hub.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#tas-product">Skip to TAS product page</a>
+    <header class="masthead">
+      <div class="wordmark" aria-label="KRISEVA TAS">
+        <img class="brand-logo" src="../assets/kriseva-logo.svg" alt="KRISEVA monogram" width="44" height="44">
+        <span>KRISEVA</span>
+        <strong>TAS</strong>
+      </div>
+      <p class="classification">EUREKA 2026 · TAS PRODUCT EVIDENCE</p>
+    </header>
+
+    <main id="tas-product" class="notes-page" tabindex="-1">
+      <section class="notes-hero" aria-labelledby="tas-title">
+        <p class="eyebrow">Defence procurement bidding</p>
+        <h1 id="tas-title">Tender Automation System</h1>
+        <p class="notes-lede">TAS is a bid-side assistant for defence MSMEs working GeM and DefProc tenders. It discovers relevant tenders, scores them, acquires and reads the documents, and hands a named human an approval brief. It never submits a bid on its own.</p>
+        <p class="evidence-reference">Maturity</p>
+        <p>Pre-pilot engineering build. Verified end to end against the live GeM portal in July 2026 as an internal technical verification, not customer traction.</p>
+        <a class="artifact-link notes-return" href="../index.html">Return to submission hub</a>
+      </section>
+
+      <section class="notes-section" aria-labelledby="tas-capabilities-title">
+        <p class="eyebrow">01 / Capabilities</p>
+        <h2 id="tas-capabilities-title">What is built, today, in the private repository.</h2>
+        <ul class="notes-list">
+          <li>Live GeM keyword discovery streamed over Server-Sent Events, into a human review queue. Nothing enters the pipeline unqueued.</li>
+          <li>Two-layer relevance scoring: a deterministic taxonomy match plus a multi-agent relevance engine with judge reconciliation.</li>
+          <li>Live document acquisition with an explicit fail-closed state: a document TAS cannot verify blocks the pipeline instead of entering it silently.</li>
+          <li>Clause-level extraction across PDF, DOCX, and XLSX tender documents, with local OCR fallback where a document is scanned or image-based.</li>
+          <li>Approval briefs that recommend BID, REVIEW, or SKIP with the evidence behind the recommendation. TAS never auto-submits.</li>
+          <li>A local model gateway routing to on-machine Ollama models (Gemma 3 4B for real-time work, Qwen 3.5 9B for batch work), with cloud fallback off by default.</li>
+          <li>Egress audit logging and encrypted credential storage.</li>
+        </ul>
+      </section>
+
+      <section class="notes-section" aria-labelledby="tas-verification-title">
+        <p class="eyebrow">02 / Verification</p>
+        <h2 id="tas-verification-title">One live run against the real portal.</h2>
+        <p>In July 2026, TAS ran end to end against the live GeM portal: 25 of 25 tenders processed through discovery, extraction, scoring, and persistence, with zero errors. This is an internal technical verification of the pipeline, not a claim of customer traction, a pilot, or a deployment. Separately, the audit chain underneath TAS has been verified over 628 rows under concurrency.</p>
+      </section>
+
+      <section class="notes-section" aria-labelledby="tas-walkthrough-title">
+        <p class="eyebrow">03 / Walkthrough, fictional persona</p>
+        <h2 id="tas-walkthrough-title">Discovery to approval brief, in six steps.</h2>
+        <p><strong>Fictional, for illustration only:</strong> Farhan Qureshi is a fictional bid-preparation officer at a fictional defence-electronics MSME. He is not a real person, and no tender, document, or company named below is real.</p>
+        <ol class="notes-flow">
+          <li>
+            <div>
+              <p><strong>Opens the discovery queue.</strong></p>
+              <p><strong>What he sees:</strong> live, keyword-matched GeM tenders streaming into a review queue, each marked pending.</p>
+              <p><strong>What he does:</strong> scans the queue and opens one tender to look closer.</p>
+              <p><strong>Why it matters:</strong> nothing is acted on until it is queued and opened by a human; discovery does not commit to anything by itself.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <p><strong>Reviews the relevance score.</strong></p>
+              <p><strong>What he sees:</strong> a two-layer score: a deterministic taxonomy match, plus a multi-agent relevance judgment with its reconciliation notes.</p>
+              <p><strong>What he does:</strong> reads why the tender scored the way it did, not just the number.</p>
+              <p><strong>Why it matters:</strong> the score is explainable from two independent methods, not one opaque model call.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <p><strong>Watches document acquisition run.</strong></p>
+              <p><strong>What he sees:</strong> the tender's documents fetched live from the portal, or an explicit fail-closed message where a document could not be verified.</p>
+              <p><strong>What he does:</strong> checks which documents came through clean and which were blocked.</p>
+              <p><strong>Why it matters:</strong> a document TAS cannot verify never enters review quietly; it stops and says so.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <p><strong>Reviews clause-level extraction.</strong></p>
+              <p><strong>What he sees:</strong> eligibility, technical, and commercial clauses pulled from the PDF, DOCX, and XLSX set, with OCR fallback noted wherever it was used.</p>
+              <p><strong>What he does:</strong> checks the flagged clauses against his own reading of the tender.</p>
+              <p><strong>Why it matters:</strong> extraction happens at clause level with a source location, not as a summary of the whole document.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <p><strong>Reads the approval brief.</strong></p>
+              <p><strong>What he sees:</strong> a recommendation of BID, REVIEW, or SKIP, with the evidence behind it laid out.</p>
+              <p><strong>What he does:</strong> this is the decision point. Nothing has been submitted anywhere yet.</p>
+              <p><strong>Why it matters:</strong> TAS recommends; it does not submit. The bid decision, and the bid itself, stay with a named human.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <p><strong>Checks the audit trail.</strong></p>
+              <p><strong>What he sees:</strong> an egress log entry and a credential-storage note confirming what left the machine and what stayed encrypted.</p>
+              <p><strong>What he does:</strong> satisfies himself the process is reconstructable before escalating internally.</p>
+              <p><strong>Why it matters:</strong> every step TAS takes is logged, so a later audit can reconstruct exactly what happened and why.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="notes-section" aria-labelledby="tas-artifacts-title">
+        <p class="eyebrow">04 / Artifacts</p>
+        <h2 id="tas-artifacts-title">Information architecture.</h2>
+        <p>The <a href="tas-wireframes.html">TAS wireframes</a> show the discovery-to-approval-brief screen flow in grayscale, independent of this page's copy.</p>
+      </section>
+
+      <section class="notes-section notes-verification" aria-labelledby="tas-boundary-title">
+        <p class="eyebrow">05 / Boundary</p>
+        <h2 id="tas-boundary-title">What this page does not claim.</h2>
+        <p>The TAS repository stays private while data-hygiene work completes: it contains live tender content that has not yet been cleared for public exposure. This page describes what is built and what one internal verification run showed.</p>
+        <p>No customer, pilot, deployment, or revenue claim is made for TAS anywhere on this hub.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Ayush Tiwary, founder · KRISEVA AI Private Limited</p>
+      <p><a target="_blank" href="https://ayushtiwary-ops.github.io/kriseva-attest/" rel="noopener">ATTEST live dossier</a> · <a target="_blank" href="https://github.com/ayushtiwary-ops/kriseva-attest" rel="noopener">ATTEST repository</a></p>
+    </footer>
+  </body>
+</html>

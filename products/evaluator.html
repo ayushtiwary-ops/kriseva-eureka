@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="KRISEVA Evaluator: a committee-assist system for tender evaluation. What it does, its maturity, and a fictional walkthrough from bidder package intake to signed memorandum.">
+    <title>KRISEVA Evaluator · Eureka 2026</title>
+    <link rel="stylesheet" href="../styles/tokens.css">
+    <link rel="stylesheet" href="../styles/hub.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#evaluator-product">Skip to Evaluator product page</a>
+    <header class="masthead">
+      <div class="wordmark" aria-label="KRISEVA Evaluator">
+        <img class="brand-logo" src="../assets/kriseva-logo.svg" alt="KRISEVA monogram" width="44" height="44">
+        <span>KRISEVA</span>
+        <strong>EVALUATOR</strong>
+      </div>
+      <p class="classification">EUREKA 2026 · EVALUATOR PRODUCT EVIDENCE</p>
+    </header>
+
+    <main id="evaluator-product" class="notes-page" tabindex="-1">
+      <section class="notes-hero" aria-labelledby="evaluator-title">
+        <p class="eyebrow">Tender evaluation committees</p>
+        <h1 id="evaluator-title">Evaluator</h1>
+        <p class="notes-lede">Evaluator is a committee-assist system for tender evaluation. It matches evidence against criteria three independent ways, converges on one of six evidence states, and routes every gap to a named human. The committee decides; Evaluator assists.</p>
+        <p class="evidence-reference">Maturity</p>
+        <p>Working end-to-end system on synthetic bidder data. Not yet used by a live committee.</p>
+        <a class="artifact-link notes-return" href="../index.html">Return to submission hub</a>
+      </section>
+
+      <section class="notes-section" aria-labelledby="evaluator-capabilities-title">
+        <p class="eyebrow">01 / Capabilities</p>
+        <h2 id="evaluator-capabilities-title">What is built, today, in the private repository.</h2>
+        <ul class="notes-list">
+          <li>Two-tier ingestion and OCR for bidder submission packages.</li>
+          <li>Three-path per-criterion evidence matching, deterministic rules, retrieval combining BGE-M3 and BM25, and a local LLM read, converging on one of six evidence states: VERIFIED, VERIFIED_WITH_QUALIFICATION, INSUFFICIENT, MISSING, REQUIRES_DEMONSTRATION, or FAILED.</li>
+          <li>INSUFFICIENT and MISSING evidence states route automatically to human review. Silent disqualification is architecturally blocked.</li>
+          <li>Committee-ASSIST, never committee-REPLACE: the committee decides, Evaluator assembles the evidence the decision rests on.</li>
+          <li>A hash-chained audit log (SHA-256) enforced by database triggers, with updates and deletes blocked, plus a chain-verification endpoint.</li>
+          <li>Risk detectors that are structurally barred from writing evidence themselves.</li>
+          <li>Signed recommendation memorandum generation, and prompt-injection guardrails on every model-assisted step.</li>
+          <li>63 deterministic synthetic bidder packages for demonstration and testing.</li>
+        </ul>
+      </section>
+
+      <section class="notes-section" aria-labelledby="evaluator-walkthrough-title">
+        <p class="eyebrow">02 / Walkthrough, fictional persona</p>
+        <h2 id="evaluator-walkthrough-title">Bidder package intake to signed memorandum, in six steps.</h2>
+        <p><strong>Fictional, for illustration only:</strong> Meera Kulkarni is a fictional member of a tender evaluation committee at a fictional public-sector undertaking. She is not a real person, and no bidder, committee, or organization named below is real.</p>
+        <ol class="notes-flow">
+          <li>
+            <div>
+              <p><strong>Loads a bidder package.</strong></p>
+              <p><strong>What she sees:</strong> one of 63 synthetic bidder packages, ingested through two-tier OCR.</p>
+              <p><strong>What she does:</strong> opens the package and confirms every page ingested cleanly.</p>
+              <p><strong>Why it matters:</strong> ingestion is its own checkable step, completed before any evaluation logic runs.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <p><strong>Watches per-criterion matching run.</strong></p>
+              <p><strong>What she sees:</strong> each criterion checked three independent ways (deterministic rule, BGE-M3 plus BM25 retrieval, local LLM read), converging on one of six evidence states.</p>
+              <p><strong>What she does:</strong> opens a criterion to see which of the three paths found what, and where they agreed or diverged.</p>
+              <p><strong>Why it matters:</strong> no single method decides alone; three independent checks converge into a state she can inspect, not a black-box score.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <p><strong>Meets INSUFFICIENT and MISSING.</strong></p>
+              <p><strong>What she sees:</strong> two criteria land in INSUFFICIENT and MISSING, both auto-routed into her review lane with the system's stated reason.</p>
+              <p><strong>What she does:</strong> reads the reason before touching anything else.</p>
+              <p><strong>Why it matters:</strong> silent disqualification is architecturally blocked; a bidder cannot be failed on a gap without a named human seeing it first.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <p><strong>Works the human-review lane.</strong></p>
+              <p><strong>What she sees:</strong> a review queue holding every INSUFFICIENT and MISSING item, each with its full evidence trail attached.</p>
+              <p><strong>What she does:</strong> makes the qualification call the system could not, VERIFIED_WITH_QUALIFICATION or FAILED, and records her reason.</p>
+              <p><strong>Why it matters:</strong> committee-ASSIST never committee-REPLACE; the six-state model is built so the software stops exactly where judgment has to start.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <p><strong>Checks the audit chain.</strong></p>
+              <p><strong>What she sees:</strong> her decision entered into the hash-chained audit log, SHA-256-linked to the entry before it, with a chain-verification endpoint confirming nothing upstream has changed.</p>
+              <p><strong>What she does:</strong> spot-checks that the database trigger blocks any attempt to update or delete a prior entry.</p>
+              <p><strong>Why it matters:</strong> a decision, once made, is tamper-evident, not merely logged.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <p><strong>Generates the signed memorandum.</strong></p>
+              <p><strong>What she sees:</strong> a recommendation memorandum assembled from the now-complete evidence record, including her own dispositions.</p>
+              <p><strong>What she does:</strong> reviews it and signs it as the committee's own output.</p>
+              <p><strong>Why it matters:</strong> the memorandum is the committee's signed decision, generated from evidence, not generated in place of the committee's decision.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="notes-section" aria-labelledby="evaluator-artifacts-title">
+        <p class="eyebrow">03 / Artifacts</p>
+        <h2 id="evaluator-artifacts-title">Information architecture.</h2>
+        <p>The <a href="evaluator-wireframes.html">Evaluator wireframes</a> show the intake-to-memorandum screen flow in grayscale, including the six-state evidence board and the human-review lane, independent of this page's copy.</p>
+      </section>
+
+      <section class="notes-section notes-verification" aria-labelledby="evaluator-boundary-title">
+        <p class="eyebrow">04 / Boundary</p>
+        <h2 id="evaluator-boundary-title">What this page does not claim.</h2>
+        <p>Everything shown for Evaluator on this hub runs on synthetic bidder data, not a real tender or a real bidder. Evaluator has not yet been used by a live evaluation committee.</p>
+        <p>No customer, pilot, deployment, or accuracy claim is made for Evaluator anywhere on this hub. Committee-ASSIST, never committee-REPLACE, is the operating contract, not a marketing line.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Ayush Tiwary, founder · KRISEVA AI Private Limited</p>
+      <p><a target="_blank" href="https://ayushtiwary-ops.github.io/kriseva-attest/" rel="noopener">ATTEST live dossier</a> · <a target="_blank" href="https://github.com/ayushtiwary-ops/kriseva-attest" rel="noopener">ATTEST repository</a></p>
+    </footer>
+  </body>
+</html>

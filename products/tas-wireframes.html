@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>KRISEVA TAS · wireframes</title>
+    <link rel="stylesheet" href="../styles/tokens.css">
+    <link rel="stylesheet" href="../styles/hub.css">
+    <style>
+      /*
+        Page-local wireframe idiom for the KRISEVA submission hub.
+        Mirrors the grayscale wireframe system used by the KRISEVA ATTEST hub.
+        Inlined (not imported) because that system's wireframe CSS is page-local to its own
+        repository. Token values below match that source system's grayscale palette exactly,
+        so this page renders correctly whether or not ../styles/tokens.css defines the same names.
+      */
+      :root {
+        --kriseva-paper: #ded6c9;
+        --kriseva-paper-raised: #f3ede0;
+        --kriseva-navy: #0a1f44;
+        --kriseva-ink: #0f0e0b;
+        --kriseva-brass: #a87229;
+
+        --wire-paper: #f4f4f1;
+        --wire-sheet: #ffffff;
+        --wire-ink: #111111;
+        --wire-muted: #5d5d5a;
+        --wire-rule: #20201f;
+        --wire-rule-soft: #b9b9b4;
+        --wire-fill: #e4e4df;
+        --wire-fill-dark: #272725;
+        --wire-flag: #9a2b1e;
+        --wire-flag-soft: #f1ded9;
+        --wire-caution: #7a5a12;
+        --wire-caution-soft: #f1e6cd;
+
+        --font-display: Georgia, 'Times New Roman', serif;
+        --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+        --text-body: 17px;
+        --text-small: 14px;
+        --rule: 1px;
+        --radius: 2px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--wire-paper);
+        color: var(--wire-ink);
+        font-family: var(--font-body);
+        font-size: var(--text-body);
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--wire-paper);
+        color: var(--wire-ink);
+        font-family: var(--font-body);
+        font-size: var(--text-body);
+        line-height: 1.5;
+        margin: 0;
+        min-width: 0;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px double var(--wire-ink);
+        outline-offset: 4px;
+      }
+
+      .skip-link {
+        background: var(--wire-ink);
+        color: var(--wire-sheet);
+        left: 1rem;
+        padding: 0.75rem 1rem;
+        position: fixed;
+        top: -5rem;
+        z-index: 10;
+      }
+
+      .skip-link:focus {
+        top: 1rem;
+      }
+
+      .board-header,
+      .product-nav,
+      .screen-index,
+      .wireframe-board,
+      .what-is-real,
+      .hub-links {
+        margin-inline: auto;
+        max-width: 1480px;
+        width: calc(100% - 48px);
+      }
+
+      .board-header {
+        border-bottom: var(--rule) solid var(--wire-rule);
+        display: grid;
+        gap: 2rem;
+        grid-template-columns: minmax(0, 2fr) minmax(19rem, 1fr);
+        padding: 3rem 0 2rem;
+      }
+
+      .product-brand {
+        align-items: center;
+        display: flex;
+        gap: 0.85rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .product-brand img {
+        display: block;
+        height: 40px;
+        width: 40px;
+      }
+
+      .product-brand .product-name {
+        font-family: var(--font-mono);
+        font-size: var(--text-small);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .classification,
+      .folio,
+      .panel-label,
+      .case-line,
+      .status-line,
+      .screen-contract dt {
+        font-family: var(--font-mono);
+        font-size: var(--text-small);
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .classification {
+        color: var(--wire-muted);
+        margin: 0 0 1rem;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1,
+      h2 {
+        font-family: var(--font-display);
+        font-weight: 400;
+        letter-spacing: -0.025em;
+      }
+
+      h1 {
+        font-size: clamp(2.1rem, 4.6vw, 4.4rem);
+        line-height: 0.98;
+        margin-bottom: 1.25rem;
+        max-width: 20ch;
+      }
+
+      .board-subtitle {
+        font-size: 1.2rem;
+        line-height: 1.55;
+        max-width: 46rem;
+      }
+
+      .board-boundary {
+        align-self: end;
+        border: var(--rule) solid var(--wire-rule);
+        padding: 1rem;
+      }
+
+      .board-boundary strong,
+      .board-boundary span {
+        display: block;
+      }
+
+      .board-boundary strong {
+        font-family: var(--font-mono);
+        font-size: 1rem;
+        letter-spacing: 0.03em;
+      }
+
+      .board-boundary span {
+        color: var(--wire-muted);
+        font-size: var(--text-small);
+        margin-top: 0.6rem;
+      }
+
+      .product-nav {
+        border-bottom: var(--rule) solid var(--wire-rule);
+        display: flex;
+        flex-wrap: wrap;
+        font-family: var(--font-mono);
+        font-size: var(--text-small);
+        gap: 0.4rem 1.5rem;
+        letter-spacing: 0.04em;
+        padding: 0.85rem 0;
+        text-transform: uppercase;
+      }
+
+      .product-nav a {
+        text-decoration: none;
+      }
+
+      .product-nav a:hover {
+        text-decoration: underline;
+      }
+
+      .product-nav [aria-current="page"] {
+        border-bottom: 2px solid var(--wire-ink);
+      }
+
+      .screen-index {
+        border-bottom: var(--rule) solid var(--wire-rule);
+        padding: 1.1rem 0;
+      }
+
+      .screen-index ol {
+        display: grid;
+        gap: 0;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .screen-index a {
+        border-left: var(--rule) solid var(--wire-rule-soft);
+        display: block;
+        font-size: var(--text-small);
+        min-height: 100%;
+        padding: 0.55rem 0.75rem;
+        text-decoration: none;
+      }
+
+      .screen-index li:last-child a {
+        border-right: var(--rule) solid var(--wire-rule-soft);
+      }
+
+      .wireframe-board {
+        display: grid;
+        gap: 3rem;
+        padding-block: 3rem 5rem;
+      }
+
+      .wireframe-sheet {
+        background: var(--wire-sheet);
+        border: var(--rule) solid var(--wire-rule);
+        min-width: 0;
+      }
+
+      .sheet-header {
+        border-bottom: var(--rule) solid var(--wire-rule);
+        display: grid;
+        gap: 2rem;
+        grid-template-columns: minmax(0, 1.1fr) minmax(30rem, 1.9fr);
+        padding: 2rem;
+      }
+
+      .folio {
+        color: var(--wire-muted);
+        margin-bottom: 2rem;
+      }
+
+      h2 {
+        font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+        line-height: 1;
+        margin-bottom: 0;
+        max-width: 18ch;
+      }
+
+      .screen-contract {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin: 0;
+      }
+
+      .contract-item {
+        border-left: var(--rule) solid var(--wire-rule-soft);
+        border-top: var(--rule) solid var(--wire-rule-soft);
+        min-width: 0;
+        padding: 0.9rem 1rem 1rem;
+      }
+
+      .contract-item:nth-child(-n + 2) {
+        border-top: 0;
+      }
+
+      .screen-contract dd {
+        line-height: 1.45;
+        margin: 0.45rem 0 0;
+        overflow-wrap: anywhere;
+      }
+
+      .frame-stage {
+        display: grid;
+        grid-template-columns: minmax(14rem, 0.75fr) minmax(0, 2.25fr);
+        min-height: 32rem;
+      }
+
+      .evidence-index {
+        border-right: var(--rule) solid var(--wire-rule);
+        padding: 1.5rem;
+      }
+
+      .case-line {
+        border-bottom: var(--rule) solid var(--wire-rule);
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+      }
+
+      .case-name {
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        line-height: 1.25;
+      }
+
+      .status-line {
+        border-top: var(--rule) solid var(--wire-rule-soft);
+        color: var(--wire-muted);
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+      }
+
+      .stage-body {
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        min-width: 0;
+      }
+
+      .stage-toolbar {
+        align-items: center;
+        border-bottom: var(--rule) solid var(--wire-rule);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: space-between;
+        padding: 1.1rem 1.5rem;
+      }
+
+      .toolbar-status {
+        align-items: center;
+        display: flex;
+        gap: 0.6rem;
+      }
+
+      .marker {
+        background: var(--wire-fill-dark);
+        color: var(--wire-sheet);
+        font-family: var(--font-mono);
+        font-size: var(--text-small);
+        font-weight: 700;
+        padding: 0.45rem 0.6rem;
+      }
+
+      .marker-note {
+        color: var(--wire-muted);
+        font-family: var(--font-mono);
+        font-size: var(--text-small);
+        letter-spacing: 0.03em;
+      }
+
+      .stage-action {
+        background: var(--wire-sheet);
+        border: var(--rule) solid var(--wire-rule);
+        border-radius: 0;
+        color: var(--wire-ink);
+        font: 700 var(--text-small)/1.2 var(--font-mono);
+        min-height: 44px;
+        padding: 0.75rem 0.9rem;
+        text-transform: uppercase;
+      }
+
+      .evidence-spread {
+        display: grid;
+        gap: 0;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .evidence-panel {
+        border-bottom: var(--rule) solid var(--wire-rule-soft);
+        min-width: 0;
+        padding: 1.5rem;
+      }
+
+      .evidence-panel:nth-child(odd) {
+        border-right: var(--rule) solid var(--wire-rule-soft);
+      }
+
+      .panel-label {
+        color: var(--wire-muted);
+        margin-bottom: 1.3rem;
+      }
+
+      .evidence-panel h3 {
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        font-weight: 400;
+        line-height: 1.2;
+        margin-bottom: 0.7rem;
+      }
+
+      .panel-body {
+        line-height: 1.45;
+        margin-bottom: 1rem;
+      }
+
+      .panel-meta {
+        border-top: var(--rule) solid var(--wire-rule);
+        font-family: var(--font-mono);
+        font-size: var(--text-small);
+        line-height: 1.45;
+        margin: 0;
+        overflow-wrap: anywhere;
+      padding-top: 0.65rem;
+      }
+
+      .evidence-panel--flag {
+        background: var(--wire-flag-soft);
+      }
+
+      .evidence-panel--flag h3 {
+        color: var(--wire-flag);
+      }
+
+      .evidence-panel--flag .panel-meta {
+        border-top-color: var(--wire-flag);
+      }
+
+      .state-word {
+        font-family: var(--font-mono);
+        font-weight: 700;
+      }
+
+      .state-word--flag {
+        color: var(--wire-flag);
+      }
+
+      .stage-notice {
+        background: var(--wire-fill);
+        border-top: var(--rule) solid var(--wire-rule);
+        font-size: var(--text-small);
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem 1.5rem;
+      }
+
+      .stage-notice strong {
+        font-family: var(--font-mono);
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      .what-is-real {
+        border-bottom: 0;
+        border-top: var(--rule) solid var(--wire-rule);
+        padding-block: 3rem 4rem;
+      }
+
+      .what-is-real h2 {
+        font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+        margin-bottom: 1.5rem;
+        max-width: none;
+      }
+
+      .what-is-real ul {
+        display: grid;
+        gap: 0.9rem;
+        margin: 0;
+        max-width: 60rem;
+        padding-left: 1.3rem;
+      }
+
+      .what-is-real li {
+        line-height: 1.55;
+      }
+
+      .hub-links {
+        border-top: var(--rule) solid var(--wire-rule);
+        color: var(--wire-ink);
+        display: block;
+        font-family: var(--font-mono);
+        font-size: var(--text-small);
+        letter-spacing: 0.03em;
+        min-height: 0;
+        padding-block: 1.5rem 3rem;
+        text-transform: uppercase;
+      }
+
+      .hub-links a {
+        text-decoration: none;
+      }
+
+      .hub-links a:hover {
+        text-decoration: underline;
+      }
+
+      .hub-links .sep {
+        color: var(--wire-rule-soft);
+        padding: 0 0.6rem;
+      }
+
+      @media (max-width: 900px) {
+        .board-header,
+        .sheet-header,
+        .frame-stage {
+          grid-template-columns: 1fr;
+        }
+
+        .screen-index ol {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .sheet-header {
+          gap: 1.25rem;
+        }
+
+        .folio {
+          margin-bottom: 1.25rem;
+        }
+
+        .evidence-index {
+          border-bottom: var(--rule) solid var(--wire-rule);
+          border-right: 0;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .board-header,
+        .product-nav,
+        .screen-index,
+        .wireframe-board,
+        .what-is-real,
+        .hub-links {
+          width: calc(100% - 24px);
+        }
+
+        .board-header {
+          padding-top: 2.25rem;
+        }
+
+        h1 {
+          font-size: 2.15rem;
+        }
+
+        h2 {
+          font-size: 1.85rem;
+        }
+
+        .screen-index ol,
+        .screen-contract,
+        .evidence-spread {
+          grid-template-columns: 1fr;
+        }
+
+        .screen-index a,
+        .screen-index li:last-child a,
+        .contract-item,
+        .contract-item:nth-child(-n + 2),
+        .evidence-panel,
+        .evidence-panel:nth-child(odd) {
+          border-left: 0;
+          border-right: 0;
+          border-top: var(--rule) solid var(--wire-rule-soft);
+        }
+
+        .screen-index li:first-child a,
+        .contract-item:first-child {
+          border-top: 0;
+        }
+
+        .sheet-header,
+        .evidence-index,
+        .evidence-panel {
+          padding: 1.2rem;
+        }
+
+        .stage-toolbar {
+          align-items: stretch;
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+
+        .stage-action {
+          text-align: left;
+          width: 100%;
+        }
+
+        .panel-label {
+          margin-bottom: 1rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      @media print {
+        @page {
+          margin: 12mm;
+          size: A3 landscape;
+        }
+
+        .skip-link,
+        .product-nav,
+        .screen-index {
+          display: none;
+        }
+
+        .board-header,
+        .wireframe-board,
+        .what-is-real,
+        .hub-links {
+          max-width: none;
+          width: 100%;
+        }
+
+        .wireframe-sheet {
+          break-after: page;
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#wireframe-board">Skip to wireframe board</a>
+    <header class="board-header">
+      <div>
+        <p class="classification">Illustrative wireframes · synthetic data · 16 August 2026</p>
+        <div class="product-brand">
+          <img src="../assets/kriseva-logo.svg" alt="KRISEVA monogram" width="40" height="40">
+          <span class="product-name">Kriseva TAS</span>
+        </div>
+        <h1>TAS wireframes: Tender Automation System</h1>
+        <p class="board-subtitle">Five low-fidelity screens across the discovery-to-brief pipeline that a bidder's operator uses on the GeM procurement portal. Every tender, bidder, and score shown below is invented for illustration.</p>
+      </div>
+      <aside class="board-boundary" aria-label="Wireframe boundary">
+        <strong>ILLUSTRATIVE WIREFRAMES. ALL DATA SYNTHETIC.</strong>
+        <span>These boxes describe screens whose underlying capability lives in a private repository. This page is not the product and carries no live tender data.</span>
+      </aside>
+    </header>
+    <nav class="product-nav" aria-label="Hub navigation">
+      <a href="../index.html">Hub home</a>
+      <a href="tas.html">TAS product page</a>
+      <a href="evaluator.html">Evaluator product page</a>
+      <a href="tas-wireframes.html" aria-current="page">TAS wireframes</a>
+      <a href="evaluator-wireframes.html">Evaluator wireframes</a>
+    </nav>
+    <nav class="screen-index" aria-label="Wireframe screen index">
+      <ol>
+        <li><a href="#discovery-stream">01 · Discovery stream</a></li>
+        <li><a href="#acquisition-bundle">02 · Acquisition and bundle view</a></li>
+        <li><a href="#approval-brief">03 · Approval brief</a></li>
+        <li><a href="#compliance-extraction">04 · Compliance extraction</a></li>
+        <li><a href="#model-gateway">05 · Local model gateway panel</a></li>
+      </ol>
+    </nav>
+    <main class="wireframe-board" id="wireframe-board" tabindex="-1">
+
+      <article class="wireframe-sheet" id="discovery-stream" aria-labelledby="discovery-stream-title" tabindex="-1">
+        <header class="sheet-header">
+          <div>
+            <p class="folio">Screen 01 / 05</p>
+            <h2 id="discovery-stream-title">Discovery stream</h2>
+          </div>
+          <dl class="screen-contract">
+            <div class="contract-item">
+              <dt>Task</dt>
+              <dd>Stream live GeM keyword-scan results as they arrive and route borderline matches to a review queue instead of silently including or dropping them.</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Primary action</dt>
+              <dd>Send a borderline match to the review queue</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Error / empty state</dt>
+              <dd>If the scan stream disconnects, freeze the last received row and show RECONNECTING; never fabricate a new result to fill the gap.</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Mobile collapse</dt>
+              <dd>Collapse the relevance score into the result row title; keep the review-queue count pinned above the fold.</dd>
+            </div>
+          </dl>
+        </header>
+        <div class="frame-stage">
+          <aside class="evidence-index" aria-label="Scan context">
+            <p class="case-line">SYNTHETIC DEMO DATA</p>
+            <p class="case-name">Keyword set: "industrial compressor," "modular site cabin"</p>
+            <p>GeM live portal · fictional example run</p>
+            <p class="status-line">ILLUSTRATIVE WIREFRAME · NOT LIVE DATA · NO BID IS EVER AUTO-SUBMITTED</p>
+          </aside>
+          <div class="stage-body">
+            <div class="stage-toolbar">
+              <div class="toolbar-status">
+                <span class="marker">LIVE SCAN</span>
+                <span class="marker-note">SSE connected</span>
+              </div>
+              <button class="stage-action" type="button">Send to review queue</button>
+            </div>
+            <div class="evidence-spread">
+              <section class="evidence-panel">
+                <p class="panel-label">Result 001</p>
+                <h3>Tender FIC-2026-014</h3>
+                <p class="panel-body">Relevance 0.93 · <span class="state-word">AUTO-MATCHED</span></p>
+                <p class="panel-meta">LAYER 1 / deterministic keyword taxonomy hit</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Result 002</p>
+                <h3>Tender FIC-2026-021</h3>
+                <p class="panel-body">Relevance 0.61 · <span class="state-word">BORDERLINE</span></p>
+                <p class="panel-meta">LAYER 2 / judge reconciliation pending</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Result 003</p>
+                <h3>Tender FIC-2026-033</h3>
+                <p class="panel-body">Relevance 0.28 · AUTO-REJECTED</p>
+                <p class="panel-meta">below match threshold, not shown to operator</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Review queue</p>
+                <h3>3 borderline matches waiting</h3>
+                <p class="panel-body">Oldest item age 00:02:14</p>
+                <p class="panel-meta">QUEUE / operator decides include or discard</p>
+              </section>
+            </div>
+            <p class="stage-notice"><strong>Real system:</strong> results stream to this view over Server-Sent Events from <code>scan_keyword.py</code>. Scoring runs in two layers: a deterministic keyword taxonomy first, then a multi-agent scoring pass with a judge step that reconciles disagreement before a result is marked borderline or auto-matched.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="wireframe-sheet" id="acquisition-bundle" aria-labelledby="acquisition-bundle-title" tabindex="-1">
+        <header class="sheet-header">
+          <div>
+            <p class="folio">Screen 02 / 05</p>
+            <h2 id="acquisition-bundle-title">Acquisition and bundle view</h2>
+          </div>
+          <dl class="screen-contract">
+            <div class="contract-item">
+              <dt>Task</dt>
+              <dd>Show every document fetched from the portal for one tender bundle, each with its own verification state, including honest failure when nothing can be verified.</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Primary action</dt>
+              <dd>Retry acquisition for an unverified document</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Error / empty state</dt>
+              <dd>FAILED_NO_VERIFIED_DOCS is a legitimate terminal state, not a bug. The bundle does not advance to compliance extraction until at least one document verifies.</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Mobile collapse</dt>
+              <dd>Stack document rows; keep the verification-state chip beside the filename at every width.</dd>
+            </div>
+          </dl>
+        </header>
+        <div class="frame-stage">
+          <aside class="evidence-index" aria-label="Bundle context">
+            <p class="case-line">SYNTHETIC DEMO DATA</p>
+            <p class="case-name">Tender FIC-2026-014</p>
+            <p>Bidder-side portal bundle · Meghdoot Instruments (fictional)</p>
+            <p class="status-line">ILLUSTRATIVE WIREFRAME · NOT LIVE DATA · NO BID IS EVER AUTO-SUBMITTED</p>
+          </aside>
+          <div class="stage-body">
+            <div class="stage-toolbar">
+              <span class="marker">ACQUISITION</span>
+              <button class="stage-action" type="button">Retry unverified document</button>
+            </div>
+            <div class="evidence-spread">
+              <section class="evidence-panel">
+                <p class="panel-label">Document 01</p>
+                <h3>NIT_document.pdf</h3>
+                <p class="panel-body"><span class="state-word">VERIFIED</span></p>
+                <p class="panel-meta">checksum matched portal manifest</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Document 02</p>
+                <h3>BOQ_annexure.xlsx</h3>
+                <p class="panel-body"><span class="state-word">VERIFIED</span></p>
+                <p class="panel-meta">checksum matched portal manifest</p>
+              </section>
+              <section class="evidence-panel evidence-panel--flag">
+                <p class="panel-label">Document 03</p>
+                <h3>corrigendum_02.pdf</h3>
+                <p class="panel-body"><span class="state-word state-word--flag">FAILED_NO_VERIFIED_DOCS</span></p>
+                <p class="panel-meta">portal checksum unavailable, download abandoned, nothing fabricated in its place</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Bundle status</p>
+                <h3>2 of 3 documents verified</h3>
+                <p class="panel-body">Compliance extraction unblocked on the verified subset only</p>
+                <p class="panel-meta">BUNDLE / FIC-2026-014-bundle-01</p>
+              </section>
+            </div>
+            <p class="stage-notice"><strong>Real system:</strong> <code>live_acquisition_runner.py</code> fetches documents from the live GeM portal and checksums each one against the portal manifest. When a document cannot be verified, the runner refuses to fabricate a placeholder and returns the explicit failed state shown above instead.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="wireframe-sheet" id="approval-brief" aria-labelledby="approval-brief-title" tabindex="-1">
+        <header class="sheet-header">
+          <div>
+            <p class="folio">Screen 03 / 05</p>
+            <h2 id="approval-brief-title">Approval brief</h2>
+          </div>
+          <dl class="screen-contract">
+            <div class="contract-item">
+              <dt>Task</dt>
+              <dd>Present a BID / REVIEW / SKIP recommendation with evidence excerpts and clause citations for one human to approve before anything is submitted.</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Primary action</dt>
+              <dd>Route the brief to the human approver</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Error / empty state</dt>
+              <dd>If clause evidence is missing for a required field, the brief shows REVIEW, not BID, and names the missing clause.</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Mobile collapse</dt>
+              <dd>Keep the recommendation chip and approval action pinned above the scrolling evidence excerpts.</dd>
+            </div>
+          </dl>
+        </header>
+        <div class="frame-stage">
+          <aside class="evidence-index" aria-label="Brief context">
+            <p class="case-line">SYNTHETIC DEMO DATA</p>
+            <p class="case-name">Tender FIC-2026-014</p>
+            <p>Approval brief draft v1 · Meghdoot Instruments (fictional)</p>
+            <p class="status-line">ILLUSTRATIVE WIREFRAME · NOT LIVE DATA · NO BID IS EVER AUTO-SUBMITTED</p>
+          </aside>
+          <div class="stage-body">
+            <div class="stage-toolbar">
+              <span class="marker">BRIEF</span>
+              <button class="stage-action" type="button">Send to human approver</button>
+            </div>
+            <div class="evidence-spread">
+              <section class="evidence-panel">
+                <p class="panel-label">Recommendation</p>
+                <h3>BID</h3>
+                <p class="panel-body">Eligibility and turnover clauses satisfied on current evidence</p>
+                <p class="panel-meta">RECOMMENDATION / not a submission</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Evidence excerpt</p>
+                <h3>Minimum turnover clause</h3>
+                <p class="panel-body">Bidder's average annual turnover figure exceeds the stated threshold (fictional figures, illustrative clause)</p>
+                <p class="panel-meta">CLAUSE 4.2 · PAGE 3</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Evidence excerpt</p>
+                <h3>MSE exemption clause</h3>
+                <p class="panel-body">Udyam registration on file supports the claimed exemption (fictional registration, illustrative clause)</p>
+                <p class="panel-meta">CLAUSE 6.1 · PAGE 5</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Human decision</p>
+                <h3>Pending operator review</h3>
+                <p class="panel-body">Brief does not submit itself; submission is a separate, human-triggered action</p>
+                <p class="panel-meta">STATUS / AWAITING APPROVAL</p>
+              </section>
+            </div>
+            <p class="stage-notice"><strong>Real system:</strong> <code>approval_brief_generator.py</code> assembles the recommendation and its clause citations. It recommends BID, REVIEW, or SKIP; it never submits a bid on the portal. Submission stays a separate, human-triggered action outside this brief.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="wireframe-sheet" id="compliance-extraction" aria-labelledby="compliance-extraction-title" tabindex="-1">
+        <header class="sheet-header">
+          <div>
+            <p class="folio">Screen 04 / 05</p>
+            <h2 id="compliance-extraction-title">Compliance extraction</h2>
+          </div>
+          <dl class="screen-contract">
+            <div class="contract-item">
+              <dt>Task</dt>
+              <dd>Extract a clause-level requirements table from tender documents, with every row traceable to a source page.</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Primary action</dt>
+              <dd>Open the source page for a requirement row</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Error / empty state</dt>
+              <dd>If native text extraction fails on a scanned page, fall back to local OCR and flag the row LOW_CONFIDENCE_OCR rather than accepting it silently.</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Mobile collapse</dt>
+              <dd>Turn the requirements table into stacked cards; keep the source-page reference beside each requirement.</dd>
+            </div>
+          </dl>
+        </header>
+        <div class="frame-stage">
+          <aside class="evidence-index" aria-label="Extraction context">
+            <p class="case-line">SYNTHETIC DEMO DATA</p>
+            <p class="case-name">Tender FIC-2026-014</p>
+            <p>Compliance extraction pass 1</p>
+            <p class="status-line">ILLUSTRATIVE WIREFRAME · NOT LIVE DATA · NO BID IS EVER AUTO-SUBMITTED</p>
+          </aside>
+          <div class="stage-body">
+            <div class="stage-toolbar">
+              <span class="marker">EXTRACTION</span>
+              <button class="stage-action" type="button">Open source page</button>
+            </div>
+            <div class="evidence-spread">
+              <section class="evidence-panel">
+                <p class="panel-label">Requirement 01</p>
+                <h3>Minimum turnover threshold</h3>
+                <p class="panel-body">Extracted from native document text</p>
+                <p class="panel-meta">CLAUSE 4.2 · PAGE 3</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Requirement 02</p>
+                <h3>MSE / Udyam exemption</h3>
+                <p class="panel-body">Extracted from native document text</p>
+                <p class="panel-meta">CLAUSE 6.1 · PAGE 5</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Requirement 03</p>
+                <h3>Past performance certificate</h3>
+                <p class="panel-body"><span class="state-word">LOW_CONFIDENCE_OCR</span> · scanned annexure, local OCR fallback used</p>
+                <p class="panel-meta">CLAUSE 8.4 · PAGE 7</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Requirement 04</p>
+                <h3>Delivery timeline</h3>
+                <p class="panel-body">Extracted from native document text</p>
+                <p class="panel-meta">CLAUSE 3.1 · PAGE 2</p>
+              </section>
+            </div>
+            <p class="stage-notice"><strong>Real system:</strong> <code>tender_schema_extractor.py</code> and <code>compliance_extractor.py</code> parse native document text first. When a page is a scanned image, a local OCR fallback runs instead of skipping the clause, and every row keeps its source-page reference.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="wireframe-sheet" id="model-gateway" aria-labelledby="model-gateway-title" tabindex="-1">
+        <header class="sheet-header">
+          <div>
+            <p class="folio">Screen 05 / 05</p>
+            <h2 id="model-gateway-title">Local model gateway panel</h2>
+          </div>
+          <dl class="screen-contract">
+            <div class="contract-item">
+              <dt>Task</dt>
+              <dd>Show which model handles a request, real-time or batch, and confirm that cloud fallback is off by default.</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Primary action</dt>
+              <dd>Toggle cloud fallback (requires explicit operator confirmation)</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Error / empty state</dt>
+              <dd>If a local model is unreachable, the gateway queues the request; it does not silently reroute to a cloud model.</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Mobile collapse</dt>
+              <dd>Stack the two model cards vertically; keep the cloud-fallback toggle state visible without scrolling.</dd>
+            </div>
+          </dl>
+        </header>
+        <div class="frame-stage">
+          <aside class="evidence-index" aria-label="Gateway context">
+            <p class="case-line">SYNTHETIC DEMO DATA</p>
+            <p class="case-name">Gateway status</p>
+            <p>Local-first routing active</p>
+            <p class="status-line">ILLUSTRATIVE WIREFRAME · NOT LIVE DATA · NO BID IS EVER AUTO-SUBMITTED</p>
+          </aside>
+          <div class="stage-body">
+            <div class="stage-toolbar">
+              <span class="marker">GATEWAY</span>
+              <button class="stage-action" type="button">View routing log</button>
+            </div>
+            <div class="evidence-spread">
+              <section class="evidence-panel">
+                <p class="panel-label">Real-time route</p>
+                <h3>Gemma 3 4B</h3>
+                <p class="panel-body">Local, served through Ollama · interactive scoring and chat</p>
+                <p class="panel-meta">ROUTE / real-time</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Batch route</p>
+                <h3>Qwen 3.5 9B</h3>
+                <p class="panel-body">Local, served through Ollama · overnight bundle scoring</p>
+                <p class="panel-meta">ROUTE / batch</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Cloud fallback</p>
+                <h3>OFF by default</h3>
+                <p class="panel-body">Requires an explicit operator toggle and confirmation before any request leaves the local host</p>
+                <p class="panel-meta">FALLBACK / disabled</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Routing log sample</p>
+                <h3>128 requests today (fictional count)</h3>
+                <p class="panel-body">0 sent to cloud</p>
+                <p class="panel-meta">LOG / illustrative sample only</p>
+              </section>
+            </div>
+            <p class="stage-notice"><strong>Real system:</strong> <code>services/llm/gateway.py</code> routes real-time scoring to a local Gemma 3 4B model and batch scoring to a local Qwen 3.5 9B model, both served through Ollama. Cloud fallback exists in the gateway but stays off until an operator turns it on.</p>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <section class="what-is-real" aria-labelledby="what-is-real-title">
+      <h2 id="what-is-real-title">What is real</h2>
+      <ul>
+        <li>These five screens are wireframes. No production interface exists yet at these exact layouts; the boxes describe intended screens, not screenshots of a shipped product.</li>
+        <li>The underlying capabilities shown here (GeM keyword scanning, document acquisition with checksum verification, approval brief generation, clause-level compliance extraction, and local model routing) exist as working code in a private repository, not in this public hub.</li>
+        <li>TAS is a pre-pilot engineering build. It was verified end to end against the live GeM portal in July 2026 as an internal technical verification, not as evidence of customer traction.</li>
+        <li>No department, board, or company has adopted TAS, and none is implied here. Every tender reference, bidder name, score, and clause quoted on this page is invented for illustration.</li>
+        <li>The system recommends BID, REVIEW, or SKIP. It does not submit a bid on the portal; that action stays with a human operator.</li>
+        <li>Local-first model routing (Gemma and Qwen served through Ollama) is real, and cloud fallback exists but stays off by default; neither claim implies a specific customer, deployment scale, or cost figure.</li>
+      </ul>
+    </section>
+
+    <footer class="hub-links">
+      <a href="../index.html">Back to hub</a><span class="sep">/</span><a href="tas.html">TAS product page</a><span class="sep">/</span><a href="evaluator.html">Evaluator product page</a><span class="sep">/</span><a href="evaluator-wireframes.html">Evaluator wireframes</a>
+    </footer>
+  </body>
+</html>

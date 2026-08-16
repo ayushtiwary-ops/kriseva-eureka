@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Eleven-slide company deck for the Eureka 2026 submission: evidence-first software for high-stakes institutional decisions.">
+    <title>KRISEVA &middot; Eureka 2026 deck</title>
+    <style>
+      /* ---------------------------------------------------------------
+         Tokens (mirrored from the KRISEVA ATTEST hub design system)
+         Inlined because this deck must render standalone.
+         ------------------------------------------------------------- */
+      :root {
+        --kriseva-paper: #ded6c9;
+        --kriseva-paper-raised: #f3ede0;
+        --kriseva-navy: #0a1f44;
+        --kriseva-ink: #0f0e0b;
+        --kriseva-brass: #a87229;
+
+        --wire-paper: #f4f4f1;
+        --wire-sheet: #ffffff;
+        --wire-ink: #111111;
+        --wire-muted: #5d5d5a;
+        --wire-rule: #20201f;
+        --wire-rule-soft: #b9b9b4;
+        --wire-fill: #e4e4df;
+        --wire-fill-dark: #272725;
+
+        --font-display: Georgia, 'Times New Roman', serif;
+        --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+        --text-body: 17px;
+        --text-small: 14px;
+        --rule: 1px;
+        --radius: 2px;
+
+        --rule-soft: rgba(10, 31, 68, 0.42);
+        color-scheme: light;
+      }
+
+      /* ---------------------------------------------------------------
+         Reset and base
+         ------------------------------------------------------------- */
+      * { box-sizing: border-box; }
+
+      html {
+        scroll-snap-type: y mandatory;
+        scroll-behavior: smooth;
+        background: var(--kriseva-paper);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      body {
+        margin: 0;
+        min-width: 300px;
+        background: var(--kriseva-paper);
+        color: var(--kriseva-navy);
+        font-family: var(--font-body);
+        font-size: var(--text-body);
+        line-height: 1.55;
+      }
+
+      h1, h2, p, ul, ol, li, figure { margin: 0; padding: 0; }
+      ul, ol { list-style: none; }
+      img { max-width: 100%; display: block; }
+
+      a { color: inherit; text-decoration: none; }
+      a:focus-visible,
+      [tabindex="-1"]:focus-visible {
+        outline: 3px solid var(--kriseva-brass);
+        outline-offset: 4px;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .skip-link {
+        position: absolute;
+        z-index: 30;
+        top: 8px;
+        left: -9999px;
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        padding: 8px 14px;
+        border: 1px solid var(--kriseva-navy);
+        background: var(--kriseva-paper-raised);
+        color: var(--kriseva-navy);
+        font-family: var(--font-mono);
+        font-weight: 700;
+      }
+      .skip-link:focus { left: 12px; }
+
+      /* ---------------------------------------------------------------
+         Deck chrome: nav dots, print note, brand mark, slide number
+         ------------------------------------------------------------- */
+      .deck { counter-reset: slide; }
+
+      .print-note {
+        position: fixed;
+        z-index: 25;
+        right: 50px;
+        top: clamp(18px, 3.6vw, 36px);
+        padding: 8px 12px;
+        border: 1px solid var(--kriseva-navy);
+        border-radius: 999px;
+        background: var(--kriseva-paper-raised);
+        color: var(--kriseva-navy);
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        box-shadow: 0 2px 10px rgba(10, 31, 68, 0.18);
+      }
+
+      .deck-nav {
+        position: fixed;
+        z-index: 25;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .deck-nav a {
+        display: block;
+        width: 9px;
+        height: 9px;
+        border: 1px solid var(--kriseva-navy);
+        border-radius: 50%;
+        background: transparent;
+        transition: background 120ms ease, transform 120ms ease;
+      }
+      .deck-nav a:hover,
+      .deck-nav a:focus-visible {
+        background: var(--kriseva-brass);
+        border-color: var(--kriseva-brass);
+        transform: scale(1.25);
+      }
+
+      .brand-wordmark {
+        position: absolute;
+        top: clamp(18px, 3.6vw, 36px);
+        left: clamp(18px, 3.6vw, 40px);
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-family: var(--font-mono);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .brand-wordmark span { font-size: 12.5px; font-weight: 700; }
+      .brand-wordmark strong {
+        padding-left: 9px;
+        border-left: 1px solid var(--kriseva-brass);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+      }
+      .slide-cover .brand-wordmark { color: var(--kriseva-paper-raised); }
+      .slide-cover .brand-wordmark strong { border-left-color: var(--kriseva-brass); }
+
+      .slide-number {
+        position: absolute;
+        bottom: clamp(18px, 3.6vw, 36px);
+        right: clamp(18px, 3.6vw, 40px);
+        z-index: 2;
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        color: var(--kriseva-navy);
+      }
+      .slide-number::before {
+        counter-increment: slide;
+        content: counter(slide, decimal-leading-zero) " / 11";
+      }
+      .slide-cover .slide-number { color: var(--kriseva-paper-raised); }
+
+      /* ---------------------------------------------------------------
+         Slide base
+         ------------------------------------------------------------- */
+      .slide {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        padding: clamp(96px, 12vw, 140px) clamp(28px, 6vw, 64px) clamp(64px, 8vw, 96px);
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        border-bottom: var(--rule) solid var(--rule-soft);
+      }
+      .slide:last-of-type { border-bottom: 0; }
+
+      .slide-inner {
+        width: 100%;
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+
+      .eyebrow {
+        margin: 0 0 14px;
+        color: var(--kriseva-navy);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .slide h2 {
+        max-width: 920px;
+        color: var(--kriseva-navy);
+        font-family: var(--font-display);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1.04;
+        font-size: clamp(32px, 4.6vw, 60px);
+      }
+
+      .lede {
+        max-width: 720px;
+        margin-top: 24px;
+        color: var(--kriseva-navy);
+        font-size: clamp(18px, 1.7vw, 21px);
+        line-height: 1.55;
+      }
+
+      /* ---------------------------------------------------------------
+         Maturity callout (slides: TAS, Evaluator, ATTEST)
+         ------------------------------------------------------------- */
+      .maturity-note {
+        max-width: 640px;
+        margin-top: 22px;
+        padding: 14px 18px;
+        border-left: 4px solid var(--kriseva-brass);
+        background: var(--kriseva-paper-raised);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        line-height: 1.65;
+        color: var(--kriseva-navy);
+      }
+      .maturity-tag {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      /* ---------------------------------------------------------------
+         Numbered lists (substrate properties, TAS capabilities)
+         ------------------------------------------------------------- */
+      .numbered-list {
+        margin-top: 30px;
+        counter-reset: item;
+        border-top: var(--rule) solid var(--kriseva-navy);
+      }
+      .numbered-list li {
+        counter-increment: item;
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr);
+        gap: 18px;
+        padding: 16px 0;
+        border-bottom: var(--rule) solid var(--rule-soft);
+        align-items: baseline;
+      }
+      .numbered-list li::before {
+        content: counter(item, decimal-leading-zero);
+        color: var(--kriseva-brass);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .numbered-list strong {
+        display: block;
+        color: var(--kriseva-navy);
+        font-family: var(--font-display);
+        font-size: clamp(18px, 1.7vw, 21px);
+        font-weight: 500;
+      }
+      .numbered-list span {
+        display: block;
+        margin-top: 4px;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .numbered-list.capability-list li {
+        grid-template-columns: 40px minmax(0, 1fr);
+      }
+      .numbered-list.capability-list span {
+        margin-top: 0;
+        font-size: clamp(17px, 1.5vw, 19px);
+      }
+
+      /* ---------------------------------------------------------------
+         Chips (Evaluator evidence states)
+         ------------------------------------------------------------- */
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 20px;
+      }
+      .chip {
+        padding: 7px 13px;
+        border: 1px solid var(--kriseva-navy);
+        border-radius: 999px;
+        background: var(--kriseva-paper-raised);
+        color: var(--kriseva-navy);
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
+
+      .mantra {
+        display: inline-block;
+        margin-top: 24px;
+        padding-left: 16px;
+        border-left: 4px solid var(--kriseva-brass);
+        color: var(--kriseva-navy);
+        font-family: var(--font-display);
+        font-size: clamp(20px, 2vw, 26px);
+        font-weight: 500;
+      }
+
+      /* ---------------------------------------------------------------
+         Link buttons (ATTEST proof links, ask links)
+         ------------------------------------------------------------- */
+      .link-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 28px;
+      }
+      .link-button {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 14px 18px;
+        border: 1px solid var(--kriseva-navy);
+        background: var(--kriseva-paper-raised);
+        min-width: 220px;
+      }
+      .link-button:hover,
+      .link-button:focus-visible {
+        background: var(--kriseva-navy);
+      }
+      .link-button:hover .link-label,
+      .link-button:hover .link-url,
+      .link-button:focus-visible .link-label,
+      .link-button:focus-visible .link-url {
+        color: var(--kriseva-paper-raised);
+      }
+      .link-label {
+        font-family: var(--font-display);
+        font-size: 18px;
+        font-weight: 500;
+        color: var(--kriseva-navy);
+      }
+      .link-url {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.02em;
+        color: var(--kriseva-navy);
+        opacity: 0.75;
+        word-break: break-all;
+      }
+
+      /* ---------------------------------------------------------------
+         Stat grid (Proof today)
+         ------------------------------------------------------------- */
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin-top: 28px;
+        border-top: var(--rule) solid var(--kriseva-navy);
+        border-left: var(--rule) solid var(--kriseva-navy);
+      }
+      .stat-tile {
+        min-width: 0;
+        padding: 22px 18px;
+        border-right: var(--rule) solid var(--kriseva-navy);
+        border-bottom: var(--rule) solid var(--kriseva-navy);
+      }
+      .stat-figure {
+        font-family: var(--font-display);
+        font-size: clamp(26px, 3vw, 40px);
+        font-weight: 500;
+        color: var(--kriseva-navy);
+        line-height: 1;
+      }
+      .stat-caption {
+        margin-top: 10px;
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: var(--kriseva-navy);
+      }
+      .proof-footer {
+        margin-top: 18px;
+        padding-left: 16px;
+        border-left: 4px solid var(--kriseva-brass);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--kriseva-navy);
+      }
+
+      /* ---------------------------------------------------------------
+         Market rings (slide 8)
+         ------------------------------------------------------------- */
+      .rings-body {
+        display: grid;
+        grid-template-columns: minmax(240px, 0.85fr) minmax(0, 1.15fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: center;
+        margin-top: 30px;
+      }
+      .rings {
+        position: relative;
+        width: min(320px, 78vw);
+        aspect-ratio: 1 / 1;
+        margin: 0 auto;
+      }
+      .ring {
+        position: absolute;
+        border-radius: 50%;
+        border: 1px solid var(--kriseva-navy);
+      }
+      .ring-outer { inset: 0; }
+      .ring-middle { inset: 24%; background: var(--kriseva-paper-raised); }
+      .ring-inner { inset: 48%; background: var(--kriseva-navy); }
+
+      .rings-legend { display: flex; flex-direction: column; gap: 18px; }
+      .rings-legend li {
+        display: grid;
+        grid-template-columns: 14px minmax(0, 1fr);
+        gap: 14px;
+        align-items: baseline;
+      }
+      .legend-swatch {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 1px solid var(--kriseva-navy);
+        align-self: center;
+      }
+      .swatch-outer { background: transparent; }
+      .swatch-middle { background: var(--kriseva-paper-raised); }
+      .swatch-inner { background: var(--kriseva-navy); }
+      .rings-legend p { font-size: 16px; line-height: 1.5; }
+      .rings-legend strong { color: var(--kriseva-navy); }
+
+      /* ---------------------------------------------------------------
+         Slide 1: cover
+         ------------------------------------------------------------- */
+      .slide-cover {
+        background: var(--kriseva-navy);
+        color: var(--kriseva-paper-raised);
+      }
+      .cover-body {
+        max-width: 880px;
+        margin: 0 auto;
+        text-align: left;
+      }
+      .cover-logo-plate {
+        display: inline-flex;
+        margin-bottom: 28px;
+        padding: 12px;
+        background: var(--kriseva-paper-raised);
+        border-radius: var(--radius);
+      }
+      .cover-logo {
+        height: 40px;
+        width: 40px;
+      }
+      .wordmark-lg {
+        margin: 0 0 18px;
+        color: var(--kriseva-paper-raised);
+        font-family: var(--font-mono);
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+      }
+      .slide-cover h1 {
+        color: var(--kriseva-paper-raised);
+        font-family: var(--font-display);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+        font-size: clamp(38px, 6vw, 76px);
+      }
+      .cover-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px;
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid var(--kriseva-brass);
+      }
+      .cover-meta p {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        color: var(--kriseva-paper-raised);
+      }
+      .cover-meta span {
+        display: block;
+        margin-top: 4px;
+        color: var(--kriseva-brass);
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      /* ---------------------------------------------------------------
+         Responsive
+         ------------------------------------------------------------- */
+      @media (max-width: 900px) {
+        .stat-grid { grid-template-columns: repeat(2, 1fr); }
+        .rings-body { grid-template-columns: 1fr; }
+        .rings { margin: 0 auto 8px; }
+      }
+
+      @media (max-width: 640px) {
+        .stat-grid { grid-template-columns: 1fr; }
+        .numbered-list li { grid-template-columns: 28px minmax(0, 1fr); }
+        .deck-nav { display: none; }
+        .print-note { display: none; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .deck-nav a { transition: none; }
+      }
+
+      /* ---------------------------------------------------------------
+         Print: one landscape page per slide
+         ------------------------------------------------------------- */
+      @media print {
+        @page { size: landscape; margin: 0; }
+
+        html, body {
+          scroll-snap-type: none;
+          background: var(--kriseva-paper);
+        }
+
+        .deck-nav,
+        .print-note,
+        .skip-link {
+          display: none !important;
+        }
+
+        .slide {
+          min-height: 100vh;
+          height: 100vh;
+          padding: 48px 56px;
+          break-after: page;
+          page-break-after: always;
+          scroll-snap-align: none;
+          border-bottom: 0;
+        }
+        .slide:last-of-type {
+          break-after: auto;
+          page-break-after: auto;
+        }
+
+        .link-button:hover,
+        .link-button:focus-visible {
+          background: var(--kriseva-paper-raised);
+        }
+        .link-button:hover .link-label,
+        .link-button:hover .link-url {
+          color: var(--kriseva-navy);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#slide-01">Skip to deck</a>
+
+    <p class="print-note">Print to PDF for a portable copy.</p>
+
+    <nav class="deck-nav" aria-label="Slide navigation">
+      <a href="#slide-01" aria-label="Slide 1, Title"></a>
+      <a href="#slide-02" aria-label="Slide 2, Problem"></a>
+      <a href="#slide-03" aria-label="Slide 3, The substrate"></a>
+      <a href="#slide-04" aria-label="Slide 4, TAS"></a>
+      <a href="#slide-05" aria-label="Slide 5, Evaluator"></a>
+      <a href="#slide-06" aria-label="Slide 6, ATTEST"></a>
+      <a href="#slide-07" aria-label="Slide 7, Proof today"></a>
+      <a href="#slide-08" aria-label="Slide 8, Market"></a>
+      <a href="#slide-09" aria-label="Slide 9, Local models"></a>
+      <a href="#slide-10" aria-label="Slide 10, Team"></a>
+      <a href="#slide-11" aria-label="Slide 11, The ask"></a>
+    </nav>
+
+    <main class="deck">
+
+      <!-- 1. TITLE -->
+      <section class="slide slide-cover" id="slide-01" aria-labelledby="slide-01-title">
+        <a class="brand-wordmark" href="../index.html" title="Back to the submission hub">
+          <span>KRISEVA</span>
+          <strong>EUREKA 2026</strong>
+        </a>
+        <p class="slide-number" aria-hidden="true"></p>
+        <div class="slide-inner cover-body">
+          <span class="cover-logo-plate"><img class="cover-logo" src="../assets/kriseva-logo.svg" alt="KRISEVA monogram" width="40" height="40"></span>
+          <p class="wordmark-lg">KRISEVA</p>
+          <h1 id="slide-01-title">Evidence-first software for high-stakes institutional decisions.</h1>
+          <div class="cover-meta">
+            <p>Ayush Tiwary<span>Founder</span></p>
+            <p>Eureka 2026<span>Company submission</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PROBLEM -->
+      <section class="slide" id="slide-02" aria-labelledby="slide-02-title">
+        <a class="brand-wordmark" href="../index.html" title="Back to the submission hub">
+          <span>KRISEVA</span>
+          <strong>EUREKA 2026</strong>
+        </a>
+        <p class="slide-number" aria-hidden="true"></p>
+        <div class="slide-inner">
+          <h2 id="slide-02-title">Institutional decisions lose their source trail</h2>
+          <p class="lede">Institutional decisions assembled from fragmented documents lose the source trail and treat uncertainty inconsistently. Committees and compliance teams must later justify decisions they cannot trace.</p>
+        </div>
+      </section>
+
+      <!-- 3. THE SUBSTRATE -->
+      <section class="slide" id="slide-03" aria-labelledby="slide-03-title">
+        <a class="brand-wordmark" href="../index.html" title="Back to the submission hub">
+          <span>KRISEVA</span>
+          <strong>EUREKA 2026</strong>
+        </a>
+        <p class="slide-number" aria-hidden="true"></p>
+        <div class="slide-inner">
+          <h2 id="slide-03-title">The substrate</h2>
+          <ol class="numbered-list">
+            <li><div><strong>Source binding</strong><span>Every value traces to its source.</span></div></li>
+            <li><div><strong>Preserved disagreement</strong><span>Conflicts stay visible.</span></div></li>
+            <li><div><strong>Explicit uncertainty states</strong><span>Missing evidence is marked, not guessed.</span></div></li>
+            <li><div><strong>Named human accountability</strong><span>One person signs, not a system.</span></div></li>
+            <li><div><strong>Tamper-evident records</strong><span>Cannot be edited quietly.</span></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 4. PRODUCT: TAS -->
+      <section class="slide" id="slide-04" aria-labelledby="slide-04-title">
+        <a class="brand-wordmark" href="../index.html" title="Back to the submission hub">
+          <span>KRISEVA</span>
+          <strong>EUREKA 2026</strong>
+        </a>
+        <p class="slide-number" aria-hidden="true"></p>
+        <div class="slide-inner">
+          <h2 id="slide-04-title">TAS: bid-side assistant for defence MSMEs</h2>
+          <p class="maturity-note"><span class="maturity-tag">Maturity</span>Pre-pilot engineering build. Verified end to end against the live GeM portal in July 2026 as an internal technical verification, not customer traction.</p>
+          <ol class="numbered-list capability-list">
+            <li><span>Discovers and scores GeM and DefProc tenders against MSME eligibility.</span></li>
+            <li><span>Assembles bid bundles and extracts clauses into an auditable brief.</span></li>
+            <li><span>Recommends bid, review, or skip. The operator always decides.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 5. PRODUCT: EVALUATOR -->
+      <section class="slide" id="slide-05" aria-labelledby="slide-05-title">
+        <a class="brand-wordmark" href="../index.html" title="Back to the submission hub">
+          <span>KRISEVA</span>
+          <strong>EUREKA 2026</strong>
+        </a>
+        <p class="slide-number" aria-hidden="true"></p>
+        <div class="slide-inner">
+          <h2 id="slide-05-title">Evaluator: committee-assist for tender evaluation</h2>
+          <p class="maturity-note"><span class="maturity-tag">Maturity</span>Working end-to-end system on synthetic bidder data. Not yet used by a live committee.</p>
+          <p class="lede">Every extracted value keeps its source reference and evidence state. Disagreement between documents stays visible.</p>
+          <ul class="chip-row" aria-label="Six evidence states">
+            <li class="chip">VERIFIED</li>
+            <li class="chip">VERIFIED_WITH_QUALIFICATION</li>
+            <li class="chip">INSUFFICIENT</li>
+            <li class="chip">MISSING</li>
+            <li class="chip">REQUIRES_DEMONSTRATION</li>
+            <li class="chip">FAILED</li>
+          </ul>
+          <p class="mantra">Committee-ASSIST never committee-REPLACE.</p>
+        </div>
+      </section>
+
+      <!-- 6. PRODUCT: ATTEST -->
+      <section class="slide" id="slide-06" aria-labelledby="slide-06-title">
+        <a class="brand-wordmark" href="../index.html" title="Back to the submission hub">
+          <span>KRISEVA</span>
+          <strong>EUREKA 2026</strong>
+        </a>
+        <p class="slide-number" aria-hidden="true"></p>
+        <div class="slide-inner">
+          <h2 id="slide-06-title">ATTEST: evidence integrity for fund compliance</h2>
+          <p class="maturity-note"><span class="maturity-tag">Maturity</span>Research-stage prototype, publicly documented. Synthetic data only. Not a regulatory filing and not connected to IFSCA systems.</p>
+          <p class="lede">Evidence integrity for fund compliance in GIFT IFSC. The public hub records 251 automated checks and a recorded local model run, open for independent inspection.</p>
+          <div class="link-row">
+            <a class="link-button" href="https://ayushtiwary-ops.github.io/kriseva-attest/" target="_blank" rel="noopener noreferrer">
+              <span class="link-label">Open the live hub</span>
+              <span class="link-url">ayushtiwary-ops.github.io/kriseva-attest</span>
+            </a>
+            <a class="link-button" href="https://github.com/ayushtiwary-ops/kriseva-attest" target="_blank" rel="noopener noreferrer">
+              <span class="link-label">Open the source repository</span>
+              <span class="link-url">github.com/ayushtiwary-ops/kriseva-attest</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. PROOF TODAY -->
+      <section class="slide" id="slide-07" aria-labelledby="slide-07-title">
+        <a class="brand-wordmark" href="../index.html" title="Back to the submission hub">
+          <span>KRISEVA</span>
+          <strong>EUREKA 2026</strong>
+        </a>
+        <p class="slide-number" aria-hidden="true"></p>
+        <div class="slide-inner">
+          <h2 id="slide-07-title">Proof today</h2>
+          <div class="stat-grid">
+            <div class="stat-tile">
+              <p class="stat-figure">200,000</p>
+              <p class="stat-caption">Lines of code.</p>
+            </div>
+            <div class="stat-tile">
+              <p class="stat-figure">5,826</p>
+              <p class="stat-caption">Automated tests, 16 August 2026.</p>
+            </div>
+            <div class="stat-tile">
+              <p class="stat-figure">628</p>
+              <p class="stat-caption">Audit-chain rows, verified true.</p>
+            </div>
+            <div class="stat-tile">
+              <p class="stat-figure">25/25</p>
+              <p class="stat-caption">Live GeM candidate tenders, zero errors. Internal technical verification against a public portal, not customer traction.</p>
+            </div>
+          </div>
+          <p class="proof-footer">All founder-built since May 2026.</p>
+        </div>
+      </section>
+
+      <!-- 8. MARKET RINGS -->
+      <section class="slide" id="slide-08" aria-labelledby="slide-08-title">
+        <a class="brand-wordmark" href="../index.html" title="Back to the submission hub">
+          <span>KRISEVA</span>
+          <strong>EUREKA 2026</strong>
+        </a>
+        <p class="slide-number" aria-hidden="true"></p>
+        <div class="slide-inner">
+          <h2 id="slide-08-title">Market, stated as hypotheses</h2>
+          <div class="rings-body">
+            <div class="rings" aria-hidden="true">
+              <div class="ring ring-outer"></div>
+              <div class="ring ring-middle"></div>
+              <div class="ring ring-inner"></div>
+            </div>
+            <ol class="rings-legend">
+              <li><span class="legend-swatch swatch-inner"></span><p><strong>Inner:</strong> Indian defence procurement participants, bid side and evaluation side.</p></li>
+              <li><span class="legend-swatch swatch-middle"></span><p><strong>Middle:</strong> Indian public procurement and GIFT IFSC fund compliance. 217 registered FMEs, 360 schemes, IFSCA dashboard, March 2026.</p></li>
+              <li><span class="legend-swatch swatch-outer"></span><p><strong>Outer:</strong> Regulated decision workflows in other sovereign markets.</p></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. WHY LOCAL MODELS -->
+      <section class="slide" id="slide-09" aria-labelledby="slide-09-title">
+        <a class="brand-wordmark" href="../index.html" title="Back to the submission hub">
+          <span>KRISEVA</span>
+          <strong>EUREKA 2026</strong>
+        </a>
+        <p class="slide-number" aria-hidden="true"></p>
+        <div class="slide-inner">
+          <h2 id="slide-09-title">Why local models win here</h2>
+          <p class="lede">Data cannot leave institutional infrastructure. We benchmark and adapt open-weight local models per workflow. As local models improve, the substrate compounds.</p>
+        </div>
+      </section>
+
+      <!-- 10. TEAM -->
+      <section class="slide" id="slide-10" aria-labelledby="slide-10-title">
+        <a class="brand-wordmark" href="../index.html" title="Back to the submission hub">
+          <span>KRISEVA</span>
+          <strong>EUREKA 2026</strong>
+        </a>
+        <p class="slide-number" aria-hidden="true"></p>
+        <div class="slide-inner">
+          <h2 id="slide-10-title">Team: one founder, by design</h2>
+          <p class="lede">Ayush Tiwary founded Kriseva and wrote the entire codebase himself. Staying solo at this stage is deliberate. Hiring follows signed revenue, not before.</p>
+        </div>
+      </section>
+
+      <!-- 11. THE ASK -->
+      <section class="slide" id="slide-11" aria-labelledby="slide-11-title">
+        <a class="brand-wordmark" href="../index.html" title="Back to the submission hub">
+          <span>KRISEVA</span>
+          <strong>EUREKA 2026</strong>
+        </a>
+        <p class="slide-number" aria-hidden="true"></p>
+        <div class="slide-inner">
+          <h2 id="slide-11-title">The ask: mentorship and access</h2>
+          <p class="lede">We are asking for Eureka mentorship and introductions into evaluation-committee and defence-procurement networks, for design-partner validation of TAS and Evaluator.</p>
+          <div class="link-row">
+            <a class="link-button" href="../index.html">
+              <span class="link-label">Submission hub</span>
+              <span class="link-url">../index.html</span>
+            </a>
+            <a class="link-button" href="https://ayushtiwary-ops.github.io/kriseva-attest/" target="_blank" rel="noopener noreferrer">
+              <span class="link-label">ATTEST live hub</span>
+              <span class="link-url">ayushtiwary-ops.github.io/kriseva-attest</span>
+            </a>
+            <a class="link-button" href="https://github.com/ayushtiwary-ops/kriseva-attest" target="_blank" rel="noopener noreferrer">
+              <span class="link-label">ATTEST repository</span>
+              <span class="link-url">github.com/ayushtiwary-ops/kriseva-attest</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </body>
+</html>

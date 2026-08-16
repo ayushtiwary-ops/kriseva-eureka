@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "product": "KRISEVA EUREKA DOSSIER",
+  "releaseState": "LOCAL_RELEASE_CANDIDATE",
+  "sourceRevision": "audit-fixes-2026-08-16",
+  "publicationPerformed": false,
+  "files": [
+    {
+      "path": "CHECKSUMS.sha256",
+      "sha256": "56d2373d30be2890bc7933ce8cb46e49fbabccb7b7e7c1b7f9d0aa638618efdd",
+      "bytes": 782
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "872b6fa1a41e0642ce68d4f3a4243cc0c9b5afdfab639df71a3566335fa623a7",
+      "bytes": 11356
+    },
+    {
+      "path": "README.md",
+      "sha256": "daf56bc4d15b13d320b3391d71bb81c1712a1f81fe7a1abfe884a15d4a4727e9",
+      "bytes": 7840
+    },
+    {
+      "path": "assets/kriseva-logo.svg",
+      "sha256": "a39c7b1dc09d34ff0932265609a9a76fac2e28fdd0010863323dc24b16a79b6a",
+      "bytes": 439
+    },
+    {
+      "path": "deck/index.html",
+      "sha256": "2925c5a4e9123b2d762384b1b315eea421ee4bde3f7e839655b544b0bce2f833",
+      "bytes": 31179
+    },
+    {
+      "path": "docs/CLAIMS_REGISTER.md",
+      "sha256": "0606ae3b40a5d76a4995023907e78cb48459173fd4b0bbb5c1bf612dfe0277a0",
+      "bytes": 5693
+    },
+    {
+      "path": "index.html",
+      "sha256": "fc779cfb1ff285ac89c41a8e563c99eb341ca25ad62e8dcf4cbbaea57b7cecbd",
+      "bytes": 11953
+    },
+    {
+      "path": "package.json",
+      "sha256": "7d32e13e534277fe4df249a20baf81fc8420f471206508a41c10ca915997bd24",
+      "bytes": 402
+    },
+    {
+      "path": "products/attest.html",
+      "sha256": "80350ea549e899b8504130f2e1338d01065b9ebb5a4e04b2e59f2a954780a084",
+      "bytes": 4413
+    },
+    {
+      "path": "products/evaluator-wireframes.html",
+      "sha256": "4026b6b2e2285efc642bf894315f7d8333294bc29440b5562793e5c294ae99a1",
+      "bytes": 40965
+    },
+    {
+      "path": "products/evaluator.html",
+      "sha256": "ad33e89ad86fc01269c4e7fb3f3a581f78fd28e3ec7cb1d44a978e6018d977eb",
+      "bytes": 8897
+    },
+    {
+      "path": "products/tas-wireframes.html",
+      "sha256": "84f241701122b06c90d2c0fb8cf0611269595d67a629e077dcef3fdfefd9fd88",
+      "bytes": 37373
+    },
+    {
+      "path": "products/tas.html",
+      "sha256": "be8ee58a1b8fbe12345b7f788b9105b098d696925e6572f427125d9cf057e076",
+      "bytes": 8971
+    },
+    {
+      "path": "scripts/build-checksums.mjs",
+      "sha256": "703ad2890e5e93724371e23dee53d7006c1cd0239ab258e0d3f140bed6261366",
+      "bytes": 1638
+    },
+    {
+      "path": "scripts/build-public-release.mjs",
+      "sha256": "16e2edaa955453e2b81dbd0328def653d96f2706cbe269537a70f3d9be2b9a93",
+      "bytes": 5950
+    },
+    {
+      "path": "scripts/count-words.mjs",
+      "sha256": "2b00a74b15e1acb314553291a0cf9cd05c9d26ad20769dea876bb58f40f37a8a",
+      "bytes": 1794
+    },
+    {
+      "path": "scripts/verify-claims.mjs",
+      "sha256": "6ab064565e928e326288676eee5ed3a7f9e0af5d3d57a86e5e35aae8b6cdf460",
+      "bytes": 14364
+    },
+    {
+      "path": "styles/hub.css",
+      "sha256": "ef09cfc4920bd0595a31873209bb1643ed69d779bf6ac831845dfc69db8a88a4",
+      "bytes": 14383
+    },
+    {
+      "path": "styles/tokens.css",
+      "sha256": "aca7d834280ad17d692d37c54e8a0f23a66ca3ec5fa0b5ea64da59646201b23c",
+      "bytes": 899
+    },
+    {
+      "path": "tests/claims-scanner.test.js",
+      "sha256": "27940b85ed115d2a25f8c3c33844d142a4043c4c1ac41e090f8024294a53a959",
+      "bytes": 15503
+    },
+    {
+      "path": "tests/release-package.test.js",
+      "sha256": "a0e684bbd6146e43fdb8857e20e5655251f7ea7acb510561943a9afd9c7028d2",
+      "bytes": 6729
+    },
+    {
+      "path": ".nojekyll",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ]
+}

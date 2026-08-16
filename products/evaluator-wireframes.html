@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>KRISEVA Evaluator · wireframes</title>
+    <link rel="stylesheet" href="../styles/tokens.css">
+    <link rel="stylesheet" href="../styles/hub.css">
+    <style>
+      /*
+        Page-local wireframe idiom for the KRISEVA submission hub.
+        Mirrors the grayscale wireframe system used by the KRISEVA ATTEST hub.
+        Inlined (not imported) because that system's wireframe CSS is page-local to its own
+        repository. Token values below match that source system's grayscale palette exactly,
+        so this page renders correctly whether or not ../styles/tokens.css defines the same names.
+      */
+      :root {
+        --kriseva-paper: #ded6c9;
+        --kriseva-paper-raised: #f3ede0;
+        --kriseva-navy: #0a1f44;
+        --kriseva-ink: #0f0e0b;
+        --kriseva-brass: #a87229;
+
+        --wire-paper: #f4f4f1;
+        --wire-sheet: #ffffff;
+        --wire-ink: #111111;
+        --wire-muted: #5d5d5a;
+        --wire-rule: #20201f;
+        --wire-rule-soft: #b9b9b4;
+        --wire-fill: #e4e4df;
+        --wire-fill-dark: #272725;
+        --wire-flag: #9a2b1e;
+        --wire-flag-soft: #f1ded9;
+        --wire-caution: #7a5a12;
+        --wire-caution-soft: #f1e6cd;
+
+        --font-display: Georgia, 'Times New Roman', serif;
+        --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+        --text-body: 17px;
+        --text-small: 14px;
+        --rule: 1px;
+        --radius: 2px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--wire-paper);
+        color: var(--wire-ink);
+        font-family: var(--font-body);
+        font-size: var(--text-body);
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--wire-paper);
+        color: var(--wire-ink);
+        font-family: var(--font-body);
+        font-size: var(--text-body);
+        line-height: 1.5;
+        margin: 0;
+        min-width: 0;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px double var(--wire-ink);
+        outline-offset: 4px;
+      }
+
+      .skip-link {
+        background: var(--wire-ink);
+        color: var(--wire-sheet);
+        left: 1rem;
+        padding: 0.75rem 1rem;
+        position: fixed;
+        top: -5rem;
+        z-index: 10;
+      }
+
+      .skip-link:focus {
+        top: 1rem;
+      }
+
+      .board-header,
+      .product-nav,
+      .screen-index,
+      .wireframe-board,
+      .what-is-real,
+      .hub-links {
+        margin-inline: auto;
+        max-width: 1480px;
+        width: calc(100% - 48px);
+      }
+
+      .board-header {
+        border-bottom: var(--rule) solid var(--wire-rule);
+        display: grid;
+        gap: 2rem;
+        grid-template-columns: minmax(0, 2fr) minmax(19rem, 1fr);
+        padding: 3rem 0 2rem;
+      }
+
+      .product-brand {
+        align-items: center;
+        display: flex;
+        gap: 0.85rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .product-brand img {
+        display: block;
+        height: 40px;
+        width: 40px;
+      }
+
+      .product-brand .product-name {
+        font-family: var(--font-mono);
+        font-size: var(--text-small);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .classification,
+      .folio,
+      .panel-label,
+      .case-line,
+      .status-line,
+      .screen-contract dt {
+        font-family: var(--font-mono);
+        font-size: var(--text-small);
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .classification {
+        color: var(--wire-muted);
+        margin: 0 0 1rem;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1,
+      h2 {
+        font-family: var(--font-display);
+        font-weight: 400;
+        letter-spacing: -0.025em;
+      }
+
+      h1 {
+        font-size: clamp(2.1rem, 4.6vw, 4.4rem);
+        line-height: 0.98;
+        margin-bottom: 1.25rem;
+        max-width: 20ch;
+      }
+
+      .board-subtitle {
+        font-size: 1.2rem;
+        line-height: 1.55;
+        max-width: 46rem;
+      }
+
+      .board-boundary {
+        align-self: end;
+        border: var(--rule) solid var(--wire-rule);
+        padding: 1rem;
+      }
+
+      .board-boundary strong,
+      .board-boundary span {
+        display: block;
+      }
+
+      .board-boundary strong {
+        font-family: var(--font-mono);
+        font-size: 1rem;
+        letter-spacing: 0.03em;
+      }
+
+      .board-boundary span {
+        color: var(--wire-muted);
+        font-size: var(--text-small);
+        margin-top: 0.6rem;
+      }
+
+      .product-nav {
+        border-bottom: var(--rule) solid var(--wire-rule);
+        display: flex;
+        flex-wrap: wrap;
+        font-family: var(--font-mono);
+        font-size: var(--text-small);
+        gap: 0.4rem 1.5rem;
+        letter-spacing: 0.04em;
+        padding: 0.85rem 0;
+        text-transform: uppercase;
+      }
+
+      .product-nav a {
+        text-decoration: none;
+      }
+
+      .product-nav a:hover {
+        text-decoration: underline;
+      }
+
+      .product-nav [aria-current="page"] {
+        border-bottom: 2px solid var(--wire-ink);
+      }
+
+      .screen-index {
+        border-bottom: var(--rule) solid var(--wire-rule);
+        padding: 1.1rem 0;
+      }
+
+      .screen-index ol {
+        display: grid;
+        gap: 0;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .screen-index a {
+        border-left: var(--rule) solid var(--wire-rule-soft);
+        display: block;
+        font-size: var(--text-small);
+        min-height: 100%;
+        padding: 0.55rem 0.75rem;
+        text-decoration: none;
+      }
+
+      .screen-index li:last-child a {
+        border-right: var(--rule) solid var(--wire-rule-soft);
+      }
+
+      .wireframe-board {
+        display: grid;
+        gap: 3rem;
+        padding-block: 3rem 5rem;
+      }
+
+      .wireframe-sheet {
+        background: var(--wire-sheet);
+        border: var(--rule) solid var(--wire-rule);
+        min-width: 0;
+      }
+
+      .sheet-header {
+        border-bottom: var(--rule) solid var(--wire-rule);
+        display: grid;
+        gap: 2rem;
+        grid-template-columns: minmax(0, 1.1fr) minmax(30rem, 1.9fr);
+        padding: 2rem;
+      }
+
+      .folio {
+        color: var(--wire-muted);
+        margin-bottom: 2rem;
+      }
+
+      h2 {
+        font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+        line-height: 1;
+        margin-bottom: 0;
+        max-width: 18ch;
+      }
+
+      .screen-contract {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin: 0;
+      }
+
+      .contract-item {
+        border-left: var(--rule) solid var(--wire-rule-soft);
+        border-top: var(--rule) solid var(--wire-rule-soft);
+        min-width: 0;
+        padding: 0.9rem 1rem 1rem;
+      }
+
+      .contract-item:nth-child(-n + 2) {
+        border-top: 0;
+      }
+
+      .screen-contract dd {
+        line-height: 1.45;
+        margin: 0.45rem 0 0;
+        overflow-wrap: anywhere;
+      }
+
+      .frame-stage {
+        display: grid;
+        grid-template-columns: minmax(14rem, 0.75fr) minmax(0, 2.25fr);
+        min-height: 32rem;
+      }
+
+      .evidence-index {
+        border-right: var(--rule) solid var(--wire-rule);
+        padding: 1.5rem;
+      }
+
+      .case-line {
+        border-bottom: var(--rule) solid var(--wire-rule);
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+      }
+
+      .case-name {
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        line-height: 1.25;
+      }
+
+      .status-line {
+        border-top: var(--rule) solid var(--wire-rule-soft);
+        color: var(--wire-muted);
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+      }
+
+      .stage-body {
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        min-width: 0;
+      }
+
+      .stage-toolbar {
+        align-items: center;
+        border-bottom: var(--rule) solid var(--wire-rule);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: space-between;
+        padding: 1.1rem 1.5rem;
+      }
+
+      .marker {
+        background: var(--wire-fill-dark);
+        color: var(--wire-sheet);
+        font-family: var(--font-mono);
+        font-size: var(--text-small);
+        font-weight: 700;
+        padding: 0.45rem 0.6rem;
+      }
+
+      .stage-action {
+        background: var(--wire-sheet);
+        border: var(--rule) solid var(--wire-rule);
+        border-radius: 0;
+        color: var(--wire-ink);
+        font: 700 var(--text-small)/1.2 var(--font-mono);
+        min-height: 44px;
+        padding: 0.75rem 0.9rem;
+        text-transform: uppercase;
+      }
+
+      .evidence-spread {
+        display: grid;
+        gap: 0;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .evidence-panel {
+        border-bottom: var(--rule) solid var(--wire-rule-soft);
+        min-width: 0;
+        padding: 1.5rem;
+      }
+
+      .evidence-panel:nth-child(odd) {
+        border-right: var(--rule) solid var(--wire-rule-soft);
+      }
+
+      .panel-label {
+        color: var(--wire-muted);
+        margin-bottom: 1.3rem;
+      }
+
+      .evidence-panel h3 {
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        font-weight: 400;
+        line-height: 1.2;
+        margin-bottom: 0.7rem;
+      }
+
+      .panel-body {
+        line-height: 1.45;
+        margin-bottom: 1rem;
+      }
+
+      .panel-meta {
+        border-top: var(--rule) solid var(--wire-rule);
+        font-family: var(--font-mono);
+        font-size: var(--text-small);
+        line-height: 1.45;
+        margin: 0;
+        overflow-wrap: anywhere;
+        padding-top: 0.65rem;
+      }
+
+      .stage-notice {
+        background: var(--wire-fill);
+        border-top: var(--rule) solid var(--wire-rule);
+        font-size: var(--text-small);
+        line-height: 1.5;
+        margin: 0;
+        padding: 1rem 1.5rem;
+      }
+
+      .stage-notice strong {
+        font-family: var(--font-mono);
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      /* Evidence-state chips (screen 03: six fixed states) */
+      .chip-row {
+        border-bottom: var(--rule) solid var(--wire-rule);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        padding: 1.5rem;
+      }
+
+      .state-chip {
+        border: var(--rule) solid var(--wire-rule);
+        font-family: var(--font-mono);
+        font-size: var(--text-small);
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        padding: 0.45rem 0.65rem;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .state-chip--verified {
+        background: var(--wire-fill-dark);
+        border-color: var(--wire-fill-dark);
+        color: var(--wire-sheet);
+      }
+
+      .state-chip--neutral {
+        background: var(--wire-sheet);
+      }
+
+      .state-chip--caution {
+        background: var(--wire-caution-soft);
+        border-color: var(--wire-caution);
+        color: var(--wire-caution);
+      }
+
+      .state-chip--flag {
+        background: var(--wire-flag-soft);
+        border-color: var(--wire-flag);
+        color: var(--wire-flag);
+      }
+
+      .chip-row-note {
+        color: var(--wire-muted);
+        font-size: var(--text-small);
+        line-height: 1.5;
+        padding: 0 1.5rem 1.5rem;
+      }
+
+      .route-arrow {
+        color: var(--wire-muted);
+        font-family: var(--font-mono);
+      }
+
+      .evidence-panel--caution {
+        background: var(--wire-caution-soft);
+      }
+
+      .evidence-panel--caution h3 {
+        color: var(--wire-caution);
+      }
+
+      .evidence-panel--caution .panel-meta {
+        border-top-color: var(--wire-caution);
+      }
+
+      .state-word {
+        font-family: var(--font-mono);
+        font-weight: 700;
+      }
+
+      /* Hash-chain audit table (screen 04) */
+      .hash-table-wrap {
+        overflow-x: auto;
+      }
+
+      .hash-chain-table {
+        border-collapse: collapse;
+        font-family: var(--font-mono);
+        font-size: var(--text-small);
+        width: 100%;
+      }
+
+      .hash-chain-table caption {
+        caption-side: top;
+        color: var(--wire-muted);
+        letter-spacing: 0.06em;
+        padding: 1.5rem 1.5rem 1rem;
+        text-align: left;
+        text-transform: uppercase;
+      }
+
+      .hash-chain-table th,
+      .hash-chain-table td {
+        border-bottom: var(--rule) solid var(--wire-rule-soft);
+        padding: 0.75rem 1.5rem;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .hash-chain-table thead th {
+        border-bottom: var(--rule) solid var(--wire-rule);
+        color: var(--wire-muted);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .hash-chain-table td.hash {
+        overflow-wrap: anywhere;
+      }
+
+      .chain-badge {
+        background: var(--wire-fill-dark);
+        color: var(--wire-sheet);
+        font-family: var(--font-mono);
+        font-size: var(--text-small);
+        font-weight: 700;
+        padding: 0.45rem 0.6rem;
+      }
+
+      .what-is-real {
+        border-bottom: 0;
+        border-top: var(--rule) solid var(--wire-rule);
+        padding-block: 3rem 4rem;
+      }
+
+      .what-is-real h2 {
+        font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+        margin-bottom: 1.5rem;
+        max-width: none;
+      }
+
+      .what-is-real ul {
+        display: grid;
+        gap: 0.9rem;
+        margin: 0;
+        max-width: 60rem;
+        padding-left: 1.3rem;
+      }
+
+      .what-is-real li {
+        line-height: 1.55;
+      }
+
+      .hub-links {
+        border-top: var(--rule) solid var(--wire-rule);
+        color: var(--wire-ink);
+        display: block;
+        font-family: var(--font-mono);
+        font-size: var(--text-small);
+        letter-spacing: 0.03em;
+        min-height: 0;
+        padding-block: 1.5rem 3rem;
+        text-transform: uppercase;
+      }
+
+      .hub-links a {
+        text-decoration: none;
+      }
+
+      .hub-links a:hover {
+        text-decoration: underline;
+      }
+
+      .hub-links .sep {
+        color: var(--wire-rule-soft);
+        padding: 0 0.6rem;
+      }
+
+      @media (max-width: 900px) {
+        .board-header,
+        .sheet-header,
+        .frame-stage {
+          grid-template-columns: 1fr;
+        }
+
+        .screen-index ol {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .sheet-header {
+          gap: 1.25rem;
+        }
+
+        .folio {
+          margin-bottom: 1.25rem;
+        }
+
+        .evidence-index {
+          border-bottom: var(--rule) solid var(--wire-rule);
+          border-right: 0;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .board-header,
+        .product-nav,
+        .screen-index,
+        .wireframe-board,
+        .what-is-real,
+        .hub-links {
+          width: calc(100% - 24px);
+        }
+
+        .board-header {
+          padding-top: 2.25rem;
+        }
+
+        h1 {
+          font-size: 2.15rem;
+        }
+
+        h2 {
+          font-size: 1.85rem;
+        }
+
+        .screen-index ol,
+        .screen-contract,
+        .evidence-spread {
+          grid-template-columns: 1fr;
+        }
+
+        .screen-index a,
+        .screen-index li:last-child a,
+        .contract-item,
+        .contract-item:nth-child(-n + 2),
+        .evidence-panel,
+        .evidence-panel:nth-child(odd) {
+          border-left: 0;
+          border-right: 0;
+          border-top: var(--rule) solid var(--wire-rule-soft);
+        }
+
+        .screen-index li:first-child a,
+        .contract-item:first-child {
+          border-top: 0;
+        }
+
+        .sheet-header,
+        .evidence-index,
+        .evidence-panel {
+          padding: 1.2rem;
+        }
+
+        .stage-toolbar {
+          align-items: stretch;
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+
+        .stage-action {
+          text-align: left;
+          width: 100%;
+        }
+
+        .panel-label {
+          margin-bottom: 1rem;
+        }
+
+        .hash-chain-table th,
+        .hash-chain-table td {
+          padding: 0.6rem 0.9rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      @media print {
+        @page {
+          margin: 12mm;
+          size: A3 landscape;
+        }
+
+        .skip-link,
+        .product-nav,
+        .screen-index {
+          display: none;
+        }
+
+        .board-header,
+        .wireframe-board,
+        .what-is-real,
+        .hub-links {
+          max-width: none;
+          width: 100%;
+        }
+
+        .wireframe-sheet {
+          break-after: page;
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#wireframe-board">Skip to wireframe board</a>
+    <header class="board-header">
+      <div>
+        <p class="classification">Illustrative wireframes · synthetic data · 16 August 2026</p>
+        <div class="product-brand">
+          <img src="../assets/kriseva-logo.svg" alt="KRISEVA monogram" width="40" height="40">
+          <span class="product-name">Kriseva Evaluator</span>
+        </div>
+        <h1>Evaluator wireframes: technical evaluation recommendation system</h1>
+        <p class="board-subtitle">Five low-fidelity screens for the committee side of a tender evaluation, from locked criteria to a signed recommendation memorandum. Every tender, bidder, criterion, and hash shown below is invented for illustration.</p>
+      </div>
+      <aside class="board-boundary" aria-label="Wireframe boundary">
+        <strong>ILLUSTRATIVE WIREFRAMES. ALL DATA SYNTHETIC.</strong>
+        <span>These boxes describe screens whose underlying capability lives in a private repository. This page is not the product and carries no live bidder data.</span>
+      </aside>
+    </header>
+    <nav class="product-nav" aria-label="Hub navigation">
+      <a href="../index.html">Hub home</a>
+      <a href="tas.html">TAS product page</a>
+      <a href="evaluator.html">Evaluator product page</a>
+      <a href="tas-wireframes.html">TAS wireframes</a>
+      <a href="evaluator-wireframes.html" aria-current="page">Evaluator wireframes</a>
+    </nav>
+    <nav class="screen-index" aria-label="Wireframe screen index">
+      <ol>
+        <li><a href="#tender-setup">01 · Tender setup and criteria</a></li>
+        <li><a href="#bidder-intake">02 · Bidder package intake</a></li>
+        <li><a href="#evidence-view">03 · Per-criterion evidence view</a></li>
+        <li><a href="#audit-chain">04 · Audit chain view</a></li>
+        <li><a href="#recommendation-memo">05 · Recommendation memorandum</a></li>
+      </ol>
+    </nav>
+    <main class="wireframe-board" id="wireframe-board" tabindex="-1">
+
+      <article class="wireframe-sheet" id="tender-setup" aria-labelledby="tender-setup-title" tabindex="-1">
+        <header class="sheet-header">
+          <div>
+            <p class="folio">Screen 01 / 05</p>
+            <h2 id="tender-setup-title">Tender setup and criteria</h2>
+          </div>
+          <dl class="screen-contract">
+            <div class="contract-item">
+              <dt>Task</dt>
+              <dd>Define the evaluation criteria list and weights for one tender before any bidder package is opened, so every bidder is scored against the same locked rubric.</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Primary action</dt>
+              <dd>Lock the criteria set before intake opens</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Error / empty state</dt>
+              <dd>Block locking if criterion weights do not sum to 100; name the shortfall or surplus rather than rounding silently.</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Mobile collapse</dt>
+              <dd>Stack criteria rows; keep the weight value beside the criterion name at every width.</dd>
+            </div>
+          </dl>
+        </header>
+        <div class="frame-stage">
+          <aside class="evidence-index" aria-label="Tender context">
+            <p class="case-line">SYNTHETIC DEMO DATA</p>
+            <p class="case-name">Tender FIC-2026-014</p>
+            <p>Criteria draft v2 · not yet locked</p>
+            <p class="status-line">ILLUSTRATIVE WIREFRAME · NOT LIVE DATA · COMMITTEE-ASSIST, NEVER COMMITTEE-REPLACE</p>
+          </aside>
+          <div class="stage-body">
+            <div class="stage-toolbar">
+              <span class="marker">SETUP</span>
+              <button class="stage-action" type="button">Lock criteria set</button>
+            </div>
+            <div class="evidence-spread">
+              <section class="evidence-panel">
+                <p class="panel-label">Criterion 01</p>
+                <h3>Technical compliance</h3>
+                <p class="panel-body">Weight 40</p>
+                <p class="panel-meta">SPEC / clause-mapped requirements</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Criterion 02</p>
+                <h3>Financial bid</h3>
+                <p class="panel-body">Weight 30</p>
+                <p class="panel-meta">SPEC / quoted price schedule</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Criterion 03</p>
+                <h3>Past performance</h3>
+                <p class="panel-body">Weight 20</p>
+                <p class="panel-meta">SPEC / completion certificates</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Criterion 04</p>
+                <h3>Delivery timeline</h3>
+                <p class="panel-body">Weight 10 · total 100, ready to lock</p>
+                <p class="panel-meta">SPEC / committed delivery schedule</p>
+              </section>
+            </div>
+            <p class="stage-notice"><strong>Real system:</strong> criteria and weights are configured once per tender before any bidder package is opened. Locking the set here is what lets every bidder be scored against the identical rubric downstream.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="wireframe-sheet" id="bidder-intake" aria-labelledby="bidder-intake-title" tabindex="-1">
+        <header class="sheet-header">
+          <div>
+            <p class="folio">Screen 02 / 05</p>
+            <h2 id="bidder-intake-title">Bidder package intake</h2>
+          </div>
+          <dl class="screen-contract">
+            <div class="contract-item">
+              <dt>Task</dt>
+              <dd>Track the uploaded document set for each bidder and its ingestion status, independently per bidder.</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Primary action</dt>
+              <dd>Open a bidder's ingestion log</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Error / empty state</dt>
+              <dd>If a file fails to parse, mark it INGESTION_FAILED and keep the bidder row open for reupload rather than dropping the document silently.</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Mobile collapse</dt>
+              <dd>Collapse each bidder to one summary row; expand to see per-file status.</dd>
+            </div>
+          </dl>
+        </header>
+        <div class="frame-stage">
+          <aside class="evidence-index" aria-label="Intake context">
+            <p class="case-line">SYNTHETIC DEMO DATA</p>
+            <p class="case-name">Tender FIC-2026-014</p>
+            <p>Intake window closes 30 Sep 2026 (fictional date)</p>
+            <p class="status-line">ILLUSTRATIVE WIREFRAME · NOT LIVE DATA · COMMITTEE-ASSIST, NEVER COMMITTEE-REPLACE</p>
+          </aside>
+          <div class="stage-body">
+            <div class="stage-toolbar">
+              <span class="marker">INTAKE</span>
+              <button class="stage-action" type="button">Open ingestion log</button>
+            </div>
+            <div class="evidence-spread">
+              <section class="evidence-panel">
+                <p class="panel-label">Bidder A</p>
+                <h3>Meghdoot Instruments (fictional)</h3>
+                <p class="panel-body">6 documents · <span class="state-word">INGESTED</span></p>
+                <p class="panel-meta">PACKAGE / complete</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Bidder B</p>
+                <h3>Sarovar Engineering Works (fictional)</h3>
+                <p class="panel-body">5 documents · <span class="state-word">INGESTED</span></p>
+                <p class="panel-meta">PACKAGE / complete</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Bidder C</p>
+                <h3>Nilambari Fabricators (fictional)</h3>
+                <p class="panel-body">4 documents · 1 file <span class="state-word">INGESTION_FAILED</span></p>
+                <p class="panel-meta">CAUSE / corrupt PDF, reupload requested</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Intake summary</p>
+                <h3>3 bidders, 15 documents ingested</h3>
+                <p class="panel-body">1 file flagged for reupload</p>
+                <p class="panel-meta">SUMMARY / illustrative counts only</p>
+              </section>
+            </div>
+            <p class="stage-notice"><strong>Real system:</strong> each bidder's document set is ingested and status-tracked independently, so one bad upload cannot silently remove a bidder's evidence from scoring.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="wireframe-sheet" id="evidence-view" aria-labelledby="evidence-view-title" tabindex="-1">
+        <header class="sheet-header">
+          <div>
+            <p class="folio">Screen 03 / 05</p>
+            <h2 id="evidence-view-title">Per-criterion evidence view</h2>
+          </div>
+          <dl class="screen-contract">
+            <div class="contract-item">
+              <dt>Task</dt>
+              <dd>Show the evidence state for one bidder against one criterion, using the fixed six-state vocabulary, and route incomplete evidence to a human-review lane instead of deciding automatically.</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Primary action</dt>
+              <dd>Send an INSUFFICIENT or MISSING row to the human-review lane</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Error / empty state</dt>
+              <dd>The system never auto-decides a verdict; INSUFFICIENT and MISSING always require a named reviewer before the criterion closes.</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Mobile collapse</dt>
+              <dd>Show one bidder-criterion pair at a time; keep the evidence chip beside the criterion name at every width.</dd>
+            </div>
+          </dl>
+        </header>
+        <div class="frame-stage">
+          <aside class="evidence-index" aria-label="Evidence context">
+            <p class="case-line">SYNTHETIC DEMO DATA</p>
+            <p class="case-name">Tender FIC-2026-014</p>
+            <p>Bidder A · Meghdoot Instruments (fictional)</p>
+            <p class="status-line">ILLUSTRATIVE WIREFRAME · NOT LIVE DATA · COMMITTEE-ASSIST, NEVER COMMITTEE-REPLACE</p>
+          </aside>
+          <div class="stage-body">
+            <div class="stage-toolbar">
+              <span class="marker">EVIDENCE</span>
+              <button class="stage-action" type="button">Send to human-review lane</button>
+            </div>
+            <div class="chip-row" role="list" aria-label="The six fixed evidence states">
+              <span class="state-chip state-chip--verified" role="listitem">VERIFIED</span>
+              <span class="state-chip state-chip--verified" role="listitem">VERIFIED_WITH_QUALIFICATION</span>
+              <span class="state-chip state-chip--caution" role="listitem">INSUFFICIENT</span>
+              <span class="state-chip state-chip--caution" role="listitem">MISSING</span>
+              <span class="state-chip state-chip--neutral" role="listitem">REQUIRES_DEMONSTRATION</span>
+              <span class="state-chip state-chip--flag" role="listitem">FAILED</span>
+            </div>
+            <p class="chip-row-note">INSUFFICIENT and MISSING always route to the human-review lane below; the system does not resolve them on its own.</p>
+            <div class="evidence-spread">
+              <section class="evidence-panel">
+                <p class="panel-label">Criterion 01 · Technical compliance</p>
+                <h3><span class="state-chip state-chip--verified">VERIFIED</span></h3>
+                <p class="panel-body">ISO certificate matched the requirement text</p>
+                <p class="panel-meta">SOURCE / bidder technical annexure, page 4</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Criterion 02 · Financial bid</p>
+                <h3><span class="state-chip state-chip--verified">VERIFIED_WITH_QUALIFICATION</span></h3>
+                <p class="panel-body">Bid bond present; notarization date is illegible in the scan</p>
+                <p class="panel-meta">SOURCE / bidder financial annexure, page 2</p>
+              </section>
+              <section class="evidence-panel evidence-panel--caution">
+                <p class="panel-label">Criterion 03 · Past performance</p>
+                <h3><span class="state-chip state-chip--caution">INSUFFICIENT</span></h3>
+                <p class="panel-body">Certificate present, values partially illegible <span class="route-arrow">&#8594;</span> human-review lane</p>
+                <p class="panel-meta">SOURCE / completion certificate, page 1</p>
+              </section>
+              <section class="evidence-panel evidence-panel--caution">
+                <p class="panel-label">Criterion 04 · Delivery timeline</p>
+                <h3><span class="state-chip state-chip--caution">MISSING</span></h3>
+                <p class="panel-body">No document submitted against this criterion <span class="route-arrow">&#8594;</span> human-review lane</p>
+                <p class="panel-meta">SOURCE / none on file</p>
+              </section>
+            </div>
+            <p class="stage-notice"><strong>Real system:</strong> orchestrator convergence (<code>converge_and_verdict</code>) assigns one of the six evidence states above per bidder-criterion pair. INSUFFICIENT and MISSING route to a human-review lane instead of a default score. The system assists a committee; it never replaces one, and auto-deciding a verdict is forbidden by design.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="wireframe-sheet" id="audit-chain" aria-labelledby="audit-chain-title" tabindex="-1">
+        <header class="sheet-header">
+          <div>
+            <p class="folio">Screen 04 / 05</p>
+            <h2 id="audit-chain-title">Audit chain view</h2>
+          </div>
+          <dl class="screen-contract">
+            <div class="contract-item">
+              <dt>Task</dt>
+              <dd>Show the append-only event log for one tender as a hash chain, each row linking to the previous row's hash, with a verification badge.</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Primary action</dt>
+              <dd>Run chain verification</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Error / empty state</dt>
+              <dd>If a row's stored hash does not match its recomputed hash, the badge flips to CHAIN BROKEN and names the first bad row; the system does not auto-repair the chain.</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Mobile collapse</dt>
+              <dd>Stack prev-hash and this-hash under the event description instead of side-by-side columns.</dd>
+            </div>
+          </dl>
+        </header>
+        <div class="frame-stage">
+          <aside class="evidence-index" aria-label="Audit context">
+            <p class="case-line">SYNTHETIC DEMO DATA</p>
+            <p class="case-name">Tender FIC-2026-014</p>
+            <p>Audit log · 42 events (fictional count)</p>
+            <p class="status-line">ILLUSTRATIVE WIREFRAME · NOT LIVE DATA · COMMITTEE-ASSIST, NEVER COMMITTEE-REPLACE</p>
+          </aside>
+          <div class="stage-body">
+            <div class="stage-toolbar">
+              <span class="chain-badge">CHAIN VERIFIED</span>
+              <button class="stage-action" type="button">Run chain verification</button>
+            </div>
+            <div class="hash-table-wrap">
+              <table class="hash-chain-table">
+                <caption>Event log excerpt, event sequence 0039 to 0042 of 42 (fictional, truncated hashes)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Seq</th>
+                    <th scope="col">Event</th>
+                    <th scope="col">Prev hash</th>
+                    <th scope="col">This hash</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>0039</td>
+                    <td>criterion_scored(Bidder B, Criterion 02)</td>
+                    <td class="hash">8f3a19&hellip;c1102b</td>
+                    <td class="hash">21e9d4&hellip;7abc09</td>
+                  </tr>
+                  <tr>
+                    <td>0040</td>
+                    <td>evidence_state_set(Bidder C, Criterion 03, INSUFFICIENT)</td>
+                    <td class="hash">21e9d4&hellip;7abc09</td>
+                    <td class="hash">5b0d2f&hellip;44f2e1</td>
+                  </tr>
+                  <tr>
+                    <td>0041</td>
+                    <td>human_review_assigned(reviewer: fictional name)</td>
+                    <td class="hash">5b0d2f&hellip;44f2e1</td>
+                    <td class="hash">a17093&hellip;9e3dab</td>
+                  </tr>
+                  <tr>
+                    <td>0042</td>
+                    <td>memorandum_drafted(v1)</td>
+                    <td class="hash">a17093&hellip;9e3dab</td>
+                    <td class="hash">c40b7e&hellip;15fa6c</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="stage-notice"><strong>Real system:</strong> a Postgres BEFORE INSERT trigger computes each row's SHA-256 hash from the previous row's hash plus the new event, so the chain is generated by the database, not the application. UPDATE and DELETE are blocked by trigger on this table, and a separate verification endpoint recomputes the chain to confirm it is intact.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="wireframe-sheet" id="recommendation-memo" aria-labelledby="recommendation-memo-title" tabindex="-1">
+        <header class="sheet-header">
+          <div>
+            <p class="folio">Screen 05 / 05</p>
+            <h2 id="recommendation-memo-title">Recommendation memorandum</h2>
+          </div>
+          <dl class="screen-contract">
+            <div class="contract-item">
+              <dt>Task</dt>
+              <dd>Preview the generated committee memorandum, with evidence citations and named sign-off blocks, before it is finalized.</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Primary action</dt>
+              <dd>Send the memorandum to the committee for sign-off</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Error / empty state</dt>
+              <dd>The memorandum stays in DRAFT until every required sign-off block is filled by a named committee member; the system cannot sign on the committee's behalf.</dd>
+            </div>
+            <div class="contract-item">
+              <dt>Mobile collapse</dt>
+              <dd>Stack sign-off blocks vertically; keep each signer's name field visible without opening a drawer.</dd>
+            </div>
+          </dl>
+        </header>
+        <div class="frame-stage">
+          <aside class="evidence-index" aria-label="Memorandum context">
+            <p class="case-line">SYNTHETIC DEMO DATA</p>
+            <p class="case-name">Tender FIC-2026-014</p>
+            <p>Memorandum draft v1</p>
+            <p class="status-line">ILLUSTRATIVE WIREFRAME · NOT LIVE DATA · COMMITTEE-ASSIST, NEVER COMMITTEE-REPLACE</p>
+          </aside>
+          <div class="stage-body">
+            <div class="stage-toolbar">
+              <span class="marker">MEMORANDUM</span>
+              <button class="stage-action" type="button">Send to committee for sign-off</button>
+            </div>
+            <div class="evidence-spread">
+              <section class="evidence-panel">
+                <p class="panel-label">Summary</p>
+                <h3>Recommended award: Bidder A</h3>
+                <p class="panel-body">Meghdoot Instruments (fictional) · composite score 87.4 of 100 (fictional)</p>
+                <p class="panel-meta">STATUS / draft, not final</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Evidence citation</p>
+                <h3>Technical compliance</h3>
+                <p class="panel-body">VERIFIED, see criterion 01 evidence pack</p>
+                <p class="panel-meta">CITATION / evidence view, screen 03</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Evidence citation</p>
+                <h3>Bidder C flag carried forward</h3>
+                <p class="panel-body">1 criterion marked INSUFFICIENT, routed to human review before this draft was assembled</p>
+                <p class="panel-meta">CITATION / evidence view, screen 03</p>
+              </section>
+              <section class="evidence-panel">
+                <p class="panel-label">Sign-off blocks</p>
+                <h3>3 named signers required</h3>
+                <p class="panel-body">Committee chair: name pending &middot; Member 2: name pending &middot; Member 3: name pending</p>
+                <p class="panel-meta">STATUS / DRAFT until all three sign</p>
+              </section>
+            </div>
+            <p class="stage-notice"><strong>Real system:</strong> <code>recommendation_pdf.py</code> assembles the evidence, citations, and scoring already produced by the workflow into a memorandum draft. The committee makes the award decision and signs; the system never fills a sign-off block or finalizes the memorandum on its own.</p>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <section class="what-is-real" aria-labelledby="what-is-real-title">
+      <h2 id="what-is-real-title">What is real</h2>
+      <ul>
+        <li>These five screens are wireframes. They illustrate intended layouts; they are not screenshots of a shipped interface.</li>
+        <li>The underlying capabilities shown here (locked criteria and weights, per-bidder document intake, the six-state evidence model, a hash-chained audit log, and memorandum generation) exist as a working, end-to-end system in a private repository.</li>
+        <li>Evaluator has been run end to end on synthetic bidder data. It has not yet been used by a live tender evaluation committee on a real tender.</li>
+        <li>Every tender reference, bidder name, criterion weight, and hash value on this page is invented for illustration; none refer to a real procurement, department, or company.</li>
+        <li>The system is committee-ASSIST, never committee-REPLACE. INSUFFICIENT and MISSING evidence always route to a named human reviewer, and auto-deciding a verdict is forbidden by design.</li>
+        <li>The audit log's hash chain is generated by a database trigger and is independently verifiable; that mechanism is real. The specific hash values and event counts shown here are fictional placeholders.</li>
+      </ul>
+    </section>
+
+    <footer class="hub-links">
+      <a href="../index.html">Back to hub</a><span class="sep">/</span><a href="evaluator.html">Evaluator product page</a><span class="sep">/</span><a href="tas.html">TAS product page</a><span class="sep">/</span><a href="tas-wireframes.html">TAS wireframes</a>
+    </footer>
+  </body>
+</html>

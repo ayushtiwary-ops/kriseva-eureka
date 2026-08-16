@@ -1,0 +1,13 @@
+{
+  "name": "kriseva-eureka",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "verify:claims": "node scripts/verify-claims.mjs",
+    "checksums": "node scripts/build-checksums.mjs",
+    "release:public": "node scripts/build-public-release.mjs",
+    "count:words": "node scripts/count-words.mjs ANSWER_BANK_2026-08-16.md"
+  }
+}
