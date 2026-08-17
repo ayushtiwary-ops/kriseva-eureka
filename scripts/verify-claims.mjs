@@ -26,6 +26,7 @@ export const DEFAULT_PUBLIC_FILES = Object.freeze([
   'products/evaluator-wireframes.html',
   'products/proof.html',
   'interactive/six-state-demo.html',
+  'interactive/hash-chain.html',
   'deck/index.html',
   'styles/tokens.css',
   'styles/hub.css',

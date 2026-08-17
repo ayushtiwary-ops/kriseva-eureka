@@ -9,6 +9,8 @@ This register governs the KRISEVA Eureka 2026 submission hub: `index.html`, ever
 | Company | KRISEVA AI Private Limited, incorporated May 2026, founder-built | Company registration |
 | Codebase | Roughly 200,000 lines of code across the TAS and Evaluator repositories | Internal line count, August 2026 |
 | Tests | 5,826 automated tests, collected on 16 August 2026 (TAS 4,760, Evaluator 1,066) | `pytest --collect-only`, exit 0, both repositories |
+| Test checkpoint, April | 4,072 collected tests on 30 April 2026 | TAS repository metrics snapshot, `demo_assets/metrics/test_count_verification.json`, generated 30 April 2026 |
+| Test checkpoint, early August | 4,686 collected tests on 4 August 2026 | TAS repository README sections 5.7 and 6, `pytest --collect-only` run recorded 4 August 2026, corroborated by the repository's mistake ledger entries of the same week |
 | Positioning | Evidence-first software for high-stakes institutional decisions; one substrate (source binding, preserved disagreement, explicit uncertainty states, named human accountability, tamper-evident records) under three applications | This register and the three product pages |
 | TAS capabilities | Live GeM keyword discovery over Server-Sent Events with a human review queue; two-layer relevance scoring (deterministic taxonomy plus a multi-agent engine with judge reconciliation); live document acquisition with an explicit fail-closed state; clause-level extraction for PDF, DOCX, and XLSX with local OCR fallback; approval briefs recommending BID, REVIEW, or SKIP, never auto-submitting; a local model gateway (Ollama Gemma 3 4B, Qwen 3.5 9B) with cloud fallback off by default; egress audit logging; encrypted credential storage | TAS private repository |
 | TAS verification | July 2026: 25 of 25 tenders through discovery, extraction, scoring, and persistence with zero errors, stated as an internal technical verification, not customer traction; audit chain verified over 628 rows under concurrency | TAS private repository, live GeM run |
@@ -36,7 +38,7 @@ In addition, every page in scope must hold to:
 - Customer, revenue, pilot, deployment, accuracy-percentage, or regulatory-approval claims not covered by the allowed descriptions above.
 - Counts of interested firms, hackathon placements, incubation status, or DPIIT recognition. These may exist as separately verified private facts; they do not belong on this public hub.
 - Real tender or bid reference numbers, real bidder or customer organization names, real government or defence unit names, or PAN/GSTIN-shaped identifiers, drawn from any private repository or working document.
-- File paths, credentials, tokens, or other content copied from a private repository.
+- File paths, credentials, tokens, or other content copied from a private repository. Bare module or file names that describe a product capability (for example a scorer or extractor module name) are permitted; directory paths, worktree names, and repository layout are not.
 - Named individuals other than the founder, without a current written role and publication record.
 - Undefined alternative product names.
 - Unsupported superlative or hype marketing language of the kind this company's writing standard prohibits (see the founder's internal style guide for the specific disallowed terms); plain, evidence-anchored description only.

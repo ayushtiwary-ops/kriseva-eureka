@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "product": "KRISEVA EUREKA DOSSIER",
   "releaseState": "LOCAL_RELEASE_CANDIDATE",
-  "sourceRevision": "makeover-2026-08-17",
+  "sourceRevision": "final-2026-08-17",
   "publicationPerformed": false,
   "files": [
     {
       "path": "CHECKSUMS.sha256",
-      "sha256": "5113427bccd5693b5dfc7fc23a2f8556e2849b262e1f6ea0f556ae601015e083",
-      "bytes": 966
+      "sha256": "cfa9121fdfc98eea722b81cb34b93a98d200a75a990db36f5e38cb091eb6100e",
+      "bytes": 1060
     },
     {
       "path": "LICENSE",
@@ -92,18 +92,23 @@
     },
     {
       "path": "deck/index.html",
-      "sha256": "f604484a3fe61e18463eb775afcd40f5fc37693f3504c2a79cb3eb96e6b1968e",
-      "bytes": 34276
+      "sha256": "f8a00b39f0e5b4cea7599fa11790a246cc9ca707e79044d8ed441b95ce8e8cf2",
+      "bytes": 34284
     },
     {
       "path": "docs/CLAIMS_REGISTER.md",
-      "sha256": "0606ae3b40a5d76a4995023907e78cb48459173fd4b0bbb5c1bf612dfe0277a0",
-      "bytes": 5693
+      "sha256": "2a913cecb4259b2f3f931fd704ee52b0f44f1e5f78b7c41fc9bb9f305d795aa6",
+      "bytes": 6304
     },
     {
       "path": "index.html",
-      "sha256": "367e17b12a4b2b02e6355f6fe9e771a07b191fe4bbfb27a92c48229e1fd32bb5",
-      "bytes": 20939
+      "sha256": "a291ab4f23aeabb86fa8c7942b02233df424b03021cdad9258e891f21edab278",
+      "bytes": 21037
+    },
+    {
+      "path": "interactive/hash-chain.html",
+      "sha256": "c55f97b54250c2374aa0a77440fd2d01b32a86636cd5fe949adb02e2bae2c926",
+      "bytes": 30289
     },
     {
       "path": "interactive/six-state-demo.html",
@@ -132,8 +137,8 @@
     },
     {
       "path": "products/proof.html",
-      "sha256": "333f6178756ea2a328b809a0313499cfb48cc293de151483f5718794a0f11fba",
-      "bytes": 32817
+      "sha256": "21889b0e70cb458eb3c2e8c6525f5f839269de9391eb68aa611e7e7fd216785b",
+      "bytes": 32826
     },
     {
       "path": "products/tas-wireframes.html",
@@ -147,8 +152,8 @@
     },
     {
       "path": "scripts/build-checksums.mjs",
-      "sha256": "0f5e27f92afbfe21b0fbf8cf4730a070a07d67c7e2023cd25e4a3858b976660c",
-      "bytes": 1700
+      "sha256": "650d6b9041c8170a0b0936e2fbbb72711d2f2e42012429e73aba5dde5003106e",
+      "bytes": 1733
     },
     {
       "path": "scripts/build-public-release.mjs",
@@ -162,8 +167,8 @@
     },
     {
       "path": "scripts/verify-claims.mjs",
-      "sha256": "23d468d698b7204d5a5e947f908e4611012a059cf1b57c7aedb598be5876c7f7",
-      "bytes": 14426
+      "sha256": "f60f34e5c2b12132bd9fa7ed4250bcc9f90d6c9c0115d460b0ac0632b42458ef",
+      "bytes": 14459
     },
     {
       "path": "styles/hub.css",

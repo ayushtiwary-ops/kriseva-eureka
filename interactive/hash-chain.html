@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="A synthetic, interactive demonstration of a tamper-evident hash chain for evaluation decision history.">
+  <link rel="icon" href="data:,">
+  <title>Tamper-evident chain, synthetic demonstration</title>
+  <style>
+    :root {
+      --paper: #DED6C9;
+      --surface: #F3EDE0;
+      --ink: #0F0E0B;
+      --navy: #0A1F44;
+      --brass: #A87229;
+      --rule: rgba(10,31,68,0.42);
+      --faint: rgba(10,31,68,0.09);
+      --soft-navy: rgba(10,31,68,0.16);
+      --soft-brass: rgba(168,114,41,0.13);
+      --shadow: rgba(10,31,68,0.12);
+      --verify-ok: #2E5E36;
+      --verify-ok-soft: rgba(46,94,54,0.13);
+      --verify-fail: #7A2A2A;
+      --verify-fail-soft: rgba(122,42,42,0.13);
+      --ease-out: cubic-bezier(.2,.78,.2,1);
+      --micro: 160ms;
+      --scene: 300ms;
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--paper); color: var(--ink); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        linear-gradient(rgba(10,31,68,0.025) 1px, transparent 1px),
+        var(--paper);
+      background-size: 100% 12px, auto;
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    button, input { font: inherit; }
+    button { touch-action: manipulation; }
+    a { color: inherit; }
+    .shell { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+    .label {
+      margin: 0;
+      color: var(--navy);
+      font: 700 11px/1.35 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 12px;
+      left: -999px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border: 1px solid var(--navy);
+      background: var(--surface);
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .skip-link:focus { left: 12px; }
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible,
+    [tabindex="0"]:focus-visible {
+      outline: 3px solid var(--brass);
+      outline-offset: 3px;
+    }
+
+    .masthead {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .wordmark { display: flex; align-items: center; gap: 12px; color: var(--navy); }
+    .wordmark svg { width: 34px; height: 34px; flex: 0 0 auto; }
+    .wordmark strong { font: 400 19px Georgia, serif; letter-spacing: .09em; }
+    .wordmark span { padding-left: 12px; border-left: 1px solid var(--brass); }
+    .back-link {
+      position: relative;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .back-link::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 7px;
+      left: 0;
+      height: 1px;
+      background: var(--brass);
+      transform: scaleX(.22);
+      transform-origin: left;
+      transition: transform var(--micro) ease-out;
+    }
+    .back-link:hover::after,
+    .back-link:focus-visible::after { transform: scaleX(1); }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 40px;
+      align-items: end;
+      padding: 44px 0 32px;
+    }
+    .synthetic-label { color: var(--brass); }
+    .intro h1 {
+      max-width: 760px;
+      margin: 12px 0 15px;
+      color: var(--navy);
+      font: 400 clamp(36px, 4.6vw, 58px)/1.05 Georgia, serif;
+      letter-spacing: -.03em;
+      text-wrap: balance;
+    }
+    .intro-copy { max-width: 680px; margin: 0; font-size: 17px; }
+    .chain-status {
+      min-width: 168px;
+      padding: 14px 18px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--navy);
+      text-align: right;
+    }
+    .chain-status strong { display: block; font: 400 34px Georgia, serif; }
+    .chain-status span { display: block; margin-top: 4px; }
+
+    .ledger {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      box-shadow: 0 24px 70px var(--shadow);
+    }
+    .ledger::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(680px circle at 88% 0%, rgba(168,114,41,0.09), transparent 55%);
+    }
+    .ledger > * { position: relative; z-index: 1; }
+    .ledger-meta {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px 22px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .ledger-meta span:last-child { text-align: right; }
+
+    .ledger-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; }
+    .chain-panel { min-width: 0; padding: 26px 24px 30px; border-right: 1px solid var(--rule); }
+    .chain-title { padding-bottom: 16px; border-bottom: 1px solid var(--rule); margin-bottom: 22px; }
+
+    .chain { list-style: none; margin: 0; padding: 0; }
+    .record { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 16px; padding-bottom: 26px; }
+    .record:last-child { padding-bottom: 0; }
+    .record::before {
+      content: "";
+      position: absolute;
+      left: 13px;
+      top: 22px;
+      bottom: -26px;
+      width: 2px;
+      background: var(--brass);
+    }
+    .record:last-child::before { display: none; }
+    .record[data-status="ok"]::before { background: var(--verify-ok); }
+    .record[data-status="fail"]::before { background: var(--verify-fail); }
+    .record-node {
+      position: relative;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      margin: 0 auto;
+      border: 2px solid var(--brass);
+      border-radius: 50%;
+      background: var(--surface);
+      transition: background var(--micro) ease-out, border-color var(--micro) ease-out;
+    }
+    .record[data-status="checking"] .record-node { background: var(--brass); }
+    .record[data-status="ok"] .record-node { border-color: var(--verify-ok); background: var(--verify-ok); }
+    .record[data-status="fail"] .record-node { border-color: var(--verify-fail); background: var(--verify-fail); }
+
+    .record-body { min-width: 0; }
+    .record-view {
+      width: 100%;
+      display: block;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      text-align: left;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: background var(--micro) ease-out, border-color var(--micro) ease-out, box-shadow var(--micro) ease-out;
+    }
+    .record-view:hover,
+    .record-view:focus-visible { border-color: var(--navy); box-shadow: 0 8px 20px var(--shadow); }
+    .record[data-status="checking"] .record-view { border-color: var(--brass); background: var(--soft-brass); }
+    .record[data-status="ok"] .record-view { border-color: var(--verify-ok); background: var(--verify-ok-soft); }
+    .record[data-status="fail"] .record-view { border-color: var(--verify-fail); background: var(--verify-fail-soft); }
+    .record-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .record-id { color: var(--brass); }
+    .edited-tag { padding: 2px 6px; border: 1px solid var(--brass); color: var(--brass); }
+    .record-note { display: block; margin: 10px 0; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+    .record-hashes { display: flex; gap: 22px; flex-wrap: wrap; }
+    .hash-row { display: flex; align-items: baseline; gap: 8px; }
+    .hash-tag { color: var(--brass); }
+    .hash-value { font: 700 12px/1.3 ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--navy); overflow-wrap: anywhere; }
+    .record-status { display: block; margin-top: 12px; color: var(--navy); }
+    .record[data-status="ok"] .record-status { color: var(--verify-ok); }
+    .record[data-status="fail"] .record-status { color: var(--verify-fail); }
+
+    .record-edit { padding: 14px 16px; border: 1px solid var(--brass); background: var(--soft-brass); }
+    .record-edit label { display: block; margin-bottom: 8px; }
+    .record-edit input {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 10px 12px;
+      font: 15px Georgia, serif;
+    }
+    .record-edit-actions { display: flex; gap: 10px; margin-top: 12px; }
+
+    .btn {
+      min-height: 46px;
+      border: 1px solid var(--navy);
+      background: transparent;
+      color: var(--navy);
+      padding: 10px 16px;
+      font: 700 10px/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background var(--micro) ease-out, color var(--micro) ease-out, box-shadow var(--micro) ease-out;
+    }
+    .btn:hover:not(:disabled),
+    .btn:focus-visible:not(:disabled) { background: var(--navy); color: var(--surface); }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-primary { border-color: var(--brass); background: var(--brass); color: var(--surface); }
+    .btn-primary:hover:not(:disabled),
+    .btn-primary:focus-visible:not(:disabled) { background: var(--navy); border-color: var(--navy); color: var(--surface); }
+
+    .controls-panel { min-width: 0; padding: 26px 24px 30px; }
+    .controls-title { padding-bottom: 16px; border-bottom: 1px solid var(--rule); margin-bottom: 20px; }
+    .control-block { padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid var(--rule); }
+    .control-block:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+    .field label { display: block; margin-bottom: 8px; }
+    .field input {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 10px 12px;
+      font: 15px Georgia, serif;
+      margin-bottom: 10px;
+    }
+    .field-error { min-height: 16px; margin: 0 0 10px; color: var(--verify-fail); font-size: 12px; }
+    .control-note { margin: 10px 0 0; font-size: 13px; color: rgba(15,14,11,0.72); }
+    .verify-controls { display: flex; gap: 10px; flex-wrap: wrap; }
+    .verify-result { margin-top: 16px; }
+    .stamp { display: inline-block; padding: 14px 18px; border: 3px double var(--navy); transform: rotate(-1.4deg); }
+    .stamp-ok { border-color: var(--verify-ok); color: var(--verify-ok); }
+    .stamp-fail { border-color: var(--verify-fail); color: var(--verify-fail); transform: rotate(1.1deg); }
+    .stamp-text { display: block; margin: 0; font: 700 21px/1.2 Georgia, serif; letter-spacing: .05em; }
+    .stamp-sub { display: block; margin-top: 6px; color: var(--navy); }
+    .fail-message { margin: 0; max-width: 42ch; color: var(--verify-fail); font: 400 16px/1.45 Georgia, serif; }
+    .fail-detail { display: block; margin-top: 8px; color: var(--navy); }
+
+    .closing-line {
+      margin: 0;
+      padding: 24px 24px 28px;
+      border-top: 1px solid var(--rule);
+      color: var(--navy);
+      font: 400 20px/1.4 Georgia, serif;
+    }
+    .closing-line b { font-style: normal; border-left: 3px solid var(--brass); padding-left: 14px; display: block; }
+    .motion-note { margin: 16px 0 0; color: rgba(15,14,11,0.7); font-size: 13px; }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding: 26px 0 46px; color: var(--navy); }
+
+    @keyframes record-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .record.entering { animation: record-enter 300ms var(--ease-out) both; }
+
+    @media (max-width: 1020px) {
+      .shell { width: min(760px, calc(100% - 30px)); }
+      .ledger-body { grid-template-columns: 1fr; }
+      .chain-panel { border-right: 0; border-bottom: 1px solid var(--rule); }
+      .intro { grid-template-columns: 1fr; }
+      .chain-status { text-align: left; }
+    }
+    @media (max-width: 620px) {
+      .shell { width: min(100% - 24px, 560px); }
+      .masthead { min-height: 70px; }
+      .wordmark span { display: none; }
+      .ledger::before { display: none; }
+      .record-hashes { flex-direction: column; gap: 6px; }
+      .verify-controls { flex-direction: column; }
+      .verify-controls .btn { width: 100%; }
+      footer { display: block; }
+      footer span + span { margin-top: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition-property: opacity !important;
+        transition-duration: 120ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#chain-panel">Skip to the record chain</a>
+
+  <header class="masthead shell">
+    <div class="wordmark" aria-label="KRISEVA">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2 33 10v16l-15 8-15-8V10Z" fill="none" stroke="#0A1F44" stroke-width="1.5"/><path d="m11 13 7-4 7 4v8l-7 4-7-4Z" fill="none" stroke="#A87229" stroke-width="1.5"/></svg>
+      <strong>KRISEVA</strong>
+      <span class="label">Chain integrity audit</span>
+    </div>
+    <a class="back-link" href="../index.html">Back to the dossier</a>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="label synthetic-label">INTERACTIVE DEMONSTRATION. ALL DATA SYNTHETIC.</p>
+        <h1 id="page-title">Edit one character. Watch the chain refuse to forgive it.</h1>
+        <p class="intro-copy">Six synthetic evaluation events are linked by hash. Add a record, verify the chain, then edit one character in any record to see verification fail from that exact point forward.</p>
+      </div>
+      <div class="chain-status" aria-live="polite" aria-label="Chain status">
+        <strong id="record-count">6</strong>
+        <span class="label">Records in chain</span>
+      </div>
+    </section>
+
+    <section class="ledger" aria-label="Synthetic tamper-evident chain">
+      <div class="ledger-meta label"><span>Tender / FIC-2026-021</span><span>Meghdoot Instruments (fictional)</span></div>
+
+      <div class="ledger-body">
+        <div class="chain-panel" id="chain-panel">
+          <p class="label chain-title">Decision chain</p>
+          <p id="record-edit-hint" class="visually-hidden">Activate a record to edit its note by one character.</p>
+          <ol class="chain" id="chain" aria-label="Decision record chain"></ol>
+        </div>
+
+        <aside class="controls-panel" aria-label="Chain controls">
+          <p class="label controls-title">Chain controls</p>
+
+          <form class="control-block" id="add-form" aria-label="Add a record">
+            <div class="field">
+              <label class="label" for="new-note">New record note</label>
+              <input type="text" id="new-note" maxlength="140" autocomplete="off" placeholder="e.g. Reviewed clause 2.4 against the turnover statement" aria-describedby="add-error">
+              <p class="field-error" id="add-error" aria-live="polite"></p>
+            </div>
+            <button type="submit" class="btn btn-primary" id="add-btn">Add a record</button>
+          </form>
+
+          <div class="control-block">
+            <div class="verify-controls">
+              <button type="button" class="btn btn-primary" id="verify-btn">Verify chain</button>
+              <button type="button" class="btn" id="restore-btn" hidden>Restore history</button>
+            </div>
+            <p class="control-note">Click any record on the left to edit one character, then verify again.</p>
+            <div class="verify-result" id="verify-result" aria-live="polite"></div>
+          </div>
+        </aside>
+      </div>
+
+      <p class="closing-line"><b>In Evaluator, this chain is enforced by database triggers. Updates and deletes are blocked at the engine, not by policy.</b></p>
+    </section>
+
+    <p class="motion-note">Add, verify, edit, and restore. Motion preferences are respected.</p>
+  </main>
+
+  <noscript><p class="shell">This demonstration needs JavaScript for interaction. The six synthetic chain records remain visible once scripts run.</p></noscript>
+  <footer class="shell"><span class="label">Fictional case. Synthetic evidence. No live procurement data.</span><span class="label">Chain-integrity demonstration</span></footer>
+
+  <template id="record-template">
+    <li class="record" data-status="idle">
+      <span class="record-node" aria-hidden="true"></span>
+      <div class="record-body">
+        <button type="button" class="record-view" data-role="view" aria-describedby="record-edit-hint">
+          <span class="record-top">
+            <span class="record-id label" data-role="id"></span>
+            <span class="record-time label" data-role="time"></span>
+            <span class="edited-tag label" data-role="edited-tag" hidden>Edited</span>
+          </span>
+          <span class="record-note" data-role="note"></span>
+          <span class="record-hashes">
+            <span class="hash-row"><span class="hash-tag label">Hash</span><span class="hash-value" data-role="hash-out"></span></span>
+            <span class="hash-row"><span class="hash-tag label">Prev</span><span class="hash-value" data-role="prev-out"></span></span>
+          </span>
+          <span class="record-status label" data-role="status">Not yet verified</span>
+        </button>
+        <form class="record-edit" data-role="edit-form" hidden>
+          <label class="label" data-role="edit-label"></label>
+          <input type="text" class="edit-input" data-role="edit-input" maxlength="140" autocomplete="off">
+          <div class="record-edit-actions">
+            <button type="submit" class="btn btn-primary">Apply edit</button>
+            <button type="button" class="btn" data-role="cancel-edit">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </li>
+  </template>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const GENESIS_SEED = "GENESIS-SEED-VALUE-0";
+      const HASH_PREFIX_LEN = 12;
+
+      const SEED_RECORDS = Object.freeze([
+        { id: "C-01", time: "14:02", note: "Criterion C-01 marked VERIFIED by Meera Kulkarni (fictional), 14:02." },
+        { id: "C-02", time: "14:07", note: "Criterion C-02 routed to human review by Arjun Deshpande (fictional), 14:07." },
+        { id: "C-03", time: "14:11", note: "Criterion C-03 marked VERIFIED WITH QUALIFICATION by Meera Kulkarni (fictional), 14:11." },
+        { id: "C-04", time: "14:15", note: "Criterion C-04 marked MISSING by Farah Sheikh (fictional), 14:15." },
+        { id: "C-05", time: "14:19", note: "Criterion C-05 flagged REQUIRES DEMONSTRATION by Arjun Deshpande (fictional), 14:19." },
+        { id: "C-06", time: "14:24", note: "Criterion C-06 marked FAILED by Meera Kulkarni (fictional), 14:24." },
+      ]);
+
+      const STATUS_TEXT = Object.freeze({
+        idle: "Not yet verified",
+        checking: "Checking",
+        ok: "Verified",
+        fail: "Verification failed",
+      });
+
+      let subtleAvailable = !!(window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === "function");
+
+      function fallbackHash(text) {
+        // Tiny synchronous fallback, used only when SubtleCrypto is unavailable or blocked.
+        let h1 = 0x811c9dc5;
+        let h2 = (0x1000193 ^ text.length) >>> 0;
+        for (let i = 0; i < text.length; i += 1) {
+          const c = text.charCodeAt(i);
+          h1 = Math.imul(h1 ^ c, 16777619) >>> 0;
+          h2 = Math.imul((h2 ^ c) + 0x9e3779b9, 2246822519) >>> 0;
+        }
+        const hex = (n) => (n >>> 0).toString(16).padStart(8, "0");
+        return hex(h1) + hex(h2 ^ h1) + hex(h2) + hex((h1 ^ 0x9e3779b9) >>> 0);
+      }
+
+      async function sha256Hex(text) {
+        if (subtleAvailable) {
+          try {
+            const bytes = new TextEncoder().encode(text);
+            const digest = await window.crypto.subtle.digest("SHA-256", bytes);
+            return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+          } catch (err) {
+            subtleAvailable = false;
+          }
+        }
+        return fallbackHash(text);
+      }
+
+      function prefixOf(hash) { return hash.slice(0, HASH_PREFIX_LEN); }
+      function wait(ms) { return new Promise((resolve) => setTimeout(resolve, ms)); }
+      function reducedMotion() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+
+      const chainList = document.querySelector("#chain");
+      const recordTemplate = document.querySelector("#record-template");
+      const recordCountEl = document.querySelector("#record-count");
+      const addForm = document.querySelector("#add-form");
+      const newNoteInput = document.querySelector("#new-note");
+      const addError = document.querySelector("#add-error");
+      const addBtn = document.querySelector("#add-btn");
+      const verifyBtn = document.querySelector("#verify-btn");
+      const restoreBtn = document.querySelector("#restore-btn");
+      const verifyResult = document.querySelector("#verify-result");
+
+      const state = { chain: [] };
+      let uidCounter = 0;
+      let activeEditRecord = null;
+      let verifying = false;
+      let nextMinuteTotal = 14 * 60 + 29;
+      let nextRecordNumber = 7;
+
+      function nextTime() {
+        const h = Math.floor(nextMinuteTotal / 60) % 24;
+        const m = nextMinuteTotal % 60;
+        nextMinuteTotal += 5;
+        return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+      }
+      function nextRecordId() { return `REC-${String(nextRecordNumber++).padStart(2, "0")}`; }
+      function updateRecordCount() { recordCountEl.textContent = String(state.chain.length); }
+
+      function clearVerifyResult() { verifyResult.textContent = ""; }
+
+      function showSuccessStamp(count) {
+        clearVerifyResult();
+        const stamp = document.createElement("div");
+        stamp.className = "stamp stamp-ok";
+        const text = document.createElement("strong");
+        text.className = "stamp-text";
+        text.textContent = "CHAIN VERIFIED";
+        const sub = document.createElement("span");
+        sub.className = "stamp-sub label";
+        sub.textContent = `${count} of ${count} links match.`;
+        stamp.append(text, sub);
+        verifyResult.appendChild(stamp);
+      }
+
+      function showFailureStamp(recordId) {
+        clearVerifyResult();
+        const stamp = document.createElement("div");
+        stamp.className = "stamp stamp-fail";
+        const msg = document.createElement("p");
+        msg.className = "fail-message";
+        msg.textContent = "History does not forgive edits. Verification fails at the exact point of tampering.";
+        const detail = document.createElement("span");
+        detail.className = "fail-detail label";
+        detail.textContent = `Verification failed at record ${recordId}.`;
+        stamp.append(msg, detail);
+        verifyResult.appendChild(stamp);
+      }
+
+      function resetVerifyVisuals() {
+        for (const record of state.chain) record.setStatus("idle");
+        clearVerifyResult();
+        restoreBtn.hidden = true;
+      }
+
+      function createRecordElement(record) {
+        const fragment = recordTemplate.content.cloneNode(true);
+        const li = fragment.querySelector(".record");
+        const viewBtn = li.querySelector('[data-role="view"]');
+        const idEl = li.querySelector('[data-role="id"]');
+        const timeEl = li.querySelector('[data-role="time"]');
+        const noteEl = li.querySelector('[data-role="note"]');
+        const hashOut = li.querySelector('[data-role="hash-out"]');
+        const prevOut = li.querySelector('[data-role="prev-out"]');
+        const statusEl = li.querySelector('[data-role="status"]');
+        const editedTag = li.querySelector('[data-role="edited-tag"]');
+        const editForm = li.querySelector('[data-role="edit-form"]');
+        const editInput = li.querySelector('[data-role="edit-input"]');
+        const editLabel = li.querySelector('[data-role="edit-label"]');
+        const cancelBtn = li.querySelector('[data-role="cancel-edit"]');
+
+        const uid = uidCounter++;
+        editInput.id = `edit-input-${uid}`;
+        editLabel.setAttribute("for", editInput.id);
+
+        idEl.textContent = record.id;
+        timeEl.textContent = record.time;
+
+        function refresh() {
+          noteEl.textContent = record.note;
+          hashOut.textContent = prefixOf(record.hash);
+          prevOut.textContent = record.prevHash === GENESIS_SEED ? "GENESIS" : prefixOf(record.prevHash);
+          editedTag.hidden = record.note === record.originalNote;
+        }
+
+        function enterEditMode() {
+          if (activeEditRecord && activeEditRecord !== record) activeEditRecord.exitEditMode(true);
+          editInput.value = record.note;
+          editLabel.textContent = `Edit record ${record.id}`;
+          viewBtn.hidden = true;
+          editForm.hidden = false;
+          activeEditRecord = record;
+          editInput.focus();
+          editInput.select();
+        }
+
+        function exitEditMode(commit) {
+          if (commit) {
+            const value = editInput.value.trim();
+            if (value.length > 0 && value !== record.note) {
+              record.note = value;
+              refresh();
+              resetVerifyVisuals();
+            }
+          }
+          editForm.hidden = true;
+          viewBtn.hidden = false;
+          if (activeEditRecord === record) activeEditRecord = null;
+          viewBtn.focus();
+        }
+
+        viewBtn.addEventListener("click", enterEditMode);
+        cancelBtn.addEventListener("click", () => exitEditMode(false));
+        editForm.addEventListener("submit", (event) => { event.preventDefault(); exitEditMode(true); });
+        editInput.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") { event.preventDefault(); exitEditMode(false); }
+        });
+
+        record.refresh = refresh;
+        record.exitEditMode = exitEditMode;
+        record.setStatus = (status) => {
+          li.dataset.status = status;
+          statusEl.textContent = STATUS_TEXT[status];
+        };
+
+        refresh();
+        record.setStatus("idle");
+        record.el = li;
+        return li;
+      }
+
+      async function buildInitialChain() {
+        let prevHash = GENESIS_SEED;
+        for (const seed of SEED_RECORDS) {
+          const hash = await sha256Hex(seed.note + prevHash);
+          const record = { id: seed.id, time: seed.time, originalNote: seed.note, note: seed.note, hash, prevHash };
+          const li = createRecordElement(record);
+          chainList.appendChild(li);
+          state.chain.push(record);
+          prevHash = hash;
+        }
+        updateRecordCount();
+      }
+
+      addForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const raw = newNoteInput.value.trim();
+        if (!raw) {
+          addError.textContent = "Type a short note before adding a record.";
+          newNoteInput.focus();
+          return;
+        }
+        addError.textContent = "";
+        addBtn.disabled = true;
+        try {
+          const prevHash = state.chain.length ? state.chain[state.chain.length - 1].hash : GENESIS_SEED;
+          const time = nextTime();
+          const id = nextRecordId();
+          const hash = await sha256Hex(raw + prevHash);
+          const record = { id, time, originalNote: raw, note: raw, hash, prevHash };
+          const li = createRecordElement(record);
+          chainList.appendChild(li);
+          state.chain.push(record);
+          if (!reducedMotion()) {
+            li.classList.add("entering");
+            li.addEventListener("animationend", () => li.classList.remove("entering"), { once: true });
+          }
+          resetVerifyVisuals();
+          updateRecordCount();
+          newNoteInput.value = "";
+          newNoteInput.focus();
+        } finally {
+          addBtn.disabled = false;
+        }
+      });
+
+      async function runVerify() {
+        if (verifying) return;
+        verifying = true;
+        if (activeEditRecord) activeEditRecord.exitEditMode(true);
+        verifyBtn.disabled = true;
+        restoreBtn.hidden = true;
+        clearVerifyResult();
+
+        const reduced = reducedMotion();
+        const stepDelay = reduced ? 0 : 240;
+        const settleDelay = reduced ? 0 : 110;
+        let brokenAt = null;
+
+        for (let i = 0; i < state.chain.length; i += 1) {
+          const record = state.chain[i];
+          record.setStatus("checking");
+          if (stepDelay) await wait(stepDelay);
+
+          const recomputed = await sha256Hex(record.note + record.prevHash);
+          const selfOk = recomputed === record.hash;
+          const linkOk = i === 0 ? true : record.prevHash === state.chain[i - 1].hash;
+          const ok = selfOk && linkOk && brokenAt === null;
+          if (!ok && brokenAt === null) brokenAt = i;
+
+          record.setStatus(ok ? "ok" : "fail");
+          if (settleDelay) await wait(settleDelay);
+        }
+
+        verifyBtn.disabled = false;
+        verifying = false;
+
+        if (brokenAt === null) {
+          showSuccessStamp(state.chain.length);
+        } else {
+          showFailureStamp(state.chain[brokenAt].id);
+          restoreBtn.hidden = false;
+        }
+      }
+
+      async function restoreHistory() {
+        if (activeEditRecord) activeEditRecord.exitEditMode(false);
+        for (const record of state.chain) {
+          record.note = record.originalNote;
+          record.refresh();
+        }
+        restoreBtn.hidden = true;
+        clearVerifyResult();
+        await runVerify();
+      }
+
+      verifyBtn.addEventListener("click", runVerify);
+      restoreBtn.addEventListener("click", restoreHistory);
+
+      buildInitialChain();
+    })();
+  </script>
+</body>
+</html>
