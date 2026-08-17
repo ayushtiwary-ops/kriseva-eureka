@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "product": "KRISEVA EUREKA DOSSIER",
   "releaseState": "LOCAL_RELEASE_CANDIDATE",
-  "sourceRevision": "final-2026-08-17",
+  "sourceRevision": "logo-fix-2026-08-17",
   "publicationPerformed": false,
   "files": [
     {
       "path": "CHECKSUMS.sha256",
-      "sha256": "cfa9121fdfc98eea722b81cb34b93a98d200a75a990db36f5e38cb091eb6100e",
+      "sha256": "bf663cf9fc50d2f4097a260da2f0d110a43596e1e88a9c44eb74913a85fc1281",
       "bytes": 1060
     },
     {
@@ -107,13 +107,13 @@
     },
     {
       "path": "interactive/hash-chain.html",
-      "sha256": "c55f97b54250c2374aa0a77440fd2d01b32a86636cd5fe949adb02e2bae2c926",
-      "bytes": 30289
+      "sha256": "e26989228c38d900cdcbca3837d7fc86133fdde85ce8a2ec730f8ccf8045004f",
+      "bytes": 30419
     },
     {
       "path": "interactive/six-state-demo.html",
-      "sha256": "189f87ef86a7712fafa50b342a0fc1d0061a4153ca2d7fcb48f67183eaaab9f1",
-      "bytes": 85657
+      "sha256": "9092aeaf3cde562d98ca80500ccf58e225807b95401651ca661c8f2bdd5ea45e",
+      "bytes": 85787
     },
     {
       "path": "package.json",
