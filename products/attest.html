@@ -34,7 +34,7 @@
         <p class="eyebrow">01 / What the live dossier proves</p>
         <h2 id="attest-proof-title">Public, checkable, and running today.</h2>
         <ul class="notes-list">
-          <li>251 automated checks: 154 unit tests and 97 browser tests, covering the review workflow end to end.</li>
+          <li>251 automated checks<sup class="footnote-ref"><a href="#fn-1" id="fnref-1">1</a></sup>: 154 unit tests and 97 browser tests, covering the review workflow end to end.</li>
           <li>One recorded local model run, captured once and replayed in the browser by digest verification, rather than re-invoked on every visit.</li>
           <li>A published evaluation harness scored against synthetic data. It is explicitly not a production accuracy claim.</li>
           <li>Tamper-evident SHA-256 manifests over every exported evidence record.</li>
@@ -61,9 +61,22 @@
       </section>
     </main>
 
-    <footer>
-      <p>Ayush Tiwary, founder · KRISEVA AI Private Limited</p>
-      <p><a target="_blank" href="https://ayushtiwary-ops.github.io/kriseva-attest/" rel="noopener">ATTEST live dossier</a> · <a target="_blank" href="https://github.com/ayushtiwary-ops/kriseva-attest" rel="noopener">ATTEST repository</a></p>
+    <ol class="footnotes">
+      <li id="fn-1">154 unit checks plus 97 browser checks, counted live on 16 August 2026. <a class="footnote-back" href="#fnref-1" aria-label="Back to reference 1">&#8617;</a></li>
+    </ol>
+
+    <footer class="hub-links" aria-label="Exhibit index">
+      <ol>
+        <li><a href="../index.html">Dossier</a></li>
+        <li><a href="tas.html">TAS</a></li>
+        <li><a href="tas-wireframes.html">TAS wireframes</a></li>
+        <li><a href="evaluator.html">Evaluator</a></li>
+        <li><a href="evaluator-wireframes.html">Evaluator wireframes</a></li>
+        <li><a href="attest.html" aria-current="page">ATTEST</a></li>
+        <li><a href="proof.html">Proof visualized</a></li>
+        <li><a href="../deck/">Company deck</a></li>
+        <li>Interactive demos: <a href="../interactive/six-state-demo.html">Six-state evidence demo</a><span class="sep">/</span><a href="../interactive/hash-chain.html">Hash-chain demo</a></li>
+      </ol>
     </footer>
   </body>
 </html>

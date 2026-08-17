@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="24" viewBox="0 0 124 24" role="img" aria-label="Static site: zero dependencies">
+  <title>Static site: zero dependencies</title>
+  <clipPath id="clip"><rect width="124" height="24" rx="3"/></clipPath>
+  <g clip-path="url(#clip)">
+    <rect width="124" height="24" fill="#f3ede0"/>
+    <rect width="62" height="24" fill="#0a1f44"/>
+    <rect x="62" width="3" height="24" fill="#a87229"/>
+  </g>
+  <rect x="0.5" y="0.5" width="123" height="23" rx="3" fill="none" stroke="#a87229" stroke-width="1"/>
+  <text x="31.0" y="15.5" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="10" letter-spacing="0.6" fill="#f3ede0" text-anchor="middle">STATIC</text>
+  <text x="93.0" y="15.5" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-size="10" letter-spacing="0.6" fill="#0a1f44" text-anchor="middle" font-weight="600">0 DEPS</text>
+</svg>

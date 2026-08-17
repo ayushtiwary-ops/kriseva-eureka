@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Eleven-slide company deck for the Eureka 2026 submission: evidence-first software for high-stakes institutional decisions.">
+    <meta name="theme-color" content="#0A1F44">
     <title>KRISEVA &middot; Eureka 2026 deck</title>
     <style>
       /* ---------------------------------------------------------------
@@ -42,6 +43,11 @@
          Reset and base
          ------------------------------------------------------------- */
       * { box-sizing: border-box; }
+
+      ::selection {
+        background: var(--kriseva-brass);
+        color: var(--kriseva-paper-raised);
+      }
 
       html {
         scroll-snap-type: y mandatory;
@@ -136,9 +142,11 @@
         display: block;
         width: 9px;
         height: 9px;
-        border: 1px solid var(--kriseva-navy);
+        border: 1px solid var(--kriseva-paper-raised);
         border-radius: 50%;
-        background: transparent;
+        background: var(--kriseva-paper-raised);
+        /* difference blend keeps the dots visible on navy and paper slides alike */
+        mix-blend-mode: difference;
         transition: background 120ms ease, transform 120ms ease;
       }
       .deck-nav a:hover,
@@ -228,6 +236,7 @@
         letter-spacing: -0.03em;
         line-height: 1.04;
         font-size: clamp(32px, 4.6vw, 60px);
+        text-wrap: balance;
       }
 
       .lede {
@@ -279,7 +288,8 @@
       }
       .numbered-list li::before {
         content: counter(item, decimal-leading-zero);
-        color: var(--kriseva-brass);
+        /* darker gold: brass fails AA for small text on the paper ground */
+        color: #734e1c;
         font-family: var(--font-mono);
         font-size: 13px;
         font-weight: 700;
@@ -505,6 +515,7 @@
         letter-spacing: -0.03em;
         line-height: 1.05;
         font-size: clamp(38px, 6vw, 76px);
+        text-wrap: balance;
       }
       .cover-meta {
         display: flex;
@@ -523,11 +534,57 @@
       .cover-meta span {
         display: block;
         margin-top: 4px;
-        color: var(--kriseva-brass);
+        /* lighter gold: brass fails AA for small text on the navy cover */
+        color: #cd8b32;
         font-size: 11px;
         letter-spacing: 0.14em;
         text-transform: uppercase;
       }
+
+      /* ---------------------------------------------------------------
+         Colophon footer: a compact inline copy of the sitewide exhibit
+         index in styles/hub.css. This deck is standalone and does not
+         load that sheet, so the same idiom (understated mono index,
+         leading-zero counter matching .numbered-list li::before above)
+         is reproduced here directly, with this deck's own tokens.
+         ------------------------------------------------------------- */
+      .deck-links {
+        scroll-snap-align: none;
+        border-top: var(--rule) solid var(--kriseva-navy);
+        padding: 28px clamp(28px, 6vw, 64px) 40px;
+        color: var(--kriseva-navy);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .deck-links ol {
+        counter-reset: deck-links;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0;
+        list-style: none;
+      }
+      .deck-links li {
+        counter-increment: deck-links;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 10px;
+        padding: 9px 0;
+        border-top: var(--rule) solid var(--rule-soft);
+      }
+      .deck-links li:first-child { border-top: 0; }
+      .deck-links li::before {
+        content: counter(deck-links, decimal-leading-zero);
+        flex-shrink: 0;
+        color: var(--kriseva-brass);
+        font-weight: 700;
+      }
+      .deck-links a { text-decoration: none; }
+      .deck-links a:hover { text-decoration: underline; }
+      .deck-links .sep { color: var(--rule-soft); }
+      .deck-links [aria-current="page"] { color: rgba(10, 31, 68, 0.55); }
 
       /* ---------------------------------------------------------------
          Responsive
@@ -563,7 +620,8 @@
 
         .deck-nav,
         .print-note,
-        .skip-link {
+        .skip-link,
+        .deck-links {
           display: none !important;
         }
 
@@ -752,10 +810,10 @@
             </div>
             <div class="stat-tile">
               <p class="stat-figure">25/25</p>
-              <p class="stat-caption">Live GeM candidate tenders, zero errors. Internal technical verification against a public portal, not customer traction.</p>
+              <p class="stat-caption">Live GeM candidate tenders, zero errors.</p>
             </div>
           </div>
-          <p class="proof-footer">All founder-built since May 2026.</p>
+          <p class="proof-footer">All founder-built since May 2026. The GeM run is an internal technical verification against a public portal, not customer traction.</p>
         </div>
       </section>
 
@@ -837,5 +895,19 @@
       </section>
 
     </main>
+
+    <footer class="deck-links" aria-label="Exhibit index">
+      <ol>
+        <li><a href="../index.html">Dossier</a></li>
+        <li><a href="../products/tas.html">TAS</a></li>
+        <li><a href="../products/tas-wireframes.html">TAS wireframes</a></li>
+        <li><a href="../products/evaluator.html">Evaluator</a></li>
+        <li><a href="../products/evaluator-wireframes.html">Evaluator wireframes</a></li>
+        <li><a href="../products/attest.html">ATTEST</a></li>
+        <li><a href="../products/proof.html">Proof visualized</a></li>
+        <li><a href="index.html" aria-current="page">Company deck</a></li>
+        <li>Interactive demos: <a href="../interactive/six-state-demo.html">Six-state evidence demo</a><span class="sep">/</span><a href="../interactive/hash-chain.html">Hash-chain demo</a></li>
+      </ol>
+    </footer>
   </body>
 </html>

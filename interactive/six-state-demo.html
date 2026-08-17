@@ -1,0 +1,1509 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="A synthetic, interactive demonstration of source-linked tender evaluation evidence.">
+  <link rel="icon" href="data:,">
+  <title>Six-state evidence review, synthetic demonstration</title>
+  <style>
+    :root {
+      --paper: #DED6C9;
+      --surface: #F3EDE0;
+      --ink: #0F0E0B;
+      --navy: #0A1F44;
+      --brass: #A87229;
+      --rule: rgba(10,31,68,0.42);
+      --faint: rgba(10,31,68,0.09);
+      --soft-navy: rgba(10,31,68,0.16);
+      --soft-brass: rgba(168,114,41,0.13);
+      --shadow: rgba(10,31,68,0.12);
+      --pointer-x: 50%;
+      --pointer-y: 0%;
+      --page-pointer-x: 50vw;
+      --page-pointer-y: 0px;
+      --ease-out: cubic-bezier(.2,.78,.2,1);
+      --ease-spring: cubic-bezier(.18,.9,.24,1.08);
+      --micro: 160ms;
+      --scene: 300ms;
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--paper); color: var(--ink); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        linear-gradient(rgba(10,31,68,0.025) 1px, transparent 1px),
+        var(--paper);
+      background-size: 100% 12px, auto;
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: 90;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(430px circle at var(--page-pointer-x) var(--page-pointer-y), rgba(168,114,41,0.045), transparent 64%);
+    }
+    button, input { font: inherit; }
+    button { touch-action: manipulation; }
+    a { color: inherit; }
+    .shell { width: min(1320px, calc(100% - 40px)); margin-inline: auto; }
+    .label {
+      margin: 0;
+      color: var(--navy);
+      font: 700 11px/1.35 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 12px;
+      left: -999px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border: 1px solid var(--navy);
+      background: var(--surface);
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .skip-link:focus { left: 12px; }
+    .criteria-skip {
+      position: fixed;
+      z-index: 100;
+      top: 64px;
+      left: -9999px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 14px;
+      border: 1px solid var(--navy);
+      background: var(--surface);
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .criteria-skip:focus { left: 12px; }
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible,
+    [tabindex="0"]:focus-visible {
+      outline: 3px solid var(--brass);
+      outline-offset: 3px;
+    }
+
+    .masthead {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .wordmark { display: flex; align-items: center; gap: 12px; color: var(--navy); }
+    .wordmark svg { width: 34px; height: 34px; flex: 0 0 auto; }
+    .wordmark strong { font: 400 19px Georgia, serif; letter-spacing: .09em; }
+    .wordmark span { padding-left: 12px; border-left: 1px solid var(--brass); }
+    .back-link {
+      position: relative;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .back-link::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 7px;
+      left: 0;
+      height: 1px;
+      background: var(--brass);
+      transform: scaleX(.22);
+      transform-origin: left;
+      transition: transform var(--micro) ease-out;
+    }
+    .back-link:hover::after,
+    .back-link:focus-visible::after { transform: scaleX(1); }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 48px;
+      align-items: end;
+      padding: 46px 0 36px;
+    }
+    .synthetic-label { color: var(--brass); }
+    .intro h1 {
+      max-width: 850px;
+      margin: 12px 0 15px;
+      color: var(--navy);
+      font: 400 clamp(44px, 5.5vw, 74px)/.96 Georgia, serif;
+      letter-spacing: -.045em;
+      text-wrap: balance;
+    }
+    .intro-copy { max-width: 720px; margin: 0; font-size: 17px; }
+    .progress-orbit {
+      width: 154px;
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 14px;
+      align-items: center;
+      color: var(--navy);
+    }
+    .progress-orbit svg { width: 78px; height: 78px; transform: rotate(-90deg); }
+    .progress-track, .progress-value-ring { fill: none; stroke-width: 6; }
+    .progress-track { stroke: var(--soft-navy); }
+    .progress-value-ring {
+      stroke: var(--brass);
+      stroke-dasharray: 0 289;
+      transition: stroke-dasharray var(--scene) var(--ease-out);
+    }
+    .progress-orbit strong { display: block; font: 400 28px Georgia, serif; white-space: nowrap; }
+    .progress-orbit span { display: block; font: 700 9px/1.35 ui-monospace, monospace; letter-spacing: .1em; }
+
+    .casebook {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      box-shadow: 0 24px 70px var(--shadow);
+    }
+    .casebook::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(620px circle at var(--pointer-x) var(--pointer-y), rgba(168,114,41,0.105), transparent 46%);
+      opacity: .9;
+    }
+    .casebook > *:not(.thread-layer) { position: relative; z-index: 1; }
+    .thread-layer {
+      position: absolute;
+      z-index: 8;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .thread-path {
+      fill: none;
+      stroke: var(--brass);
+      stroke-width: 1.7;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      opacity: 0;
+      vector-effect: non-scaling-stroke;
+      transition: stroke-dashoffset 240ms var(--ease-out), opacity 140ms ease-in;
+    }
+    .thread-path.visible { stroke-dashoffset: 0; opacity: .9; }
+    .thread-node {
+      fill: var(--surface);
+      stroke: var(--brass);
+      stroke-width: 1.5;
+      opacity: 0;
+      transition: opacity 120ms ease-out;
+    }
+    .thread-node.visible { opacity: 1; }
+
+    .case-meta {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .case-meta span:last-child { text-align: right; }
+    .case-grid {
+      display: grid;
+      grid-template-columns: 246px minmax(0, 1fr);
+      grid-template-areas:
+        "documents documents"
+        "criteria evidence";
+    }
+
+    .documents {
+      grid-area: documents;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-bottom: 1px solid var(--rule);
+    }
+    .document {
+      position: relative;
+      min-width: 0;
+      padding: 19px;
+      border-right: 1px solid var(--rule);
+      transition: background var(--micro) ease-out, box-shadow var(--micro) ease-out;
+    }
+    .document:last-child { border-right: 0; }
+    .document::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: var(--brass);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--micro) ease-out;
+    }
+    .document:hover,
+    .document:focus-within,
+    .document.active {
+      background: var(--soft-brass);
+      box-shadow: inset 0 -10px 22px rgba(168,114,41,0.045);
+    }
+    .document:hover::before,
+    .document:focus-within::before,
+    .document.active::before { transform: scaleX(1); }
+    .document-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .folio-mark {
+      width: 24px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--rule);
+      color: var(--brass);
+      font: 700 9px ui-monospace, monospace;
+    }
+    .document h2 { margin: 8px 0 13px; color: var(--navy); font: 400 24px Georgia, serif; }
+    .clauses { display: grid; gap: 2px; }
+    .clause {
+      position: relative;
+      width: 100%;
+      min-height: 44px;
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr);
+      gap: 8px;
+      align-items: start;
+      padding: 7px 7px 7px 9px;
+      border: 0;
+      border-left: 2px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: background var(--micro) ease-out, border-color var(--micro) ease-out;
+    }
+    .clause::after {
+      content: "";
+      position: absolute;
+      right: 7px;
+      bottom: 4px;
+      left: 47px;
+      height: 1px;
+      background: var(--brass);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--micro) ease-out;
+    }
+    .clause b { color: var(--brass); font: 700 9px/1.5 ui-monospace, monospace; }
+    .clause span { font-size: 12px; line-height: 1.45; }
+    .clause:hover,
+    .clause:focus-visible,
+    .clause.active { border-left-color: var(--brass); background: var(--surface); }
+    .clause:hover::after,
+    .clause:focus-visible::after,
+    .clause.active::after { transform: scaleX(1); }
+
+    .criteria {
+      grid-area: criteria;
+      min-width: 0;
+      border-right: 1px solid var(--rule);
+      padding: 14px;
+    }
+    .criteria-title { padding: 4px 8px 14px; border-bottom: 1px solid var(--rule); }
+    .criterion {
+      position: relative;
+      width: 100%;
+      min-height: 60px;
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr) 22px;
+      gap: 9px;
+      align-items: center;
+      padding: 10px 9px;
+      border: 0;
+      border-bottom: 1px solid var(--faint);
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: background var(--micro) ease-out, color var(--micro) ease-out, box-shadow var(--micro) ease-out;
+    }
+    .criterion::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 3px;
+      background: var(--brass);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform var(--micro) ease-out;
+    }
+    .criterion:hover,
+    .criterion:focus-visible,
+    .criterion.preview { background: rgba(10,31,68,0.055); box-shadow: inset -12px 0 22px rgba(10,31,68,0.025); }
+    .criterion:hover::before,
+    .criterion:focus-visible::before,
+    .criterion.preview::before,
+    .criterion.current::before { transform: scaleY(1); }
+    .criterion.current { background: var(--navy); color: var(--surface); }
+    .criterion-id { color: var(--brass); font: 700 10px ui-monospace, monospace; }
+    .criterion-name { min-width: 0; font-size: 13px; font-weight: 700; }
+    .criterion-state {
+      grid-column: 2 / -1;
+      min-height: 11px;
+      max-height: 42px;
+      overflow: hidden;
+      color: inherit;
+      font: 700 8px/1.3 ui-monospace, monospace;
+      letter-spacing: .04em;
+      opacity: 0;
+      overflow-wrap: anywhere;
+      transition: opacity var(--micro) ease-out;
+    }
+    .criterion:hover .criterion-state,
+    .criterion:focus-visible .criterion-state,
+    .criterion.preview .criterion-state,
+    .criterion.reviewed .criterion-state { max-height: 42px; opacity: .78; }
+    .criterion.current .criterion-state { opacity: 1; }
+    .mini-glyph { width: 22px; height: 22px; color: currentColor; }
+    .criterion.reviewed:not(.current) .mini-glyph { color: var(--navy); }
+
+    .evidence {
+      grid-area: evidence;
+      min-width: 0;
+      background: linear-gradient(135deg, rgba(10,31,68,0.018), transparent 48%);
+    }
+    .evidence-head {
+      min-height: 116px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 22px;
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .evidence-head h2 {
+      max-width: 720px;
+      margin: 7px 0 0;
+      color: var(--navy);
+      font: 400 clamp(32px, 4vw, 50px)/.98 Georgia, serif;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+    .stage-anchor { width: 1px; height: 1px; position: absolute; left: 50%; bottom: 0; }
+    .state-chip {
+      min-width: 172px;
+      min-height: 50px;
+      max-width: 250px;
+      display: grid;
+      grid-template-columns: 27px minmax(0, 1fr);
+      gap: 8px;
+      align-items: center;
+      padding: 9px 11px;
+      border: 1px solid var(--navy);
+      color: var(--navy);
+      font: 700 9px/1.3 ui-monospace, monospace;
+      letter-spacing: .045em;
+      overflow-wrap: anywhere;
+      transition: background var(--micro) ease-out, color var(--micro) ease-out, box-shadow var(--micro) ease-out;
+    }
+    .state-chip:hover { box-shadow: inset 0 -3px var(--brass), 0 8px 22px var(--shadow); }
+    .state-chip.review { border-color: var(--brass); background: var(--soft-brass); }
+    .state-chip.fail { border-color: var(--ink); background: var(--ink); color: var(--surface); }
+    .state-chip svg { width: 27px; height: 27px; }
+
+    .lens-layout { display: grid; grid-template-columns: minmax(0, 1fr) 275px; min-height: 520px; }
+    .instrument {
+      position: relative;
+      min-width: 0;
+      display: grid;
+      grid-template-rows: minmax(380px, 1fr) auto;
+      border-right: 1px solid var(--rule);
+      overflow: hidden;
+    }
+    .instrument::before {
+      content: "";
+      position: absolute;
+      inset: 24px 24px 82px;
+      border: 1px solid var(--faint);
+      pointer-events: none;
+    }
+    .scene-stack { min-height: 390px; display: grid; place-items: center; padding: 24px; }
+    .scene { display: none; width: 100%; position: relative; z-index: 1; }
+    .scene.active { display: block; animation: scene-in var(--scene) var(--ease-out) both; }
+    .scene svg { display: block; width: 100%; height: auto; max-height: 390px; overflow: visible; }
+    .scene text { fill: var(--navy); font-family: Helvetica, Arial, sans-serif; }
+    .scene .serif { font-family: Georgia, serif; }
+    .scene .hair { fill: none; stroke: var(--rule); stroke-width: 1; }
+    .scene .line { fill: none; stroke: var(--navy); stroke-width: 1.5; }
+    .scene .brass-line { fill: none; stroke: var(--brass); stroke-width: 2; }
+    .scene .navy-fill { fill: var(--navy); }
+    .scene .brass-fill { fill: var(--brass); }
+    .scene .surface-fill { fill: var(--surface); }
+    .scene .soft-fill { fill: var(--faint); }
+    .scene [data-layer] { transition: opacity var(--micro) ease-out, filter var(--micro) ease-out; }
+    .scene.layer-focus [data-layer]:not(.layer-active) { opacity: .2; }
+    .scene [data-layer].layer-active { filter: drop-shadow(0 4px 7px rgba(168,114,41,0.2)); }
+    .scene.active .measure {
+      transform-box: fill-box;
+      transform-origin: left;
+      animation: measure 280ms var(--ease-spring) 20ms both;
+    }
+    .scene.active .trace {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: line-in 300ms var(--ease-out) 30ms forwards;
+    }
+    .plot-mark { cursor: crosshair; transition: opacity var(--micro) ease-out, filter var(--micro) ease-out; }
+    .plot-mark:hover,
+    .plot-mark:focus { filter: drop-shadow(0 4px 7px rgba(10,31,68,0.22)); outline: none; }
+    .mark-annotation {
+      min-height: 70px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      padding: 13px 20px;
+      border-top: 1px solid var(--rule);
+      background: rgba(243,237,224,0.72);
+      transition: background var(--micro) ease-out;
+    }
+    .mark-annotation:hover { background: var(--surface); }
+    .annotation-index { color: var(--brass); font: 400 29px Georgia, serif; }
+    .mark-annotation p { margin: 0; font-size: 13px; }
+
+    .lens-steps { min-width: 0; padding: 18px 16px; }
+    .lens-steps-title { padding: 0 5px 13px; border-bottom: 1px solid var(--rule); }
+    .lens-step {
+      width: 100%;
+      min-height: 77px;
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      padding: 13px 5px;
+      border: 0;
+      border-bottom: 1px solid var(--faint);
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: background var(--micro) ease-out, opacity var(--micro) ease-out, box-shadow var(--micro) ease-out;
+    }
+    .lens-step:hover,
+    .lens-step:focus-visible,
+    .lens-step.layer-active { background: var(--soft-brass); box-shadow: inset 3px 0 var(--brass); }
+    .lens-steps.has-focus .lens-step:not(.layer-active) { opacity: .38; }
+    .lens-number {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--rule);
+      color: var(--navy);
+      font: 700 9px ui-monospace, monospace;
+      transition: background var(--micro) ease-out, color var(--micro) ease-out;
+    }
+    .lens-step:hover .lens-number,
+    .lens-step:focus-visible .lens-number,
+    .lens-step.layer-active .lens-number { background: var(--navy); color: var(--surface); }
+    .lens-step h3 { margin: 1px 0 0; color: var(--navy); font: 700 10px ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .lens-step p { margin: 4px 0 0; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+    .finding {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      padding: 16px 22px;
+      border-top: 1px solid var(--rule);
+      font-size: 14px;
+    }
+    .finding strong { color: var(--navy); }
+
+    .record-grid { display: grid; grid-template-columns: 1.12fr .88fr; border-top: 1px solid var(--rule); }
+    .profile, .review-lane { padding: 20px; }
+    .profile { border-right: 1px solid var(--rule); }
+    .record-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      align-items: end;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .record-head h2 { margin: 5px 0 0; color: var(--navy); font: 400 25px Georgia, serif; }
+    .state-profile {
+      height: 190px;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      align-items: end;
+      padding-top: 20px;
+    }
+    .profile-item {
+      height: 100%;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 9px;
+      min-width: 0;
+      color: var(--navy);
+      cursor: pointer;
+      transition: opacity var(--micro) ease-out;
+    }
+    .profile-bar-wrap { display: flex; align-items: end; min-height: 0; }
+    .profile-bar {
+      width: 100%;
+      height: 6px;
+      position: relative;
+      border: 1px solid var(--rule);
+      background: transparent;
+      transition: height var(--scene) var(--ease-spring), background var(--micro) ease-out, box-shadow var(--micro) ease-out;
+    }
+    .profile-item.filled .profile-bar { height: var(--height); background: var(--navy); }
+    .profile-item.human.filled .profile-bar {
+      background: repeating-linear-gradient(135deg, var(--brass) 0 5px, transparent 5px 9px);
+    }
+    .profile-item.failed.filled .profile-bar { background: var(--ink); }
+    .profile-item:hover .profile-bar,
+    .profile-item:focus-visible .profile-bar { box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--brass); }
+    .profile-item b { font: 700 10px ui-monospace, monospace; }
+    .profile-item small { display: block; margin-top: 3px; font: 9px/1.25 ui-monospace, monospace; overflow-wrap: normal; word-break: normal; }
+
+    .review-list { padding-top: 13px; }
+    .review-empty { padding: 22px 0; color: rgba(15,14,11,0.65); font-size: 13px; }
+    .review-row {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) 18px;
+      gap: 10px;
+      align-items: start;
+      padding: 14px 8px;
+      border-bottom: 1px solid var(--rule);
+      opacity: .36;
+      cursor: pointer;
+      transition: opacity var(--micro) ease-out, background var(--micro) ease-out, box-shadow var(--micro) ease-out;
+    }
+    .review-row.visible { opacity: 1; }
+    .review-row:hover,
+    .review-row:focus-visible { background: var(--soft-brass); box-shadow: inset 3px 0 var(--brass); }
+    .review-id { color: var(--brass); font: 700 10px ui-monospace, monospace; }
+    .review-row strong { display: block; color: var(--navy); font: 700 10px ui-monospace, monospace; overflow-wrap: anywhere; }
+    .review-row p { margin: 4px 0 0; font-size: 12px; }
+    .route-pin { width: 10px; height: 10px; margin-top: 2px; border: 1px solid var(--brass); transform: rotate(45deg); }
+    .review-row.visible .route-pin { background: var(--brass); }
+
+    .state-legend { padding: 20px; border-top: 1px solid var(--rule); }
+    .legend-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+    .legend-item {
+      min-width: 0;
+      min-height: 80px;
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 9px;
+      align-items: start;
+      padding: 12px 10px;
+      border: 1px solid var(--rule);
+      color: var(--navy);
+      cursor: pointer;
+      transition: background var(--micro) ease-out, color var(--micro) ease-out, box-shadow var(--micro) ease-out;
+    }
+    .legend-item:hover,
+    .legend-item:focus-visible { background: var(--navy); color: var(--surface); box-shadow: 0 9px 24px var(--shadow); }
+    .legend-item svg { width: 27px; height: 27px; }
+    .legend-item strong { font: 700 9px/1.3 ui-monospace, monospace; overflow-wrap: normal; word-break: normal; }
+    .legend-item small { display: block; margin-top: 5px; font-size: 11px; line-height: 1.35; }
+
+    .signing {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 230px;
+      gap: 30px;
+      align-items: center;
+      padding: 28px;
+      border-top: 1px solid var(--rule);
+    }
+    .signing h2 { margin: 6px 0 8px; color: var(--navy); font: 400 32px Georgia, serif; }
+    .signing-copy { max-width: 720px; margin: 0; }
+    .form-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: start; margin-top: 19px; }
+    .field label { display: block; margin-bottom: 7px; color: var(--navy); font: 700 10px ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .field input {
+      width: 100%;
+      min-height: 50px;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink);
+      padding: 11px 13px;
+      font: 16px Georgia, serif;
+      transition: border-color var(--micro) ease-out, background var(--micro) ease-out, box-shadow var(--micro) ease-out;
+    }
+    .field input:hover { border-color: var(--navy); background: rgba(243,237,224,0.6); }
+    .field-error { min-height: 20px; margin: 5px 0 0; color: var(--ink); font-size: 12px; }
+    .sign-button {
+      min-height: 50px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--brass);
+      background: var(--brass);
+      color: var(--surface);
+      padding: 12px 17px;
+      font: 700 10px ui-monospace, monospace;
+      letter-spacing: .06em;
+      cursor: pointer;
+      transition: color var(--micro) ease-out, background var(--micro) ease-out, box-shadow var(--micro) ease-out, transform 120ms ease-out;
+    }
+    .sign-button::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--navy);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 220ms var(--ease-out);
+    }
+    .sign-button span { position: relative; z-index: 1; }
+    .sign-button:hover:not(:disabled)::before,
+    .sign-button:focus-visible:not(:disabled)::before { transform: scaleX(1); }
+    .sign-button:active:not(:disabled) { transform: scale(.98); }
+    .sign-button:disabled { border-color: var(--rule); background: transparent; color: rgba(15,14,11,0.44); cursor: not-allowed; }
+    .seal-panel { min-height: 210px; display: grid; place-items: center; border-left: 1px solid var(--rule); }
+    .seal {
+      width: 174px;
+      height: 174px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--navy);
+      border-radius: 50%;
+      color: var(--navy);
+      text-align: center;
+      transition: box-shadow var(--micro) ease-out, background var(--micro) ease-out;
+    }
+    .seal::before, .seal::after { content: ""; position: absolute; border-radius: 50%; }
+    .seal::before { inset: 8px; border: 3px double var(--brass); }
+    .seal::after { inset: 18px; border: 1px solid var(--rule); }
+    .seal:hover { background: var(--soft-brass); box-shadow: 0 12px 32px var(--shadow); }
+    .seal-content { position: relative; z-index: 1; max-width: 118px; }
+    .seal strong { display: block; font: 400 36px Georgia, serif; letter-spacing: .08em; }
+    .seal span { display: block; white-space: pre-line; font: 700 8px/1.35 ui-monospace, monospace; letter-spacing: .08em; overflow-wrap: anywhere; }
+    .signing.signed .seal { animation: seal-press 220ms var(--ease-out); }
+    .decision-record {
+      display: none;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      margin-top: 18px;
+      border: 1px solid var(--rule);
+      background: var(--rule);
+    }
+    .decision-record.visible { display: grid; animation: scene-in var(--scene) var(--ease-out); }
+    .record-cell { min-width: 0; padding: 11px; background: var(--surface); }
+    .record-cell b { display: block; color: var(--navy); font: 700 9px ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .record-cell span { display: block; margin-top: 5px; font-size: 12px; overflow-wrap: anywhere; }
+    .closing-line {
+      display: none;
+      margin: 18px 0 0;
+      padding-left: 15px;
+      border-left: 3px solid var(--brass);
+      color: var(--navy);
+      font: 400 22px Georgia, serif;
+    }
+    .closing-line.visible { display: block; animation: scene-in var(--scene) var(--ease-out); }
+    .motion-note { margin: 16px 0 0; color: rgba(15,14,11,0.7); font-size: 13px; }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding: 28px 0 48px; color: var(--navy); }
+
+    @keyframes scene-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @keyframes measure { from { opacity: .2; transform: scaleX(.03); } to { opacity: 1; transform: scaleX(1); } }
+    @keyframes line-in { to { stroke-dashoffset: 0; } }
+    @keyframes seal-press { 50% { transform: scale(.97); box-shadow: inset 0 0 0 6px var(--soft-brass); } }
+
+    @media (max-width: 1060px) {
+      .shell { width: min(900px, calc(100% - 30px)); }
+      .case-grid { grid-template-columns: 220px minmax(0, 1fr); }
+      .lens-layout { grid-template-columns: 1fr; }
+      .instrument { border-right: 0; border-bottom: 1px solid var(--rule); }
+      .lens-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lens-steps-title { grid-column: 1 / -1; }
+      .lens-step:last-child { grid-column: 1 / -1; }
+      .legend-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 24px, 650px); }
+      .masthead { min-height: 70px; }
+      .wordmark span { display: none; }
+      .intro { grid-template-columns: 1fr; gap: 22px; padding: 34px 0 28px; }
+      .progress-orbit { width: auto; grid-template-columns: 62px 1fr; }
+      .progress-orbit svg { width: 62px; height: 62px; }
+      .case-meta { display: block; }
+      .case-meta span { display: block; text-align: left !important; }
+      .case-meta span + span { margin-top: 5px; }
+      .case-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "criteria"
+          "documents"
+          "evidence";
+      }
+      .criteria {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-right: 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .criteria-title { grid-column: 1 / -1; }
+      .criterion:nth-of-type(odd) { border-right: 1px solid var(--faint); }
+      .documents { grid-template-columns: 1fr; }
+      .document { border-right: 0; border-bottom: 1px solid var(--rule); }
+      .document:last-child { border-bottom: 0; }
+      .evidence-head { display: block; }
+      .evidence-head > div:first-child { min-height: 96px; }
+      .state-chip { margin-top: 14px; }
+      .mark-annotation { min-height: 88px; }
+      .lens-step { min-height: 78px; }
+      .finding { min-height: 120px; }
+      .record-grid { grid-template-columns: 1fr; }
+      .profile { border-right: 0; border-bottom: 1px solid var(--rule); }
+      .signing { grid-template-columns: 1fr; }
+      .seal-panel { min-height: 190px; border-top: 1px solid var(--rule); border-left: 0; }
+    }
+    @media (max-width: 480px) {
+      .shell { width: calc(100% - 20px); }
+      .wordmark strong { font-size: 17px; }
+      .back-link { font-size: 14px; }
+      .intro h1 { font-size: 42px; }
+      .intro-copy { font-size: 16px; }
+      .criteria { padding: 10px; }
+      .criterion { grid-template-columns: 34px minmax(0, 1fr) 20px; padding-inline: 7px; }
+      .criterion-name { font-size: 12px; }
+      .criterion-state { font-size: 7px; }
+      .document { padding: 16px; }
+      .evidence-head { padding: 18px; }
+      .evidence-head h2 { font-size: 35px; }
+      .scene-stack { min-height: 330px; padding: 12px; }
+      .instrument::before { inset: 12px 12px 82px; }
+      .lens-steps { grid-template-columns: 1fr; }
+      .lens-step:last-child { grid-column: auto; }
+      .state-profile {
+        height: 300px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        gap: 14px 8px;
+      }
+      .profile-item small { font-size: 8px; }
+      .legend-grid { grid-template-columns: 1fr 1fr; }
+      .legend-item { min-height: 92px; }
+      .signing { padding: 20px; }
+      .form-row { grid-template-columns: 1fr; }
+      .decision-record { grid-template-columns: 1fr; }
+      footer { display: block; }
+      footer span { display: block; }
+      footer span + span { margin-top: 10px; }
+    }
+    @media (pointer: coarse) {
+      body::after,
+      .casebook::before { display: none; }
+      .criterion-state { max-height: 42px; opacity: .65; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition-property: opacity !important;
+        transition-duration: 120ms !important;
+      }
+      .casebook::before { display: none; }
+      body::after { display: none; }
+      .scene.active .measure { transform: none; opacity: 1; }
+      .scene.active .trace { stroke-dashoffset: 0; }
+      .thread-path.visible { stroke-dashoffset: 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#criteria">Skip to the evaluation criteria</a>
+
+  <svg class="visually-hidden" aria-hidden="true" width="0" height="0">
+    <defs>
+      <symbol id="g-pending" viewBox="0 0 28 28"><rect x="5" y="5" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="g-verified" viewBox="0 0 28 28"><rect x="4" y="4" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="14" r="4" fill="currentColor"/></symbol>
+      <symbol id="g-qualified" viewBox="0 0 28 28"><rect x="4" y="4" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 20 20 4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="17" r="3" fill="currentColor"/></symbol>
+      <symbol id="g-insufficient" viewBox="0 0 28 28"><path d="M3 14h8M17 14h8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="11" cy="14" r="2" fill="currentColor"/><circle cx="17" cy="14" r="2" fill="currentColor"/></symbol>
+      <symbol id="g-missing" viewBox="0 0 28 28"><rect x="4" y="4" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/></symbol>
+      <symbol id="g-demonstration" viewBox="0 0 28 28"><circle cx="5" cy="14" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="14" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="23" cy="14" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 14h3M17 14h3" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="g-failed" viewBox="0 0 28 28"><path d="M4 14h20M8 8l12 12M20 8 8 20" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="masthead shell">
+    <div class="wordmark" aria-label="KRISEVA">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2 33 10v16l-15 8-15-8V10Z" fill="none" stroke="#0A1F44" stroke-width="1.5"/><path d="m11 13 7-4 7 4v8l-7 4-7-4Z" fill="none" stroke="#A87229" stroke-width="1.5"/></svg>
+      <strong>KRISEVA</strong>
+      <span class="label">Committee evidence review</span>
+    </div>
+    <a class="back-link" href="../index.html">Back to the dossier</a>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="label synthetic-label">INTERACTIVE DEMONSTRATION. ALL DATA SYNTHETIC.</p>
+        <h1 id="page-title">Trace every finding back to the record.</h1>
+        <p class="intro-copy">You are the committee reviewer. Open six criteria, inspect the source-bound evidence, and sign a recommendation that keeps uncertainty visible.</p>
+      </div>
+      <div class="progress-orbit" aria-live="polite" aria-label="Review progress">
+        <svg viewBox="0 0 104 104" aria-hidden="true"><circle class="progress-track" cx="52" cy="52" r="46"/><circle class="progress-value-ring" id="progress-ring" cx="52" cy="52" r="46"/></svg>
+        <div><strong id="progress-count">0 / 6</strong><span>CRITERIA REVIEWED</span></div>
+      </div>
+    </section>
+
+    <section class="casebook" id="casebook" aria-label="Synthetic tender casebook">
+      <svg class="thread-layer" id="thread-layer" aria-hidden="true" preserveAspectRatio="none">
+        <path class="thread-path" id="thread-path-1" pathLength="1"/>
+        <path class="thread-path" id="thread-path-2" pathLength="1"/>
+        <path class="thread-path" id="thread-path-3" pathLength="1"/>
+        <circle class="thread-node" id="thread-node-1" r="4"/>
+        <circle class="thread-node" id="thread-node-2" r="4"/>
+        <circle class="thread-node" id="thread-node-3" r="4"/>
+      </svg>
+
+      <div class="case-meta label"><span>Tender / FIC-2026-021</span><span>Meghdoot Instruments (fictional)</span></div>
+
+      <div class="case-grid">
+        <nav class="criteria" id="criteria" aria-label="Evaluation criteria">
+          <div class="criteria-title label">Select a criterion</div>
+          <button class="criterion" data-index="0" aria-pressed="false"><span class="criterion-id">C-01</span><span class="criterion-name">Bid validity</span><svg class="mini-glyph" aria-hidden="true"><use href="#g-verified"/></svg><span class="criterion-state">VERIFIED</span></button>
+          <button class="criterion" data-index="1" aria-pressed="false"><span class="criterion-id">C-02</span><span class="criterion-name">Average turnover</span><svg class="mini-glyph" aria-hidden="true"><use href="#g-insufficient"/></svg><span class="criterion-state">INSUFFICIENT</span></button>
+          <button class="criterion" data-index="2" aria-pressed="false"><span class="criterion-id">C-03</span><span class="criterion-name">Test coverage</span><svg class="mini-glyph" aria-hidden="true"><use href="#g-qualified"/></svg><span class="criterion-state">VERIFIED_WITH_QUALIFICATION</span></button>
+          <button class="criterion" data-index="3" aria-pressed="false"><span class="criterion-id">C-04</span><span class="criterion-name">Conflict declaration</span><svg class="mini-glyph" aria-hidden="true"><use href="#g-missing"/></svg><span class="criterion-state">MISSING</span></button>
+          <button class="criterion" data-index="4" aria-pressed="false"><span class="criterion-id">C-05</span><span class="criterion-name">Duty-cycle proof</span><svg class="mini-glyph" aria-hidden="true"><use href="#g-demonstration"/></svg><span class="criterion-state">REQUIRES_DEMONSTRATION</span></button>
+          <button class="criterion" data-index="5" aria-pressed="false"><span class="criterion-id">C-06</span><span class="criterion-name">Delivery period</span><svg class="mini-glyph" aria-hidden="true"><use href="#g-failed"/></svg><span class="criterion-state">FAILED</span></button>
+          <a class="criteria-skip" href="#reviewer-name">Skip to reviewer signature</a>
+        </nav>
+
+        <section class="documents" aria-label="Synthetic bidder package">
+          <article class="document" data-doc="bid">
+            <div class="document-head"><p class="label">Document A</p><span class="folio-mark">A</span></div>
+            <h2>Bid letter</h2>
+            <div class="clauses">
+              <button class="clause" data-doc="bid" data-clause="2.1" data-index="0"><b>2.1</b><span>Offer remains valid for 120 days.</span></button>
+              <button class="clause" data-doc="bid" data-clause="2.4" data-index="1"><b>2.4</b><span>Average turnover stated as 48 million.</span></button>
+              <button class="clause" data-doc="bid" data-clause="2.8" data-index="3"><b>2.8</b><span>Conflict declaration listed as enclosed.</span></button>
+              <button class="clause" data-doc="bid" data-clause="2.6" data-index="5"><b>2.6</b><span>Delivery offered within 75 days.</span></button>
+            </div>
+          </article>
+          <article class="document" data-doc="turnover">
+            <div class="document-head"><p class="label">Document B</p><span class="folio-mark">B</span></div>
+            <h2>Turnover statement</h2>
+            <div class="clauses">
+              <button class="clause" data-doc="turnover" data-clause="3.2" data-index="1"><b>3.2</b><span>Three-period average stated as 42 million.</span></button>
+              <button class="clause" data-doc="turnover" data-clause="3.4" data-index="1"><b>3.4</b><span>Current period marked provisional.</span></button>
+            </div>
+          </article>
+          <article class="document" data-doc="test">
+            <div class="document-head"><p class="label">Document C</p><span class="folio-mark">C</span></div>
+            <h2>Test certificate</h2>
+            <div class="clauses">
+              <button class="clause" data-doc="test" data-clause="4.1" data-index="2"><b>4.1</b><span>Temperature test recorded as passed.</span></button>
+              <button class="clause" data-doc="test" data-clause="4.2" data-index="2"><b>4.2</b><span>Vibration test excluded from scope.</span></button>
+              <button class="clause" data-doc="test" data-clause="4.3" data-index="4"><b>4.3</b><span>Duty cycle not witnessed by the issuing lab.</span></button>
+            </div>
+          </article>
+        </section>
+
+        <section class="evidence" id="evidence-stage" aria-labelledby="criterion-title">
+          <header class="evidence-head">
+            <div><p class="label" id="criterion-label">Evidence overview</p><h2 id="criterion-title">Every trace has an address.</h2></div>
+            <div class="state-chip" id="state-chip" data-state="pending"><svg aria-hidden="true"><use id="chip-glyph" href="#g-pending"/></svg><span id="chip-label">AWAITING REVIEW</span></div>
+            <span class="stage-anchor" id="stage-anchor"></span>
+          </header>
+
+          <div class="lens-layout">
+            <div class="instrument">
+              <div class="scene-stack" id="scene-stack" aria-live="polite">
+                <section class="scene active" data-scene="overview">
+                  <svg viewBox="0 0 760 390" role="img" aria-label="Three source documents passing through five evidence layers into six named states">
+                    <g data-layer="source">
+                      <text x="56" y="48" font-size="10" letter-spacing="2">SOURCE FOLIOS</text>
+                      <rect x="56" y="78" width="100" height="58" class="surface-fill" stroke="#0A1F44"/><rect x="56" y="166" width="100" height="58" class="surface-fill" stroke="#0A1F44"/><rect x="56" y="254" width="100" height="58" class="surface-fill" stroke="#0A1F44"/>
+                      <text x="106" y="112" text-anchor="middle" font-size="11">A / BID</text><text x="106" y="200" text-anchor="middle" font-size="11">B / TURNOVER</text><text x="106" y="288" text-anchor="middle" font-size="11">C / TEST</text>
+                    </g>
+                    <g data-layer="extract"><path d="M156 107C225 107 213 145 278 145M156 195h122M156 283C225 283 213 245 278 245" class="brass-line"/><circle cx="278" cy="145" r="5" class="brass-fill"/><circle cx="278" cy="195" r="5" class="brass-fill"/><circle cx="278" cy="245" r="5" class="brass-fill"/></g>
+                    <g data-layer="rule"><rect x="304" y="67" width="164" height="256" fill="none" stroke="rgba(10,31,68,0.42)"/><rect x="316" y="79" width="140" height="232" fill="none" stroke="rgba(168,114,41,0.42)"/><path d="M328 112h116M328 153h116M328 195h116M328 237h116M328 278h116" class="hair"/><text x="386" y="52" text-anchor="middle" font-size="10" letter-spacing="2">FIVE-LAYER LENS</text></g>
+                    <g data-layer="variance"><path d="M468 112C520 112 516 86 560 86M468 153C520 153 516 139 560 139M468 195h92M468 237C520 237 516 251 560 251M468 278C520 278 516 304 560 304" class="brass-line"/></g>
+                    <g data-layer="state"><text x="660" y="48" text-anchor="middle" font-size="10" letter-spacing="2">SIX STATES</text><g fill="none" stroke="#0A1F44"><rect x="616" y="69" width="88" height="34"/><rect x="616" y="122" width="88" height="34"/><rect x="616" y="178" width="88" height="34"/><rect x="616" y="234" width="88" height="34"/><rect x="616" y="287" width="88" height="34"/></g><circle cx="660" cy="86" r="4" class="navy-fill"/><path d="M650 139h7m7 0h7" class="line"/><rect x="653" y="188" width="14" height="14" fill="none" stroke="#0A1F44" stroke-dasharray="3 3"/><path d="M650 251h20M653 245l14 12" class="line"/><circle cx="650" cy="304" r="3" fill="none" stroke="#0A1F44"/><circle cx="660" cy="304" r="3" fill="none" stroke="#0A1F44"/><circle cx="670" cy="304" r="3" fill="none" stroke="#0A1F44"/></g>
+                    <text x="386" y="357" text-anchor="middle" class="serif" font-size="24">Hover a clause. Focus a criterion. Click to record.</text>
+                  </svg>
+                </section>
+
+                <section class="scene" data-scene="0">
+                  <svg viewBox="0 0 760 390" role="img" aria-label="Bid validity plot. The 120-day offer exceeds the 90-day requirement by 30 days.">
+                    <g data-layer="source"><text x="54" y="48" font-size="10" letter-spacing="2">BID LETTER / CLAUSE 2.1</text><text x="54" y="82" class="serif" font-size="22">“Offer remains valid for 120 days.”</text></g>
+                    <g transform="translate(54 126)" data-layer="rule"><rect x="0" y="40" width="620" height="54" class="soft-fill"/><rect x="0" y="40" width="372" height="54" fill="rgba(168,114,41,0.13)"/><line x1="372" y1="14" x2="372" y2="120" class="brass-line"/><text x="372" y="0" text-anchor="middle" font-size="10">90-DAY REQUIREMENT</text><path d="M0 126h620" class="hair"/><g font-size="9"><text x="0" y="147">0</text><text x="207" y="147" text-anchor="middle">50</text><text x="413" y="147" text-anchor="middle">100</text><text x="620" y="147" text-anchor="end">150 DAYS</text></g></g>
+                    <g class="plot-mark" tabindex="0" role="img" aria-label="120 days offered" data-layer="extract" data-annotation="Bid letter, clause 2.1. Submitted validity, 120 days."><rect x="54" y="181" width="496" height="24" class="navy-fill measure"/><line x1="550" y1="156" x2="550" y2="230" class="line" stroke-width="3"/><text x="550" y="260" text-anchor="middle" class="serif" font-size="34">120 offered</text></g>
+                    <g data-layer="variance"><path d="M426 298v17h124v-17" class="brass-line trace" pathLength="1"/><text x="488" y="346" text-anchor="middle" font-size="11">+30 DAYS</text></g>
+                  </svg>
+                </section>
+
+                <section class="scene" data-scene="1">
+                  <svg viewBox="0 0 760 390" role="img" aria-label="Turnover difference plot. Two documents report 42 million and 48 million around a 45 million threshold.">
+                    <g data-layer="source"><text x="54" y="45" font-size="10" letter-spacing="2">TWO SOURCES / ONE FIXED SCALE</text><text x="54" y="76" class="serif" font-size="20">Bid letter, 48 million. Turnover statement, 42 million.</text></g>
+                    <g transform="translate(54 116)" data-layer="rule"><rect x="0" y="58" width="620" height="68" class="soft-fill"/><line x1="310" y1="15" x2="310" y2="150" class="brass-line"/><text x="310" y="0" text-anchor="middle" font-size="10">45 MILLION REQUIRED</text><path d="M0 126h620" class="hair"/><g font-size="9"><text x="0" y="149">35</text><text x="155" y="149" text-anchor="middle">40</text><text x="310" y="149" text-anchor="middle">45</text><text x="465" y="149" text-anchor="middle">50</text><text x="620" y="149" text-anchor="end">55 MILLION</text></g></g>
+                    <g class="plot-mark" tabindex="0" role="img" aria-label="Turnover statement reports 42 million" data-layer="extract" data-annotation="Turnover statement, clause 3.2. Three-period average, 42 million."><line x1="271" y1="151" x2="271" y2="242" class="line" stroke-width="3"/><circle cx="271" cy="208" r="10" class="navy-fill"/><text x="271" y="278" text-anchor="middle" class="serif" font-size="32">42</text><text x="271" y="297" text-anchor="middle" font-size="9">STATEMENT</text></g>
+                    <g class="plot-mark" tabindex="0" role="img" aria-label="Bid letter reports 48 million" data-layer="extract" data-annotation="Bid letter, clause 2.4. Average turnover claim, 48 million."><line x1="457" y1="134" x2="457" y2="225" class="brass-line" stroke-width="3"/><circle cx="457" cy="191" r="10" class="brass-fill"/><text x="457" y="278" text-anchor="middle" class="serif" font-size="32">48</text><text x="457" y="297" text-anchor="middle" font-size="9">BID LETTER</text></g>
+                    <g data-layer="variance"><path d="M271 322v16h186v-16" class="brass-line trace" pathLength="1"/><text x="364" y="370" text-anchor="middle" font-size="11">6 MILLION DISAGREEMENT. BOTH FIGURES PRESERVED.</text></g>
+                  </svg>
+                </section>
+
+                <section class="scene" data-scene="2">
+                  <svg viewBox="0 0 760 390" role="img" aria-label="Test coverage plot. Temperature is covered, vibration is excluded, and duty cycle is unwitnessed.">
+                    <g data-layer="source"><text x="54" y="46" font-size="10" letter-spacing="2">TEST CERTIFICATE / CLAUSES 4.1 TO 4.3</text><text x="54" y="77" class="serif" font-size="20">Three test families. Three different evidence readings.</text></g>
+                    <g transform="translate(54 112)"><path d="M0 0h640M0 76h640M0 152h640M0 228h640M220 0v228M500 0v228" class="hair"/><g font-size="10" letter-spacing="1"><text x="0" y="-12">TEST FAMILY</text><text x="242" y="-12">SUBMITTED COVERAGE</text><text x="522" y="-12">READING</text></g>
+                      <g class="plot-mark" tabindex="0" role="img" aria-label="Temperature test covered and passed" data-layer="extract" data-annotation="Test certificate, clause 4.1. Temperature test recorded as passed."><text x="0" y="45" class="serif" font-size="23">Temperature</text><rect x="242" y="27" width="214" height="18" class="soft-fill"/><rect x="242" y="27" width="214" height="18" class="navy-fill measure"/><text x="522" y="45" font-size="11">COVERED</text></g>
+                      <g class="plot-mark" tabindex="0" role="img" aria-label="Vibration test excluded from scope" data-layer="variance" data-annotation="Test certificate, clause 4.2. Vibration test explicitly excluded from scope."><text x="0" y="121" class="serif" font-size="23">Vibration</text><rect x="242" y="103" width="214" height="18" class="soft-fill"/><rect x="242" y="103" width="65" height="18" class="brass-fill measure"/><text x="522" y="121" font-size="11">EXCLUDED</text></g>
+                      <g class="plot-mark" tabindex="0" role="img" aria-label="Duty cycle not witnessed" data-layer="variance" data-annotation="Test certificate, clause 4.3. Duty cycle was not witnessed by the issuing lab."><text x="0" y="197" class="serif" font-size="23">Duty cycle</text><rect x="242" y="179" width="214" height="18" class="soft-fill"/><path d="M242 188h214" class="brass-line trace" stroke-dasharray="5 5" pathLength="1"/><text x="522" y="197" font-size="11">UNWITNESSED</text></g>
+                    </g>
+                  </svg>
+                </section>
+
+                <section class="scene" data-scene="3">
+                  <svg viewBox="0 0 760 390" role="img" aria-label="Package inventory. Three documents are received and the referenced conflict declaration is missing.">
+                    <g data-layer="source"><text x="54" y="46" font-size="10" letter-spacing="2">PACKAGE INVENTORY / EXPECTED AGAINST RECEIVED</text><text x="54" y="77" class="serif" font-size="20">The bid letter names an enclosure that is not present.</text></g>
+                    <g transform="translate(54 112)" data-layer="rule"><path d="M0 0h640M0 57h640M0 114h640M0 171h640M0 228h640M465 0v228" class="hair"/><g font-size="14"><text x="18" y="36">Bid letter</text><text x="18" y="93">Turnover statement</text><text x="18" y="150">Test certificate</text><text x="18" y="207">Conflict declaration</text></g><g font-size="10" letter-spacing="1"><text x="516" y="36">RECEIVED</text><text x="516" y="93">RECEIVED</text><text x="516" y="150">RECEIVED</text><text x="516" y="207">0 FOUND</text></g><g class="navy-fill"><rect x="435" y="26" width="9" height="9"/><rect x="435" y="83" width="9" height="9"/><rect x="435" y="140" width="9" height="9"/></g></g>
+                    <g class="plot-mark" tabindex="0" role="img" aria-label="Conflict declaration absent" data-layer="variance" data-annotation="Bid letter, clause 2.8, lists the conflict declaration as enclosed. No matching file is present."><rect x="482" y="297" width="22" height="22" fill="none" stroke="#A87229" stroke-width="3" stroke-dasharray="4 3"/><path d="M513 308h92" class="brass-line trace" pathLength="1"/><text x="605" y="312" text-anchor="end" font-size="11">MISSING SLOT</text></g>
+                  </svg>
+                </section>
+
+                <section class="scene" data-scene="4">
+                  <svg viewBox="0 0 760 390" role="img" aria-label="Duty-cycle witness protocol. Setup is documented, the run is unwitnessed, and a committee demonstration is required.">
+                    <g data-layer="source"><text x="54" y="46" font-size="10" letter-spacing="2">TEST CERTIFICATE / CLAUSE 4.3</text><text x="54" y="77" class="serif" font-size="20">The result cannot exist before the witness event.</text></g>
+                    <g transform="translate(54 123)" data-layer="rule"><path d="M80 82h480" class="hair"/>
+                      <g class="plot-mark" tabindex="0" role="img" aria-label="Stage one, setup documented" data-layer="extract" data-annotation="Stage one. The test setup is documented in the submitted certificate."><circle cx="80" cy="82" r="52" class="surface-fill" stroke="#0A1F44" stroke-width="2"/><text x="80" y="76" text-anchor="middle" class="serif" font-size="29">01</text><text x="80" y="98" text-anchor="middle" font-size="9">SETUP</text><text x="80" y="164" text-anchor="middle" font-size="10">DOCUMENTED</text></g>
+                      <g class="plot-mark" tabindex="0" role="img" aria-label="Stage two, run not witnessed" data-layer="variance" data-annotation="Stage two. The issuing lab did not witness the duty-cycle run."><circle cx="320" cy="82" r="52" class="surface-fill" stroke="#0A1F44" stroke-width="2" stroke-dasharray="5 4"/><text x="320" y="76" text-anchor="middle" class="serif" font-size="29">02</text><text x="320" y="98" text-anchor="middle" font-size="9">RUN</text><text x="320" y="164" text-anchor="middle" font-size="10">UNWITNESSED</text></g>
+                      <g class="plot-mark" tabindex="0" role="img" aria-label="Stage three, committee demonstration required" data-layer="state" data-annotation="Stage three. A committee-witnessed demonstration is required before a result can be recorded."><circle cx="560" cy="82" r="52" class="surface-fill" stroke="#A87229" stroke-width="5"/><text x="560" y="76" text-anchor="middle" class="serif" font-size="29">03</text><text x="560" y="98" text-anchor="middle" font-size="9">VERIFY</text><text x="560" y="164" text-anchor="middle" font-size="10">COMMITTEE DEMO</text></g>
+                      <path d="M132 82h136M372 82h136" class="brass-line trace" pathLength="1"/>
+                    </g>
+                  </svg>
+                </section>
+
+                <section class="scene" data-scene="5">
+                  <svg viewBox="0 0 760 390" role="img" aria-label="Delivery period plot. The 75-day offer exceeds the 60-day limit by 15 days.">
+                    <g data-layer="source"><text x="54" y="48" font-size="10" letter-spacing="2">BID LETTER / CLAUSE 2.6</text><text x="54" y="82" class="serif" font-size="22">“Delivery offered within 75 days.”</text></g>
+                    <g transform="translate(54 126)" data-layer="rule"><rect x="0" y="40" width="620" height="54" class="soft-fill"/><rect x="0" y="40" width="465" height="54" fill="rgba(10,31,68,0.16)"/><line x1="465" y1="14" x2="465" y2="120" class="brass-line"/><text x="465" y="0" text-anchor="middle" font-size="10">60-DAY LIMIT</text><path d="M0 126h620" class="hair"/><g font-size="9"><text x="0" y="147">0</text><text x="155" y="147" text-anchor="middle">20</text><text x="310" y="147" text-anchor="middle">40</text><text x="465" y="147" text-anchor="middle">60</text><text x="620" y="147" text-anchor="end">80 DAYS</text></g></g>
+                    <g class="plot-mark" tabindex="0" role="img" aria-label="75 days offered" data-layer="extract" data-annotation="Bid letter, clause 2.6. Submitted delivery period, 75 days."><rect x="54" y="181" width="581" height="24" class="navy-fill measure"/><rect x="519" y="181" width="116" height="24" class="brass-fill measure"/><line x1="635" y1="156" x2="635" y2="230" class="line" stroke-width="3"/><text x="635" y="260" text-anchor="end" class="serif" font-size="34">75 offered</text></g>
+                    <g data-layer="variance"><path d="M519 298v17h116v-17" class="brass-line trace" pathLength="1"/><text x="577" y="346" text-anchor="middle" font-size="11">+15 DAYS BEYOND LIMIT</text></g>
+                  </svg>
+                </section>
+              </div>
+
+              <div class="mark-annotation" id="mark-annotation"><span class="annotation-index" id="annotation-index">00</span><p id="annotation-copy">Hover a document clause, criterion, chart mark, or evidence layer. Click a criterion to add it to the record.</p></div>
+            </div>
+
+            <aside class="lens-steps" id="lens-steps" aria-label="Five evidence layers">
+              <div class="lens-steps-title label">Five-layer evidence lens</div>
+              <button class="lens-step" data-layer="source"><span class="lens-number">1</span><span><h3>Source</h3><p id="lens-source">Document and clause appear here.</p></span></button>
+              <button class="lens-step" data-layer="extract"><span class="lens-number">2</span><span><h3>Extract</h3><p id="lens-extract">Submitted figure or statement.</p></span></button>
+              <button class="lens-step" data-layer="rule"><span class="lens-number">3</span><span><h3>Rule</h3><p id="lens-rule">Fixed criterion condition.</p></span></button>
+              <button class="lens-step" data-layer="variance"><span class="lens-number">4</span><span><h3>Variance</h3><p id="lens-variance">Agreement, conflict, or gap.</p></span></button>
+              <button class="lens-step" data-layer="state"><span class="lens-number">5</span><span><h3>State</h3><p id="lens-state">Named evidence outcome.</p></span></button>
+            </aside>
+          </div>
+
+          <div class="finding"><strong>Finding</strong><span id="finding-copy">Nothing is inferred yet. Select a criterion to open its evidence.</span></div>
+        </section>
+      </div>
+
+      <section class="record-grid">
+        <article class="profile" aria-labelledby="profile-title">
+          <header class="record-head"><div><p class="label">Decision profile</p><h2 id="profile-title">Six states, held apart.</h2></div><span class="label" id="profile-count">0 populated</span></header>
+          <div class="state-profile" role="group" aria-label="Evidence-state profile for six criteria">
+            <div class="profile-item" tabindex="0" role="button" aria-label="Open C-01 Bid validity, VERIFIED" data-index="0" style="--height:72%"><div class="profile-bar-wrap"><div class="profile-bar"></div></div><div><b>C-01</b><small>VERIFIED</small></div></div>
+            <div class="profile-item human" tabindex="0" role="button" aria-label="Open C-02 Average turnover, INSUFFICIENT" data-index="1" style="--height:46%"><div class="profile-bar-wrap"><div class="profile-bar"></div></div><div><b>C-02</b><small>INSUFFICIENT</small></div></div>
+            <div class="profile-item" tabindex="0" role="button" aria-label="Open C-03 Test coverage, VERIFIED_WITH_QUALIFICATION" data-index="2" style="--height:61%"><div class="profile-bar-wrap"><div class="profile-bar"></div></div><div><b>C-03</b><small>VERIFIED_WITH_<wbr>QUALIFICATION</small></div></div>
+            <div class="profile-item human" tabindex="0" role="button" aria-label="Open C-04 Conflict declaration, MISSING" data-index="3" style="--height:28%"><div class="profile-bar-wrap"><div class="profile-bar"></div></div><div><b>C-04</b><small>MISSING</small></div></div>
+            <div class="profile-item" tabindex="0" role="button" aria-label="Open C-05 Duty-cycle proof, REQUIRES_DEMONSTRATION" data-index="4" style="--height:55%"><div class="profile-bar-wrap"><div class="profile-bar"></div></div><div><b>C-05</b><small>REQUIRES_<wbr>DEMONSTRATION</small></div></div>
+            <div class="profile-item failed" tabindex="0" role="button" aria-label="Open C-06 Delivery period, FAILED" data-index="5" style="--height:84%"><div class="profile-bar-wrap"><div class="profile-bar"></div></div><div><b>C-06</b><small>FAILED</small></div></div>
+          </div>
+        </article>
+
+        <article class="review-lane" id="human-review" aria-labelledby="review-title">
+          <header class="record-head"><div><p class="label">Human review lane</p><h2 id="review-title">Questions enter a docket.</h2></div><span class="label" id="review-count">0 routed</span></header>
+          <div class="review-list">
+            <p class="review-empty" id="review-empty">Open the insufficient and missing criteria to route them here.</p>
+            <div class="review-row" tabindex="0" role="button" aria-label="Open C-02 human review item, INSUFFICIENT" data-index="1"><span class="review-id">C-02</span><div><strong>INSUFFICIENT</strong><p>Resolve the 42 and 48 million disagreement.</p></div><span class="route-pin"></span></div>
+            <div class="review-row" tabindex="0" role="button" aria-label="Open C-04 human review item, MISSING" data-index="3"><span class="review-id">C-04</span><div><strong>MISSING</strong><p>Confirm whether the referenced declaration exists.</p></div><span class="route-pin"></span></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="state-legend" aria-labelledby="legend-title">
+        <p class="label" id="legend-title">Six-state visual language</p>
+        <div class="legend-grid">
+          <div class="legend-item" tabindex="0" role="button" aria-label="Open C-01, VERIFIED" data-index="0"><svg aria-hidden="true"><use href="#g-verified"/></svg><span><strong>VERIFIED</strong><small>Evidence meets the stated rule.</small></span></div>
+          <div class="legend-item" tabindex="0" role="button" aria-label="Open C-03, VERIFIED_WITH_QUALIFICATION" data-index="2"><svg aria-hidden="true"><use href="#g-qualified"/></svg><span><strong>VERIFIED_WITH_<wbr>QUALIFICATION</strong><small>Supported with a stated limit.</small></span></div>
+          <div class="legend-item" tabindex="0" role="button" aria-label="Open C-02, INSUFFICIENT" data-index="1"><svg aria-hidden="true"><use href="#g-insufficient"/></svg><span><strong>INSUFFICIENT</strong><small>Evidence does not resolve the rule.</small></span></div>
+          <div class="legend-item" tabindex="0" role="button" aria-label="Open C-04, MISSING" data-index="3"><svg aria-hidden="true"><use href="#g-missing"/></svg><span><strong>MISSING</strong><small>An expected item is absent.</small></span></div>
+          <div class="legend-item" tabindex="0" role="button" aria-label="Open C-05, REQUIRES_DEMONSTRATION" data-index="4"><svg aria-hidden="true"><use href="#g-demonstration"/></svg><span><strong>REQUIRES_<wbr>DEMONSTRATION</strong><small>A witnessed event must occur.</small></span></div>
+          <div class="legend-item" tabindex="0" role="button" aria-label="Open C-06, FAILED" data-index="5"><svg aria-hidden="true"><use href="#g-failed"/></svg><span><strong>FAILED</strong><small>Present evidence breaches the rule.</small></span></div>
+        </div>
+      </section>
+
+      <section class="signing" id="signing" aria-labelledby="signing-title">
+        <div>
+          <p class="label">Named accountability</p>
+          <h2 id="signing-title">The final record belongs to a reviewer.</h2>
+          <p class="signing-copy">Review all six criteria. Enter any name, then sign the recommendation.</p>
+          <div class="form-row">
+            <div class="field"><label for="reviewer-name">Reviewer name, required</label><input id="reviewer-name" type="text" autocomplete="name" aria-describedby="reviewer-error" placeholder="Enter any name"><p class="field-error" id="reviewer-error" aria-live="polite"></p></div>
+            <button class="sign-button" id="sign-recommendation" disabled><span>Sign the recommendation</span></button>
+          </div>
+          <div class="decision-record" id="decision-record" aria-live="polite">
+            <div class="record-cell"><b>Reviewer</b><span id="record-reviewer"></span></div>
+            <div class="record-cell"><b>Timestamp</b><span id="record-time"></span></div>
+            <div class="record-cell"><b>Case</b><span>FIC-2026-021</span></div>
+          </div>
+          <p class="closing-line" id="closing-line">The committee decides. The system preserves the evidence.</p>
+        </div>
+        <div class="seal-panel"><div class="seal" aria-label="Reviewer record seal"><div class="seal-content"><strong id="seal-initials">··</strong><span id="seal-status">UNSIGNED
+RECORD</span></div></div></div>
+      </section>
+    </section>
+
+    <p class="motion-note">Move, hover, focus, or tap. The evidence responds to you. Motion preferences are respected.</p>
+  </main>
+
+  <noscript><p class="shell">This demonstration needs JavaScript for interaction. The synthetic source documents and six evidence states remain visible above.</p></noscript>
+  <footer class="shell"><span class="label">Fictional case. Synthetic evidence. No live procurement data.</span><span class="label">Committee-assist demonstration</span></footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const criteria = Object.freeze([
+        Object.freeze({
+          id: "C-01", title: "Bid validity", state: "VERIFIED", glyph: "verified", kind: "pass",
+          refs: Object.freeze([Object.freeze(["bid", "2.1"])]),
+          source: "Bid letter, clause 2.1", extract: "120 days offered", rule: "At least 90 days",
+          variance: "+30 days", finding: "The offered validity exceeds the requirement by 30 days.", reviewRoute: ""
+        }),
+        Object.freeze({
+          id: "C-02", title: "Average turnover", state: "INSUFFICIENT", glyph: "insufficient", kind: "review",
+          refs: Object.freeze([Object.freeze(["bid", "2.4"]), Object.freeze(["turnover", "3.2"])]),
+          source: "Bid letter, clause 2.4. Turnover statement, clause 3.2", extract: "48 million and 42 million",
+          rule: "At least 45 million", variance: "6 million disagreement", finding: "Two submitted documents disagree. Both figures are preserved, and neither is selected.", reviewRoute: "Human review must resolve the submitted disagreement."
+        }),
+        Object.freeze({
+          id: "C-03", title: "Test coverage", state: "VERIFIED_WITH_QUALIFICATION", glyph: "qualified", kind: "qualified",
+          refs: Object.freeze([Object.freeze(["test", "4.1"]), Object.freeze(["test", "4.2"]), Object.freeze(["test", "4.3"])]),
+          source: "Test certificate, clauses 4.1, 4.2, and 4.3", extract: "Temperature passed. Vibration excluded. Duty cycle unwitnessed",
+          rule: "All stated test families supported", variance: "Partial scope", finding: "Temperature evidence is present. Vibration is excluded, and duty-cycle evidence remains unwitnessed.", reviewRoute: ""
+        }),
+        Object.freeze({
+          id: "C-04", title: "Conflict declaration", state: "MISSING", glyph: "missing", kind: "review",
+          refs: Object.freeze([Object.freeze(["bid", "2.8"])]),
+          source: "Bid letter, clause 2.8", extract: "Attachment referenced", rule: "Declaration must be included",
+          variance: "0 matching files", finding: "The bid letter references a declaration that is absent from the three-document package.", reviewRoute: "Human review must confirm whether the referenced declaration exists."
+        }),
+        Object.freeze({
+          id: "C-05", title: "Duty-cycle proof", state: "REQUIRES_DEMONSTRATION", glyph: "demonstration", kind: "demo",
+          refs: Object.freeze([Object.freeze(["test", "4.3"])]),
+          source: "Test certificate, clause 4.3", extract: "Duty cycle not witnessed", rule: "Committee-witnessed run required",
+          variance: "Result not observed", finding: "The result remains pending until the committee witnesses the specified demonstration.", reviewRoute: ""
+        }),
+        Object.freeze({
+          id: "C-06", title: "Delivery period", state: "FAILED", glyph: "failed", kind: "fail",
+          refs: Object.freeze([Object.freeze(["bid", "2.6"])]),
+          source: "Bid letter, clause 2.6", extract: "75 days offered", rule: "No more than 60 days",
+          variance: "+15 days beyond limit", finding: "The submitted delivery period exceeds the fixed limit by 15 days.", reviewRoute: ""
+        })
+      ]);
+
+      const state = { reviewed: new Set(), committedIndex: null, renderedIndex: null, pinnedLayer: null, signed: false };
+      const casebook = document.querySelector("#casebook");
+      const criterionButtons = [...document.querySelectorAll(".criterion")];
+      const clauseButtons = [...document.querySelectorAll(".clause")];
+      const profileItems = [...document.querySelectorAll(".profile-item")];
+      const legendItems = [...document.querySelectorAll(".legend-item")];
+      const reviewRows = [...document.querySelectorAll(".review-row")];
+      const lensSteps = [...document.querySelectorAll(".lens-step")];
+      const threadPaths = [1, 2, 3].map(number => document.querySelector(`#thread-path-${number}`));
+      const threadNodes = [1, 2, 3].map(number => document.querySelector(`#thread-node-${number}`));
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const coarsePointer = window.matchMedia("(pointer: coarse)");
+      let pointerFrame = 0;
+      let pagePointerFrame = 0;
+      let routeIndex = null;
+      let routeOrigin = null;
+
+      const setText = (selector, value) => { document.querySelector(selector).textContent = value; };
+      const clauseSelector = (doc, clause) => `.clause[data-doc="${doc}"][data-clause="${clause}"]`;
+
+      function sceneFor(index) {
+        return document.querySelector(`.scene[data-scene="${index}"]`);
+      }
+
+      function updateStage(index) {
+        const item = criteria[index];
+        state.renderedIndex = index;
+        setText("#criterion-label", `Criterion ${item.id}`);
+        setText("#criterion-title", item.title);
+        setText("#chip-label", item.state);
+        setText("#lens-source", item.source);
+        setText("#lens-extract", item.extract);
+        setText("#lens-rule", item.rule);
+        setText("#lens-variance", item.variance);
+        setText("#lens-state", item.state);
+        setText("#finding-copy", item.finding);
+        setText("#annotation-index", item.id.replace("C-", ""));
+        setText("#annotation-copy", item.source);
+
+        const chip = document.querySelector("#state-chip");
+        chip.className = `state-chip ${item.kind === "review" ? "review" : item.kind === "fail" ? "fail" : ""}`;
+        chip.dataset.state = item.glyph;
+        document.querySelector("#chip-glyph").setAttribute("href", `#g-${item.glyph}`);
+
+        document.querySelectorAll(".scene").forEach(scene => scene.classList.remove("active"));
+        const scene = sceneFor(index);
+        void scene.offsetWidth;
+        scene.classList.add("active");
+
+        document.querySelectorAll(".document, .clause").forEach(element => element.classList.remove("active"));
+        item.refs.forEach(([doc, clause]) => {
+          document.querySelector(`.document[data-doc="${doc}"]`).classList.add("active");
+          const clauseElement = document.querySelector(clauseSelector(doc, clause));
+          if (clauseElement) clauseElement.classList.add("active");
+        });
+      }
+
+      function showOverview() {
+        state.renderedIndex = null;
+        setText("#criterion-label", "Evidence overview");
+        setText("#criterion-title", "Every trace has an address.");
+        setText("#chip-label", "AWAITING REVIEW");
+        setText("#lens-source", "Document and clause appear here.");
+        setText("#lens-extract", "Submitted figure or statement.");
+        setText("#lens-rule", "Fixed criterion condition.");
+        setText("#lens-variance", "Agreement, conflict, or gap.");
+        setText("#lens-state", "Named evidence outcome.");
+        setText("#finding-copy", "Nothing is inferred yet. Select a criterion to open its evidence.");
+        setText("#annotation-index", "00");
+        setText("#annotation-copy", "Hover a document clause, criterion, chart mark, or evidence layer. Click a criterion to add it to the record.");
+        const chip = document.querySelector("#state-chip");
+        chip.className = "state-chip";
+        chip.dataset.state = "pending";
+        document.querySelector("#chip-glyph").setAttribute("href", "#g-pending");
+        document.querySelectorAll(".scene").forEach(scene => scene.classList.remove("active"));
+        document.querySelector('.scene[data-scene="overview"]').classList.add("active");
+        document.querySelectorAll(".document, .clause").forEach(element => element.classList.remove("active"));
+      }
+
+      function renderCriterion(index, commit = false) {
+        if (commit) {
+          state.reviewed.add(index);
+          state.committedIndex = index;
+          criterionButtons.forEach((button, buttonIndex) => {
+            button.classList.toggle("current", buttonIndex === index);
+            button.classList.toggle("reviewed", state.reviewed.has(buttonIndex));
+            button.setAttribute("aria-pressed", String(buttonIndex === index));
+          });
+          updateProgress();
+          routeHumanReview(index);
+          updateSignatureEligibility();
+        }
+        criterionButtons.forEach((button, buttonIndex) => button.classList.toggle("preview", buttonIndex === index && !commit));
+        updateStage(index);
+      }
+
+      function restoreCommitted() {
+        criterionButtons.forEach(button => button.classList.remove("preview"));
+        clearLayerFocus();
+        if (state.committedIndex === null) showOverview();
+        else updateStage(state.committedIndex);
+      }
+
+      function updateProgress() {
+        const count = state.reviewed.size;
+        setText("#progress-count", `${count} / 6`);
+        setText("#profile-count", `${count} populated`);
+        document.querySelector("#progress-ring").style.strokeDasharray = `${Math.round(289 * count / 6)} 289`;
+        profileItems.forEach((item, index) => item.classList.toggle("filled", state.reviewed.has(index)));
+      }
+
+      function routeHumanReview(index) {
+        if (index === 1 || index === 3) document.querySelector(`.review-row[data-index="${index}"]`).classList.add("visible");
+        const routed = document.querySelectorAll(".review-row.visible").length;
+        setText("#review-count", `${routed} routed`);
+        document.querySelector("#review-empty").hidden = routed > 0;
+      }
+
+      function pointFor(element, edge = "center") {
+        const host = casebook.getBoundingClientRect();
+        const rect = element.getBoundingClientRect();
+        const x = edge === "right" ? rect.right - host.left : edge === "left" ? rect.left - host.left : rect.left - host.left + rect.width / 2;
+        const y = rect.top - host.top + rect.height / 2;
+        return { x, y };
+      }
+
+      function curve(from, to) {
+        const span = Math.max(54, Math.abs(to.x - from.x) * .44);
+        const direction = to.x >= from.x ? 1 : -1;
+        return `M${from.x.toFixed(1)},${from.y.toFixed(1)} C${(from.x + span * direction).toFixed(1)},${from.y.toFixed(1)} ${(to.x - span * direction).toFixed(1)},${to.y.toFixed(1)} ${to.x.toFixed(1)},${to.y.toFixed(1)}`;
+      }
+
+      function displayThreads(segments) {
+        const width = casebook.clientWidth;
+        const height = casebook.clientHeight;
+        document.querySelector("#thread-layer").setAttribute("viewBox", `0 0 ${width} ${height}`);
+        threadPaths.forEach((path, index) => {
+          path.classList.remove("visible");
+          const segment = segments[index];
+          if (!segment) return;
+          path.setAttribute("d", curve(segment.from, segment.to));
+          void path.getBoundingClientRect();
+          path.classList.add("visible");
+        });
+        threadNodes.forEach((node, index) => {
+          node.classList.remove("visible");
+          const segment = segments[index];
+          if (!segment) return;
+          node.setAttribute("cx", segment.to.x);
+          node.setAttribute("cy", segment.to.y);
+          node.classList.add("visible");
+        });
+      }
+
+      function drawEvidenceThread(index, explicitOrigin = null) {
+        routeIndex = index;
+        routeOrigin = explicitOrigin;
+        const item = criteria[index];
+        const criterion = criterionButtons[index];
+        const criterionPoint = pointFor(criterion, "right");
+        const stagePoint = pointFor(document.querySelector("#stage-anchor"));
+        const origins = explicitOrigin ? [explicitOrigin] : item.refs.slice(0, 2).map(([doc, clause]) => document.querySelector(clauseSelector(doc, clause)));
+        const segments = origins.filter(Boolean).map(origin => ({ from: pointFor(origin, "right"), to: criterionPoint }));
+        segments.push({ from: criterionPoint, to: stagePoint });
+        displayThreads(segments.slice(0, 3));
+      }
+
+      function drawDirectThread(origin, target) {
+        routeIndex = null;
+        routeOrigin = null;
+        displayThreads([{ from: pointFor(origin), to: pointFor(target) }]);
+      }
+
+      function clearEvidenceThread() {
+        routeIndex = null;
+        routeOrigin = null;
+        threadPaths.forEach(path => path.classList.remove("visible"));
+        threadNodes.forEach(node => node.classList.remove("visible"));
+      }
+
+      function updatePointerLight(event) {
+        if (reducedMotion.matches || coarsePointer.matches) return;
+        if (pointerFrame) cancelAnimationFrame(pointerFrame);
+        pointerFrame = requestAnimationFrame(() => {
+          const rect = casebook.getBoundingClientRect();
+          const x = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
+          const y = Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100));
+          casebook.style.setProperty("--pointer-x", `${x.toFixed(2)}%`);
+          casebook.style.setProperty("--pointer-y", `${y.toFixed(2)}%`);
+        });
+      }
+
+      function updatePagePointerLight(event) {
+        if (reducedMotion.matches || coarsePointer.matches) return;
+        if (pagePointerFrame) cancelAnimationFrame(pagePointerFrame);
+        pagePointerFrame = requestAnimationFrame(() => {
+          document.documentElement.style.setProperty("--page-pointer-x", `${event.clientX}px`);
+          document.documentElement.style.setProperty("--page-pointer-y", `${event.clientY}px`);
+        });
+      }
+
+      function setLayerFocus(layer) {
+        const activeScene = document.querySelector(".scene.active");
+        document.querySelector("#lens-steps").classList.add("has-focus");
+        lensSteps.forEach(step => step.classList.toggle("layer-active", step.dataset.layer === layer));
+        if (activeScene) {
+          activeScene.classList.add("layer-focus");
+          activeScene.querySelectorAll("[data-layer]").forEach(element => element.classList.toggle("layer-active", element.dataset.layer === layer));
+        }
+      }
+
+      function clearLayerFocus() {
+        document.querySelector("#lens-steps").classList.remove("has-focus");
+        lensSteps.forEach(step => step.classList.remove("layer-active"));
+        document.querySelectorAll(".scene").forEach(scene => {
+          scene.classList.remove("layer-focus");
+          scene.querySelectorAll("[data-layer]").forEach(element => element.classList.remove("layer-active"));
+        });
+      }
+
+      function focusMark(mark) {
+        const annotation = mark.dataset.annotation;
+        if (annotation) setText("#annotation-copy", annotation);
+        const layer = mark.dataset.layer;
+        if (layer) {
+          setLayerFocus(layer);
+          const step = document.querySelector(`.lens-step[data-layer="${layer}"]`);
+          if (step) drawDirectThread(mark, step);
+        }
+      }
+
+      function leavePreview() {
+        restoreCommitted();
+        clearEvidenceThread();
+      }
+
+      function updateSignaturePreview() {
+        const input = document.querySelector("#reviewer-name");
+        const value = input.value.trim();
+        const initials = value ? value.split(/\s+/).slice(0, 2).map(part => [...part][0] || "").join("").toUpperCase() : "··";
+        setText("#seal-initials", initials);
+        setText("#seal-status", value ? "REVIEWER\nREADY" : "UNSIGNED\nRECORD");
+        setText("#reviewer-error", "");
+        updateSignatureEligibility();
+      }
+
+      function updateSignatureEligibility() {
+        const value = document.querySelector("#reviewer-name").value.trim();
+        document.querySelector("#sign-recommendation").disabled = state.signed || state.reviewed.size !== 6 || !value;
+      }
+
+      function validateReviewer() {
+        const input = document.querySelector("#reviewer-name");
+        if (state.reviewed.size === 6 && !input.value.trim()) setText("#reviewer-error", "Enter a reviewer name before signing.");
+      }
+
+      function signRecommendation() {
+        if (state.signed) return;
+        const input = document.querySelector("#reviewer-name");
+        const name = input.value.trim();
+        if (state.reviewed.size !== 6 || !name) {
+          validateReviewer();
+          input.focus();
+          return;
+        }
+        const timestamp = new Date().toISOString();
+        state.signed = true;
+        setText("#record-reviewer", name);
+        setText("#record-time", timestamp);
+        setText("#seal-status", `SIGNED\n${timestamp.slice(0, 10)}`);
+        document.querySelector("#signing").classList.add("signed");
+        document.querySelector("#decision-record").classList.add("visible");
+        document.querySelector("#closing-line").classList.add("visible");
+        document.querySelector("#sign-recommendation").disabled = true;
+      }
+
+      criterionButtons.forEach((button, index) => {
+        button.addEventListener("pointerenter", () => { renderCriterion(index, false); drawEvidenceThread(index); });
+        button.addEventListener("pointerleave", leavePreview);
+        button.addEventListener("focus", () => { renderCriterion(index, false); drawEvidenceThread(index); });
+        button.addEventListener("blur", leavePreview);
+        button.addEventListener("click", () => { renderCriterion(index, true); drawEvidenceThread(index); });
+      });
+
+      clauseButtons.forEach(button => {
+        const index = Number(button.dataset.index);
+        button.addEventListener("pointerenter", () => { renderCriterion(index, false); drawEvidenceThread(index, button); });
+        button.addEventListener("pointerleave", leavePreview);
+        button.addEventListener("focus", () => { renderCriterion(index, false); drawEvidenceThread(index, button); });
+        button.addEventListener("blur", leavePreview);
+        button.addEventListener("click", () => { renderCriterion(index, true); drawEvidenceThread(index, button); });
+      });
+
+      [...profileItems, ...legendItems, ...reviewRows].forEach(element => {
+        const index = Number(element.dataset.index);
+        const commit = () => { renderCriterion(index, true); drawEvidenceThread(index); };
+        element.addEventListener("pointerenter", () => { renderCriterion(index, false); drawEvidenceThread(index); });
+        element.addEventListener("pointerleave", leavePreview);
+        element.addEventListener("focus", () => { renderCriterion(index, false); drawEvidenceThread(index); });
+        element.addEventListener("blur", leavePreview);
+        element.addEventListener("pointerdown", commit);
+        element.addEventListener("click", commit);
+        element.addEventListener("keydown", event => {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          commit();
+        });
+      });
+
+      lensSteps.forEach(step => {
+        const layer = step.dataset.layer;
+        const enter = () => {
+          if (state.pinnedLayer && state.pinnedLayer !== layer) return;
+          setLayerFocus(layer);
+          const target = document.querySelector(`.scene.active [data-layer="${layer}"]`);
+          if (target) drawDirectThread(step, target);
+        };
+        const leave = () => {
+          if (state.pinnedLayer) return;
+          clearLayerFocus();
+          clearEvidenceThread();
+        };
+        step.addEventListener("pointerenter", enter);
+        step.addEventListener("pointerleave", leave);
+        step.addEventListener("focus", enter);
+        step.addEventListener("blur", leave);
+        step.addEventListener("click", () => {
+          state.pinnedLayer = state.pinnedLayer === layer ? null : layer;
+          if (state.pinnedLayer) enter();
+          else leave();
+        });
+      });
+
+      document.querySelector("#scene-stack").addEventListener("pointerover", event => {
+        const mark = event.target.closest(".plot-mark");
+        if (mark) focusMark(mark);
+      });
+      document.querySelector("#scene-stack").addEventListener("pointerout", event => {
+        const mark = event.target.closest(".plot-mark");
+        if (mark && !mark.contains(event.relatedTarget)) { clearLayerFocus(); clearEvidenceThread(); restoreCommitted(); }
+      });
+      document.querySelector("#scene-stack").addEventListener("focusin", event => {
+        const mark = event.target.closest(".plot-mark");
+        if (mark) focusMark(mark);
+      });
+      document.querySelector("#scene-stack").addEventListener("focusout", event => {
+        const mark = event.target.closest(".plot-mark");
+        if (mark) { clearLayerFocus(); clearEvidenceThread(); restoreCommitted(); }
+      });
+
+      casebook.addEventListener("pointermove", updatePointerLight, { passive: true });
+      document.addEventListener("pointermove", updatePagePointerLight, { passive: true });
+      window.addEventListener("resize", () => {
+        if (routeIndex !== null) drawEvidenceThread(routeIndex, routeOrigin);
+      }, { passive: true });
+      document.querySelector("#reviewer-name").addEventListener("input", updateSignaturePreview);
+      document.querySelector("#reviewer-name").addEventListener("blur", validateReviewer);
+      document.querySelector("#sign-recommendation").addEventListener("click", signRecommendation);
+
+      showOverview();
+      updateProgress();
+      updateSignaturePreview();
+    })();
+  </script>
+</body>
+</html>

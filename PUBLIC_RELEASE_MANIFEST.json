@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "product": "KRISEVA EUREKA DOSSIER",
   "releaseState": "LOCAL_RELEASE_CANDIDATE",
-  "sourceRevision": "audit-fixes-2026-08-16",
+  "sourceRevision": "makeover-2026-08-17",
   "publicationPerformed": false,
   "files": [
     {
       "path": "CHECKSUMS.sha256",
-      "sha256": "56d2373d30be2890bc7933ce8cb46e49fbabccb7b7e7c1b7f9d0aa638618efdd",
-      "bytes": 782
+      "sha256": "5113427bccd5693b5dfc7fc23a2f8556e2849b262e1f6ea0f556ae601015e083",
+      "bytes": 966
     },
     {
       "path": "LICENSE",
@@ -17,8 +17,33 @@
     },
     {
       "path": "README.md",
-      "sha256": "daf56bc4d15b13d320b3391d71bb81c1712a1f81fe7a1abfe884a15d4a4727e9",
-      "bytes": 7840
+      "sha256": "dc9d167d8b64eb1eaeef0215018ad6bde2a5b335a253f86e415b4c76a0bb4b47",
+      "bytes": 12246
+    },
+    {
+      "path": "assets/badges/checksums-pinned.svg",
+      "sha256": "83d90325fc42f8a2cfca0f6f2a00d2f8fcbf3f47a0c02eb0318c77a6f4d37bb5",
+      "bytes": 920
+    },
+    {
+      "path": "assets/badges/license-apache-2.0.svg",
+      "sha256": "35d4ec87e23d0fcf035c61ae26d61b281bd77820998e53c80fe89f4c9851a378",
+      "bytes": 926
+    },
+    {
+      "path": "assets/badges/scanner-clean.svg",
+      "sha256": "b4762b2ca3731e518d991b532ff4312564546c79ba81032497e27133553cf798",
+      "bytes": 946
+    },
+    {
+      "path": "assets/badges/static-zero-dependencies.svg",
+      "sha256": "7ecdb50711197a639e7f6e9c8002351b4a76698cc5958c52c6e198898131fd66",
+      "bytes": 942
+    },
+    {
+      "path": "assets/badges/tests-22-pass.svg",
+      "sha256": "050b093d9ae472756c673123e5cdd1db19808b69ce6f4d54c8c1ee17a1202da4",
+      "bytes": 910
     },
     {
       "path": "assets/kriseva-logo.svg",
@@ -26,9 +51,49 @@
       "bytes": 439
     },
     {
+      "path": "assets/og-card.html",
+      "sha256": "416afaa620086de773fd0a7501832ad12f617b70f36a73312e4103e808861776",
+      "bytes": 2387
+    },
+    {
+      "path": "assets/og-card.png",
+      "sha256": "33eb5f0ea4e7eee32ff100864157ff2e552dc245d0e5cd1f5bdb2314a15e3046",
+      "bytes": 32377
+    },
+    {
+      "path": "assets/readme/deck-cover.png",
+      "sha256": "3941e42a2f4d9cb6c5aa2a56ae169f6e89dcd95d9c7706dd4005193db93f200a",
+      "bytes": 24544
+    },
+    {
+      "path": "assets/readme/hub-hero.png",
+      "sha256": "80fe0c28adca336d68884f8c0c4f366288aedfe68c0f95d505aed810dcd5ea3e",
+      "bytes": 265846
+    },
+    {
+      "path": "assets/readme/proof-infographics.png",
+      "sha256": "227929145469ad42a1c588a84de363f82215fa93062444d7181cb2ebfffea034",
+      "bytes": 242748
+    },
+    {
+      "path": "assets/readme/six-state-demo.png",
+      "sha256": "9fb8104dc818b853c5c9bd1c9cb8c7077f555d56430c84e74974349b194e0f97",
+      "bytes": 104948
+    },
+    {
+      "path": "assets/readme/substrate.png",
+      "sha256": "07c43696f8fbaa75d2ef250eb9020bf6111b92cea60fb44d07c7c2bca776a3a3",
+      "bytes": 165390
+    },
+    {
+      "path": "assets/readme/wireframes-tas.png",
+      "sha256": "a30666904587849ff316a7e0f99f8d2d8cfd7168345be68a25ceaba631e78434",
+      "bytes": 247200
+    },
+    {
       "path": "deck/index.html",
-      "sha256": "2925c5a4e9123b2d762384b1b315eea421ee4bde3f7e839655b544b0bce2f833",
-      "bytes": 31179
+      "sha256": "f604484a3fe61e18463eb775afcd40f5fc37693f3504c2a79cb3eb96e6b1968e",
+      "bytes": 34276
     },
     {
       "path": "docs/CLAIMS_REGISTER.md",
@@ -37,8 +102,13 @@
     },
     {
       "path": "index.html",
-      "sha256": "fc779cfb1ff285ac89c41a8e563c99eb341ca25ad62e8dcf4cbbaea57b7cecbd",
-      "bytes": 11953
+      "sha256": "367e17b12a4b2b02e6355f6fe9e771a07b191fe4bbfb27a92c48229e1fd32bb5",
+      "bytes": 20939
+    },
+    {
+      "path": "interactive/six-state-demo.html",
+      "sha256": "189f87ef86a7712fafa50b342a0fc1d0061a4153ca2d7fcb48f67183eaaab9f1",
+      "bytes": 85657
     },
     {
       "path": "package.json",
@@ -47,38 +117,43 @@
     },
     {
       "path": "products/attest.html",
-      "sha256": "80350ea549e899b8504130f2e1338d01065b9ebb5a4e04b2e59f2a954780a084",
-      "bytes": 4413
+      "sha256": "e3357d8c89392ff6dfe05cc88e1e3130ea61a1afe15857460712ec006dc10ca6",
+      "bytes": 5133
     },
     {
       "path": "products/evaluator-wireframes.html",
-      "sha256": "4026b6b2e2285efc642bf894315f7d8333294bc29440b5562793e5c294ae99a1",
-      "bytes": 40965
+      "sha256": "c0af472d440f6cbb7af086a412f8f75f490defeb89ea5baf942c4c2074c87ebe",
+      "bytes": 44963
     },
     {
       "path": "products/evaluator.html",
-      "sha256": "ad33e89ad86fc01269c4e7fb3f3a581f78fd28e3ec7cb1d44a978e6018d977eb",
-      "bytes": 8897
+      "sha256": "bfee724e0ddc41a30c7168bb9056457fefc9162045ca263e5a380542bd37c8ae",
+      "bytes": 9330
+    },
+    {
+      "path": "products/proof.html",
+      "sha256": "333f6178756ea2a328b809a0313499cfb48cc293de151483f5718794a0f11fba",
+      "bytes": 32817
     },
     {
       "path": "products/tas-wireframes.html",
-      "sha256": "84f241701122b06c90d2c0fb8cf0611269595d67a629e077dcef3fdfefd9fd88",
-      "bytes": 37373
+      "sha256": "db851ae7218bcaab53caf27e4efa0547998c17c91b2b98cab0b65fa94a4538ea",
+      "bytes": 41362
     },
     {
       "path": "products/tas.html",
-      "sha256": "be8ee58a1b8fbe12345b7f788b9105b098d696925e6572f427125d9cf057e076",
-      "bytes": 8971
+      "sha256": "e1b3acca6a6e4022f65a010199f5e119cfedeab585800e8d0fac9fcbd2636f09",
+      "bytes": 9748
     },
     {
       "path": "scripts/build-checksums.mjs",
-      "sha256": "703ad2890e5e93724371e23dee53d7006c1cd0239ab258e0d3f140bed6261366",
-      "bytes": 1638
+      "sha256": "0f5e27f92afbfe21b0fbf8cf4730a070a07d67c7e2023cd25e4a3858b976660c",
+      "bytes": 1700
     },
     {
       "path": "scripts/build-public-release.mjs",
-      "sha256": "16e2edaa955453e2b81dbd0328def653d96f2706cbe269537a70f3d9be2b9a93",
-      "bytes": 5950
+      "sha256": "433cf7d1cdbd1b69bafe4b57f72064e651b2a554b1fb4813ede4a39cd9fd0983",
+      "bytes": 5967
     },
     {
       "path": "scripts/count-words.mjs",
@@ -87,13 +162,13 @@
     },
     {
       "path": "scripts/verify-claims.mjs",
-      "sha256": "6ab064565e928e326288676eee5ed3a7f9e0af5d3d57a86e5e35aae8b6cdf460",
-      "bytes": 14364
+      "sha256": "23d468d698b7204d5a5e947f908e4611012a059cf1b57c7aedb598be5876c7f7",
+      "bytes": 14426
     },
     {
       "path": "styles/hub.css",
-      "sha256": "ef09cfc4920bd0595a31873209bb1643ed69d779bf6ac831845dfc69db8a88a4",
-      "bytes": 14383
+      "sha256": "6036574f1c4e8328ed5c3e4033746f31d3d0705b6a7348aaee281e666999a379",
+      "bytes": 27854
     },
     {
       "path": "styles/tokens.css",

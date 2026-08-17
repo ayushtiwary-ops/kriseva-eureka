@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="Every number in the KRISEVA Eureka 2026 submission, shown as a sourced, dated infographic: test growth, one live GeM run, the audit chain, and this hub's own release gate.">
+    <title>KRISEVA Proof · Eureka 2026</title>
+    <link rel="stylesheet" href="../styles/tokens.css">
+    <link rel="stylesheet" href="../styles/hub.css">
+    <script>document.documentElement.classList.add('js');</script>
+    <style>
+      /* Page-scoped styles for products/proof.html only. Reuses tokens.css
+         variables and hub.css's shared classes (masthead, notes-hero,
+         notes-lede, eyebrow, evidence-reference, artifact-link) as-is;
+         nothing in this block redefines or overrides those files. Everything
+         below is additive, for the five infographic blocks on this page. */
+
+      .proof-block {
+        padding: clamp(48px, 6vw, 80px) 0;
+      }
+
+      .proof-block h2 {
+        max-width: 780px;
+        margin: 16px 0 26px;
+        color: var(--kriseva-navy);
+        font-family: var(--font-display);
+        font-weight: 500;
+        font-size: clamp(28px, 3.6vw, 44px);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+
+      .proof-figure-wrap {
+        overflow-x: auto;
+        overflow-y: hidden;
+        margin: 0 0 24px;
+        padding: 4px 0 14px;
+        -webkit-overflow-scrolling: touch;
+        /* trailing shade hints that the diagram continues off-screen on small viewports */
+        background: linear-gradient(to left, rgba(10, 31, 68, 0.15), transparent 24px) right / 24px 100% no-repeat local;
+      }
+
+      .proof-svg {
+        display: block;
+        width: 100%;
+        min-width: 640px;
+        height: auto;
+      }
+
+      .proof-rings-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: clamp(24px, 4vw, 56px);
+      }
+
+      .proof-rings-wrap .proof-figure-svg {
+        flex: 1 1 340px;
+        min-width: 280px;
+        max-width: 460px;
+        margin: 0 auto;
+        overflow: visible;
+      }
+
+      .proof-rings-wrap .proof-svg {
+        min-width: 0;
+      }
+
+      .proof-caption {
+        max-width: 660px;
+        margin: 0 0 10px;
+        font-size: 17px;
+      }
+
+      .proof-substat {
+        max-width: 660px;
+        margin: 0;
+        color: #3f4858;
+        font-size: 16px;
+      }
+
+      .proof-substat a {
+        color: var(--kriseva-navy);
+        font-weight: 700;
+      }
+
+      .proof-qualifier,
+      .proof-boundary {
+        max-width: 660px;
+        margin: 18px 0 0;
+        padding-left: 16px;
+        border-left: 4px solid var(--kriseva-brass);
+        color: var(--kriseva-navy);
+        font-weight: 750;
+      }
+
+      .proof-boundary + .proof-boundary {
+        margin-top: 10px;
+      }
+
+      /* Rings legend, plain HTML so the full verbatim label text always
+         wraps and reads cleanly regardless of viewport width. */
+      .proof-rings-legend {
+        display: grid;
+        flex: 1 1 360px;
+        gap: 18px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .proof-rings-legend li {
+        display: grid;
+        grid-template-columns: 18px 1fr;
+        gap: 14px;
+        align-items: start;
+      }
+
+      .proof-swatch {
+        width: 15px;
+        height: 15px;
+        margin-top: 5px;
+        border: 2px solid var(--kriseva-navy);
+        border-radius: 50%;
+      }
+
+      .proof-ring-inner .proof-swatch {
+        background: var(--kriseva-navy);
+      }
+
+      .proof-ring-middle .proof-swatch {
+        border-color: var(--kriseva-brass);
+        background: var(--kriseva-brass);
+      }
+
+      .proof-ring-outer .proof-swatch {
+        background: transparent;
+      }
+
+      .proof-legend-label {
+        margin: 0 0 4px;
+        color: var(--kriseva-navy);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 750;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .proof-legend-copy {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      /* SVG typography, mapped to the same tokens the rest of the hub uses.
+         Bare element selector on purpose: it must stay lower specificity
+         than every .proof-* text class below, or it wins the cascade and
+         every text element renders in the same color and font regardless
+         of its own class. */
+      text {
+        font-family: var(--font-body);
+        fill: var(--kriseva-ink);
+      }
+
+      .proof-eyebrow-svg {
+        fill: var(--kriseva-navy);
+        font-family: var(--font-mono);
+        font-size: 15px;
+        font-weight: 750;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+
+      .proof-node-card {
+        fill: var(--kriseva-paper-raised);
+        stroke: var(--kriseva-navy);
+        stroke-width: 1.5;
+      }
+
+      .proof-node-label {
+        fill: var(--kriseva-navy);
+        font-family: var(--font-display);
+        font-size: 21px;
+        font-weight: 500;
+      }
+
+      .proof-chip {
+        fill: var(--kriseva-navy);
+        stroke: var(--kriseva-brass);
+        stroke-width: 1.5;
+      }
+
+      .proof-chip-text {
+        fill: var(--kriseva-paper-raised);
+        font-family: var(--font-mono);
+        font-size: 14px;
+        font-weight: 750;
+        letter-spacing: 0.01em;
+      }
+
+      .proof-chip-text-long {
+        font-size: 11.5px;
+      }
+
+      .proof-mono-label {
+        fill: var(--kriseva-navy);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 750;
+        letter-spacing: 0.06em;
+      }
+
+      .proof-mono-sub {
+        fill: #3f4858;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+      }
+
+      .proof-value-label {
+        fill: var(--kriseva-navy);
+        font-family: var(--font-display);
+        font-size: 26px;
+        font-weight: 700;
+      }
+
+      .proof-value-label-final {
+        fill: var(--kriseva-navy);
+        font-family: var(--font-display);
+        font-size: 38px;
+        font-weight: 700;
+      }
+
+      .proof-bar-track {
+        fill: var(--kriseva-paper-raised);
+        stroke: var(--kriseva-navy);
+        stroke-width: 1.5;
+      }
+
+      .proof-bar-fill {
+        fill: var(--kriseva-navy);
+        transition: width 0.7s ease;
+        transition-delay: calc(var(--stagger-i, 0) * 120ms);
+      }
+
+      .proof-bar-label {
+        fill: var(--kriseva-paper-raised);
+        font-family: var(--font-mono);
+        font-size: 17px;
+        font-weight: 750;
+        letter-spacing: 0.04em;
+      }
+
+      .proof-bar-value {
+        fill: var(--kriseva-paper-raised);
+        font-family: var(--font-display);
+        font-size: 28px;
+        font-weight: 700;
+      }
+
+      .proof-stamp-box {
+        fill: var(--kriseva-paper-raised);
+        stroke: var(--kriseva-brass);
+        stroke-width: 2.5;
+      }
+
+      .proof-stamp-text {
+        fill: var(--kriseva-navy);
+        font-family: var(--font-mono);
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+      }
+
+      .proof-ring-title {
+        fill: var(--kriseva-navy);
+        font-family: var(--font-mono);
+        font-size: 21px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .proof-ring-tag {
+        fill: var(--kriseva-navy);
+        font-family: var(--font-mono);
+        font-size: 15px;
+        font-weight: 750;
+        letter-spacing: 0.03em;
+      }
+
+      .proof-ring-inner-circle {
+        fill: var(--kriseva-paper-raised);
+        stroke: var(--kriseva-navy);
+        stroke-width: 2;
+      }
+
+      .proof-ring-middle-circle {
+        fill: none;
+        stroke: var(--kriseva-brass);
+        stroke-width: 2.5;
+      }
+
+      .proof-ring-outer-circle {
+        fill: none;
+        stroke: var(--kriseva-navy);
+        stroke-width: 1.5;
+        stroke-dasharray: 9 8;
+      }
+
+      .proof-meta-panel {
+        fill: var(--kriseva-navy);
+        stroke: var(--kriseva-brass);
+        stroke-width: 2;
+      }
+
+      .proof-meta-line {
+        fill: var(--kriseva-paper-raised);
+        font-family: var(--font-mono);
+        font-size: 19px;
+      }
+
+      .proof-meta-line-final {
+        fill: var(--kriseva-paper-raised);
+        font-family: var(--font-mono);
+        font-size: 17px;
+        font-style: italic;
+      }
+
+      .proof-meta-dot {
+        fill: var(--kriseva-brass);
+      }
+
+      /* Draw-in stroke animation. Default state (no JS) has dashoffset:0,
+         meaning the single dash segment covers the whole line, so the
+         stroke reads as a normal solid line with no JS at all. */
+      .proof-draw {
+        stroke-dasharray: var(--len, 1500);
+        stroke-dashoffset: 0;
+        transition: stroke-dashoffset 1.3s ease;
+      }
+
+      /* Scroll reveal. .proof-pending is only ever added by JS, so with
+         JS disabled every block and every child stays in its default,
+         fully visible state below. */
+      .proof-reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      .proof-reveal.proof-pending {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+
+      .proof-reveal.proof-pending.proof-visible {
+        opacity: 1;
+        transform: none;
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+
+      .proof-reveal.proof-pending .proof-draw {
+        stroke-dashoffset: var(--len, 1500);
+      }
+
+      .proof-reveal.proof-pending.proof-visible .proof-draw {
+        stroke-dashoffset: 0;
+      }
+
+      .proof-stagger {
+        opacity: 1;
+        transform: none;
+      }
+
+      .proof-pending .proof-stagger {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      .proof-pending.proof-visible .proof-stagger {
+        opacity: 1;
+        transform: none;
+        transition: opacity 0.5s ease, transform 0.5s ease;
+        transition-delay: calc(var(--stagger-i, 0) * 70ms);
+      }
+
+      .proof-pending .proof-bar-fill {
+        width: 0;
+      }
+
+      .proof-pending.proof-visible .proof-bar-fill {
+        width: 980px;
+      }
+
+      .proof-stamp {
+        opacity: 1;
+        transform: rotate(-5deg);
+      }
+
+      .proof-pending .proof-stamp {
+        opacity: 0;
+        transform: rotate(-5deg) scale(0.7);
+      }
+
+      .proof-pending.proof-visible .proof-stamp {
+        opacity: 1;
+        transform: rotate(-5deg) scale(1);
+        transition: opacity 0.4s ease 0.55s, transform 0.4s ease 0.55s;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .proof-reveal.proof-pending,
+        .proof-pending .proof-stagger,
+        .proof-pending .proof-stamp {
+          opacity: 1;
+          transform: none;
+        }
+        .proof-reveal.proof-pending .proof-draw {
+          stroke-dashoffset: 0;
+        }
+        .proof-pending .proof-bar-fill {
+          width: 980px;
+        }
+        .proof-reveal.proof-pending.proof-visible,
+        .proof-pending.proof-visible .proof-stagger,
+        .proof-pending.proof-visible .proof-stamp,
+        .proof-bar-fill,
+        .proof-draw {
+          transition: none;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .proof-rings-wrap {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#proof-page">Skip to proof, visualized</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <div class="wordmark" aria-label="KRISEVA">
+        <img class="brand-logo" src="../assets/kriseva-logo.svg" alt="KRISEVA monogram" width="44" height="44">
+        <span>KRISEVA</span>
+        <strong>PROOF</strong>
+      </div>
+      <p class="classification">PROOF, VISUALIZED / VERIFIED NUMBERS ONLY / 17 AUGUST 2026</p>
+    </header>
+
+    <main id="proof-page" class="notes-page" tabindex="-1">
+      <section class="notes-hero" aria-labelledby="proof-title">
+        <p class="eyebrow">Every number a judge might question</p>
+        <h1 id="proof-title">Proof, visualized.</h1>
+        <p class="notes-lede">Five figures behind this submission, turned into diagrams instead of paragraphs. Each one carries the source and date it came from, sitting right next to the number.</p>
+        <p class="evidence-reference">Source discipline</p>
+        <p>Every value on this page is copied from the claims register or a named verification run, not recalculated, projected, or rounded up for effect. Where a number could be misread as a business result, the boundary line sits directly under it.</p>
+        <a class="artifact-link notes-return" href="../index.html">Return to submission hub</a>
+      </section>
+
+      <section class="proof-block proof-reveal" aria-labelledby="proof-flow-title">
+        <p class="eyebrow">01 / Evidence flow</p>
+        <h2 id="proof-flow-title">Every fact ends in a record that shows if it was changed.</h2>
+        <div class="proof-figure-wrap">
+          <svg class="proof-svg proof-figure-svg" viewBox="0 0 1500 460" role="img" aria-labelledby="flow-svg-title flow-svg-desc" preserveAspectRatio="xMidYMid meet">
+            <title id="flow-svg-title">Evidence flow, five stages</title>
+            <desc id="flow-svg-desc">Documents in, extraction, six evidence states (verified, verified with qualification, insufficient, missing, requires demonstration, failed), a named human decision, then a tamper-evident record. One line connects all five stages.</desc>
+
+            <text x="750" y="46" class="proof-stagger proof-eyebrow-svg" text-anchor="middle" style="--stagger-i:0">EVIDENCE STATES</text>
+
+            <!-- six evidence-state chips -->
+            <g style="--stagger-i:1" class="proof-stagger">
+              <rect class="proof-chip" x="40" y="75" width="220" height="50" rx="25"></rect>
+              <text x="150" y="106" class="proof-chip-text" text-anchor="middle">VERIFIED</text>
+            </g>
+            <g style="--stagger-i:2" class="proof-stagger">
+              <rect class="proof-chip" x="280" y="75" width="220" height="50" rx="25"></rect>
+              <text x="390" y="105" class="proof-chip-text proof-chip-text-long" text-anchor="middle">VERIFIED_WITH_QUALIFICATION</text>
+            </g>
+            <g style="--stagger-i:3" class="proof-stagger">
+              <rect class="proof-chip" x="520" y="75" width="220" height="50" rx="25"></rect>
+              <text x="630" y="106" class="proof-chip-text" text-anchor="middle">INSUFFICIENT</text>
+            </g>
+            <g style="--stagger-i:4" class="proof-stagger">
+              <rect class="proof-chip" x="760" y="75" width="220" height="50" rx="25"></rect>
+              <text x="870" y="106" class="proof-chip-text" text-anchor="middle">MISSING</text>
+            </g>
+            <g style="--stagger-i:5" class="proof-stagger">
+              <rect class="proof-chip" x="1000" y="75" width="220" height="50" rx="25"></rect>
+              <text x="1110" y="105" class="proof-chip-text proof-chip-text-long" text-anchor="middle">REQUIRES_DEMONSTRATION</text>
+            </g>
+            <g style="--stagger-i:6" class="proof-stagger">
+              <rect class="proof-chip" x="1240" y="75" width="220" height="50" rx="25"></rect>
+              <text x="1350" y="106" class="proof-chip-text" text-anchor="middle">FAILED</text>
+            </g>
+
+            <!-- stems from the six chips to the junction point -->
+            <g stroke="var(--kriseva-brass)" stroke-width="1.25" opacity="0.7" style="--stagger-i:1" class="proof-stagger">
+              <line x1="750" y1="300" x2="150" y2="125"></line>
+              <line x1="750" y1="300" x2="390" y2="125"></line>
+              <line x1="750" y1="300" x2="630" y2="125"></line>
+              <line x1="750" y1="300" x2="870" y2="125"></line>
+              <line x1="750" y1="300" x2="1110" y2="125"></line>
+              <line x1="750" y1="300" x2="1350" y2="125"></line>
+            </g>
+
+            <!-- main spine, draws itself on reveal -->
+            <line class="proof-draw" style="--len:1400" x1="60" y1="300" x2="1440" y2="300" stroke="var(--kriseva-brass)" stroke-width="3"></line>
+            <circle cx="750" cy="300" r="9" fill="var(--kriseva-brass)"></circle>
+
+            <!-- four labeled stage cards, sitting on the spine -->
+            <g style="--stagger-i:0" class="proof-stagger">
+              <rect class="proof-node-card" x="55" y="268" width="190" height="64"></rect>
+              <text x="150" y="306" class="proof-node-label" text-anchor="middle">Documents in</text>
+            </g>
+            <g style="--stagger-i:1" class="proof-stagger">
+              <rect class="proof-node-card" x="335" y="268" width="190" height="64"></rect>
+              <text x="430" y="306" class="proof-node-label" text-anchor="middle">Extraction</text>
+            </g>
+            <g style="--stagger-i:7" class="proof-stagger">
+              <rect class="proof-node-card" x="975" y="268" width="190" height="64"></rect>
+              <text x="1070" y="296" class="proof-node-label" text-anchor="middle">Named human</text>
+              <text x="1070" y="320" class="proof-node-label" text-anchor="middle">decision</text>
+            </g>
+            <g style="--stagger-i:8" class="proof-stagger">
+              <rect class="proof-node-card" x="1255" y="268" width="190" height="64"></rect>
+              <text x="1350" y="296" class="proof-node-label" text-anchor="middle">Tamper-evident</text>
+              <text x="1350" y="320" class="proof-node-label" text-anchor="middle">record</text>
+            </g>
+          </svg>
+        </div>
+        <p class="proof-caption">Every extracted fact moves from a document to a named human decision to a tamper-evident record, through one of six evidence states.</p>
+        <p class="proof-substat">The public <a target="_blank" rel="noopener" href="https://ayushtiwary-ops.github.io/kriseva-attest/">ATTEST dossier</a> backs the tamper-evident stage with 251 automated checks (154 unit, 97 browser).</p>
+      </section>
+
+      <section class="proof-block proof-reveal" aria-labelledby="proof-timeline-title">
+        <p class="eyebrow">02 / Test growth, three checkpoints</p>
+        <h2 id="proof-timeline-title">The collected test count, on three dates.</h2>
+        <div class="proof-figure-wrap">
+          <svg class="proof-svg proof-figure-svg" viewBox="0 0 1100 420" role="img" aria-labelledby="timeline-svg-title timeline-svg-desc" preserveAspectRatio="xMidYMid meet">
+            <title id="timeline-svg-title">Collected test count, three dates</title>
+            <desc id="timeline-svg-desc">4,072 collected tests on 30 April 2026, rising to 4,686 on 4 August 2026, rising to 5,826 across both repositories on 16 August 2026: TAS 4,760, Evaluator 1,066, pytest collect, exit 0.</desc>
+
+            <polyline class="proof-draw" style="--len:800" points="170,331 540,254 910,112" fill="none" stroke="var(--kriseva-brass)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"></polyline>
+
+            <g style="--stagger-i:0" class="proof-stagger">
+              <circle cx="170" cy="331" r="8" fill="var(--kriseva-navy)"></circle>
+              <text x="170" y="309" class="proof-value-label" text-anchor="middle">4,072</text>
+              <text x="170" y="367" class="proof-mono-label" text-anchor="middle">30 APRIL 2026</text>
+            </g>
+
+            <g style="--stagger-i:2" class="proof-stagger">
+              <circle cx="540" cy="254" r="8" fill="var(--kriseva-navy)"></circle>
+              <text x="540" y="232" class="proof-value-label" text-anchor="middle">4,686</text>
+              <text x="540" y="290" class="proof-mono-label" text-anchor="middle">4 AUGUST 2026</text>
+            </g>
+
+            <g style="--stagger-i:4" class="proof-stagger">
+              <circle cx="910" cy="112" r="13" fill="var(--kriseva-brass)" stroke="var(--kriseva-navy)" stroke-width="2"></circle>
+              <text x="910" y="70" class="proof-value-label-final" text-anchor="middle">5,826</text>
+              <text x="910" y="146" class="proof-mono-label" text-anchor="middle">16 AUGUST 2026</text>
+              <text x="910" y="166" class="proof-mono-sub" text-anchor="middle">TAS 4,760 · EVALUATOR 1,066</text>
+              <text x="910" y="184" class="proof-mono-sub" text-anchor="middle">PYTEST COLLECT · EXIT 0</text>
+            </g>
+          </svg>
+        </div>
+        <p class="proof-caption">The collected test count rose from 4,072 on 30 April, to 4,686 on 4 August, to 5,826 across both repositories on 16 August 2026.</p>
+      </section>
+
+      <section class="proof-block proof-reveal" aria-labelledby="proof-funnel-title">
+        <p class="eyebrow">03 / GeM live run, July 2026</p>
+        <h2 id="proof-funnel-title">Twenty-five in, twenty-five out, at every stage.</h2>
+        <div class="proof-figure-wrap">
+          <svg class="proof-svg proof-figure-svg" viewBox="0 0 1100 420" role="img" aria-labelledby="funnel-svg-title funnel-svg-desc" preserveAspectRatio="xMidYMid meet">
+            <title id="funnel-svg-title">GeM live run, four stages, twenty-five at every stage</title>
+            <desc id="funnel-svg-desc">25 candidate tenders discovered, 25 acquired, 25 extracted and scored, 25 persisted, zero errors. Internal technical verification against a public portal, not customer traction.</desc>
+
+            <g style="--stagger-i:0" class="proof-stagger">
+              <rect class="proof-bar-track" x="60" y="30" width="980" height="56"></rect>
+              <rect class="proof-bar-fill" x="60" y="30" width="980" height="56" data-full="980"></rect>
+              <text x="84" y="65" class="proof-bar-label">01 DISCOVERED</text>
+              <text x="1016" y="68" class="proof-bar-value" text-anchor="end">25</text>
+            </g>
+
+            <g style="--stagger-i:1" class="proof-stagger">
+              <rect class="proof-bar-track" x="60" y="112" width="980" height="56"></rect>
+              <rect class="proof-bar-fill" x="60" y="112" width="980" height="56" data-full="980"></rect>
+              <text x="84" y="147" class="proof-bar-label">02 ACQUIRED</text>
+              <text x="1016" y="150" class="proof-bar-value" text-anchor="end">25</text>
+            </g>
+
+            <g style="--stagger-i:2" class="proof-stagger">
+              <rect class="proof-bar-track" x="60" y="194" width="980" height="56"></rect>
+              <rect class="proof-bar-fill" x="60" y="194" width="980" height="56" data-full="980"></rect>
+              <text x="84" y="229" class="proof-bar-label">03 EXTRACTED AND SCORED</text>
+              <text x="1016" y="232" class="proof-bar-value" text-anchor="end">25</text>
+            </g>
+
+            <g style="--stagger-i:3" class="proof-stagger">
+              <rect class="proof-bar-track" x="60" y="276" width="980" height="56"></rect>
+              <rect class="proof-bar-fill" x="60" y="276" width="980" height="56" data-full="980"></rect>
+              <text x="84" y="311" class="proof-bar-label">04 PERSISTED</text>
+              <text x="1016" y="314" class="proof-bar-value" text-anchor="end">25</text>
+            </g>
+
+            <g class="proof-stamp" style="transform-origin: 840px 377px;">
+              <rect class="proof-stamp-box" x="730" y="350" width="220" height="54" rx="3"></rect>
+              <text x="840" y="384" class="proof-stamp-text" text-anchor="middle">ZERO ERRORS</text>
+            </g>
+            <text x="60" y="392" class="proof-mono-sub">AUDIT CHAIN: VERIFIED TRUE, 628 ROWS, UNDER CONCURRENT LOAD</text>
+          </svg>
+        </div>
+        <p class="proof-caption">In the July 2026 run, all 25 candidate tenders moved through discovery, acquisition, extraction and scoring, and persistence, with zero errors. The audit chain underneath the same run verified true over 628 rows under concurrent load.</p>
+        <p class="proof-qualifier">Internal technical verification against a public portal, not customer traction.</p>
+      </section>
+
+      <section class="proof-block proof-reveal" aria-labelledby="proof-rings-title">
+        <p class="eyebrow">04 / Market, stated as hypotheses</p>
+        <h2 id="proof-rings-title">Three rings, three hypotheses, no measured market size.</h2>
+        <div class="proof-rings-wrap">
+          <div class="proof-figure-wrap" style="min-width: 280px;">
+            <svg class="proof-svg proof-figure-svg" viewBox="0 0 860 860" role="img" aria-labelledby="rings-svg-title rings-svg-desc" preserveAspectRatio="xMidYMid meet">
+              <title id="rings-svg-title">Market, stated as hypotheses, three concentric rings</title>
+              <desc id="rings-svg-desc">Inner ring: Indian defence procurement participants, bid and evaluation side. Middle ring: Indian public procurement and GIFT IFSC fund compliance, 217 registered FMEs and 360 schemes, IFSCA dashboard, March 2026. Outer ring: regulated decision workflows in other sovereign markets. Stated as hypotheses, not measured market size.</desc>
+
+              <text x="430" y="50" class="proof-stagger proof-ring-title" text-anchor="middle" style="--stagger-i:0">MARKET, STATED AS HYPOTHESES</text>
+
+              <g style="--stagger-i:3" class="proof-stagger">
+                <circle class="proof-ring-outer-circle" cx="430" cy="430" r="330"></circle>
+                <text x="430" y="705" class="proof-ring-tag" text-anchor="middle">OTHER SOVEREIGN MARKETS</text>
+              </g>
+              <g style="--stagger-i:2" class="proof-stagger">
+                <circle class="proof-ring-middle-circle" cx="430" cy="430" r="220"></circle>
+                <text x="430" y="262" class="proof-ring-tag" text-anchor="middle">PUBLIC + GIFT IFSC</text>
+              </g>
+              <g style="--stagger-i:1" class="proof-stagger">
+                <circle class="proof-ring-inner-circle" cx="430" cy="430" r="110"></circle>
+                <text x="430" y="424" class="proof-node-label" text-anchor="middle">DEFENCE</text>
+                <text x="430" y="450" class="proof-node-label" text-anchor="middle">PROCUREMENT</text>
+              </g>
+            </svg>
+          </div>
+          <ul class="proof-rings-legend">
+            <li class="proof-ring-inner">
+              <span class="proof-swatch" aria-hidden="true"></span>
+              <div>
+                <p class="proof-legend-label">Inner ring</p>
+                <p class="proof-legend-copy">Indian defence procurement participants, bid and evaluation side</p>
+              </div>
+            </li>
+            <li class="proof-ring-middle">
+              <span class="proof-swatch" aria-hidden="true"></span>
+              <div>
+                <p class="proof-legend-label">Middle ring</p>
+                <p class="proof-legend-copy">Indian public procurement and GIFT IFSC fund compliance, 217 registered FMEs and 360 schemes, IFSCA dashboard, March 2026</p>
+              </div>
+            </li>
+            <li class="proof-ring-outer">
+              <span class="proof-swatch" aria-hidden="true"></span>
+              <div>
+                <p class="proof-legend-label">Outer ring</p>
+                <p class="proof-legend-copy">Regulated decision workflows in other sovereign markets</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <p class="proof-caption">These three rings are hypotheses about where this substrate could apply, not measured demand.</p>
+        <p class="proof-boundary">Not a regulatory filing and not connected to IFSCA systems.</p>
+        <p class="proof-boundary">None of the above is a customer count, a revenue figure, a pilot, a deployment, an accuracy percentage, or a regulatory approval.</p>
+      </section>
+
+      <section class="proof-block proof-meta proof-reveal" aria-labelledby="proof-meta-title">
+        <p class="eyebrow">05 / This page, checked</p>
+        <h2 id="proof-meta-title">The same discipline, applied to this page.</h2>
+        <div class="proof-figure-wrap">
+          <svg class="proof-svg proof-figure-svg" viewBox="0 0 1100 260" role="img" aria-labelledby="meta-svg-title meta-svg-desc" preserveAspectRatio="xMidYMid meet">
+            <title id="meta-svg-title">This page's own release gate</title>
+            <desc id="meta-svg-desc">Scanner: exit 0. Tests: 22 pass. Index.html digest at release: 367e17b12a4b2b02. This page is governed by the same discipline it describes.</desc>
+
+            <rect class="proof-meta-panel" x="20" y="20" width="1060" height="220" rx="2"></rect>
+
+            <g style="--stagger-i:0" class="proof-stagger">
+              <circle class="proof-meta-dot" cx="52" cy="65" r="5"></circle>
+              <text x="70" y="71" class="proof-meta-line">scanner: exit 0</text>
+            </g>
+            <g style="--stagger-i:1" class="proof-stagger">
+              <circle class="proof-meta-dot" cx="52" cy="105" r="5"></circle>
+              <text x="70" y="111" class="proof-meta-line">tests: 22 pass</text>
+            </g>
+            <g style="--stagger-i:2" class="proof-stagger">
+              <circle class="proof-meta-dot" cx="52" cy="145" r="5"></circle>
+              <text x="70" y="151" class="proof-meta-line">index.html digest at release: 367e17b12a4b2b02</text>
+            </g>
+            <g style="--stagger-i:3" class="proof-stagger">
+              <text x="52" y="200" class="proof-meta-line-final">This page is governed by the same discipline it describes.</text>
+            </g>
+          </svg>
+        </div>
+        <p class="proof-caption">The claim and privacy scanner runs over 11 governed files, 22 release tests pass, and the release manifest carries a sha256 checksum for every file it ships. This page follows the same rules it is describing.</p>
+      </section>
+    </main>
+
+    <footer class="hub-links" aria-label="Exhibit index">
+      <ol>
+        <li><a href="../index.html">Dossier</a></li>
+        <li><a href="tas.html">TAS</a></li>
+        <li><a href="tas-wireframes.html">TAS wireframes</a></li>
+        <li><a href="evaluator.html">Evaluator</a></li>
+        <li><a href="evaluator-wireframes.html">Evaluator wireframes</a></li>
+        <li><a href="attest.html">ATTEST</a></li>
+        <li><a href="proof.html" aria-current="page">Proof visualized</a></li>
+        <li><a href="../deck/">Company deck</a></li>
+        <li>Interactive demos: <a href="../interactive/six-state-demo.html">Six-state evidence demo</a><span class="sep">/</span><a href="../interactive/hash-chain.html">Hash-chain demo</a></li>
+      </ol>
+    </footer>
+
+    <script>
+      (function () {
+        'use strict';
+        // Progressive enhancement only. With JS disabled, nothing below runs,
+        // and every ".proof-reveal" block plus every ".proof-stagger" child
+        // stays in its default CSS state: fully visible, lines fully drawn,
+        // bars at full width. This block only ever adds classes; it never
+        // hides anything that was not already going to be re-shown by the
+        // observer callback.
+        if (!('IntersectionObserver' in window)) return;
+
+        var reduceMotion = window.matchMedia
+          && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion) return;
+
+        var blocks = document.querySelectorAll('.proof-reveal');
+        if (!blocks.length) return;
+
+        blocks.forEach(function (block) {
+          block.classList.add('proof-pending');
+        });
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('proof-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
+
+        blocks.forEach(function (block) {
+          observer.observe(block);
+        });
+      })();
+    </script>
+
+    <script>
+      (function () {
+        'use strict';
+        var bar = document.querySelector('.scroll-progress');
+        if (!bar) return;
+        var ticking = false;
+        function update() {
+          var doc = document.documentElement;
+          var scrollable = doc.scrollHeight - doc.clientHeight;
+          bar.style.width = (scrollable > 0 ? (doc.scrollTop / scrollable) * 100 : 0) + '%';
+          ticking = false;
+        }
+        window.addEventListener('scroll', function () {
+          if (ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(update);
+        }, { passive: true });
+        update();
+      })();
+    </script>
+  </body>
+</html>

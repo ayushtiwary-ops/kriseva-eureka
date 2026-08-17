@@ -7,6 +7,7 @@
     <title>KRISEVA TAS · wireframes</title>
     <link rel="stylesheet" href="../styles/tokens.css">
     <link rel="stylesheet" href="../styles/hub.css">
+    <script>document.documentElement.classList.add('js');</script>
     <style>
       /*
         Page-local wireframe idiom for the KRISEVA submission hub.
@@ -99,6 +100,25 @@
         margin-inline: auto;
         max-width: 1480px;
         width: calc(100% - 48px);
+      }
+
+      /* The progress rail (ported from index.html, see hub.css .progress-rail)
+         appears at the same 1360px breakpoint that rail uses everywhere else.
+         index.html's own content column leaves a wide enough margin to clear
+         the rail automatically, but this page's wider 1480px board does not:
+         at a plain 48px side margin the rail's circles (20px-48px from the
+         left edge) sit on top of the board's own left edge. Widen the side
+         margin only in the range where the rail is visible, just enough to
+         clear it, instead of changing the rail itself. */
+      @media (min-width: 1360px) {
+        .board-header,
+        .product-nav,
+        .screen-index,
+        .wireframe-board,
+        .what-is-real,
+        .hub-links {
+          width: calc(100% - 112px);
+        }
       }
 
       .board-header {
@@ -638,6 +658,17 @@
   </head>
   <body>
     <a class="skip-link" href="#wireframe-board">Skip to wireframe board</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <nav class="progress-rail" aria-label="Section navigation">
+      <a href="#discovery-stream" aria-label="Jump to section 01: Discovery stream">01</a>
+      <a href="#acquisition-bundle" aria-label="Jump to section 02: Acquisition and bundle view">02</a>
+      <a href="#approval-brief" aria-label="Jump to section 03: Approval brief">03</a>
+      <a href="#compliance-extraction" aria-label="Jump to section 04: Compliance extraction">04</a>
+      <a href="#model-gateway" aria-label="Jump to section 05: Local model gateway panel">05</a>
+      <a href="#what-is-real-title" aria-label="Jump to section 06: What is real">06</a>
+    </nav>
+
     <header class="board-header">
       <div>
         <p class="classification">Illustrative wireframes · synthetic data · 16 August 2026</p>
@@ -1028,8 +1059,68 @@
       </ul>
     </section>
 
-    <footer class="hub-links">
-      <a href="../index.html">Back to hub</a><span class="sep">/</span><a href="tas.html">TAS product page</a><span class="sep">/</span><a href="evaluator.html">Evaluator product page</a><span class="sep">/</span><a href="evaluator-wireframes.html">Evaluator wireframes</a>
+    <footer class="hub-links" aria-label="Exhibit index">
+      <ol>
+        <li><a href="../index.html">Dossier</a></li>
+        <li><a href="tas.html">TAS</a></li>
+        <li><a href="tas-wireframes.html" aria-current="page">TAS wireframes</a></li>
+        <li><a href="evaluator.html">Evaluator</a></li>
+        <li><a href="evaluator-wireframes.html">Evaluator wireframes</a></li>
+        <li><a href="attest.html">ATTEST</a></li>
+        <li><a href="proof.html">Proof visualized</a></li>
+        <li><a href="../deck/">Company deck</a></li>
+        <li>Interactive demos: <a href="../interactive/six-state-demo.html">Six-state evidence demo</a><span class="sep">/</span><a href="../interactive/hash-chain.html">Hash-chain demo</a></li>
+      </ol>
     </footer>
+
+    <script>
+      (function () {
+        'use strict';
+
+        function initProgressRail() {
+          var links = Array.prototype.slice.call(document.querySelectorAll('.progress-rail a'));
+          if (!links.length || !('IntersectionObserver' in window)) return;
+          var targets = links.map(function (link) {
+            var id = link.getAttribute('href');
+            return id ? document.querySelector(id) : null;
+          });
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              var index = targets.indexOf(entry.target);
+              if (index === -1) return;
+              links.forEach(function (link) {
+                link.classList.remove('is-active');
+                link.removeAttribute('aria-current');
+              });
+              links[index].classList.add('is-active');
+              links[index].setAttribute('aria-current', 'true');
+            });
+          }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+          targets.forEach(function (target) { if (target) observer.observe(target); });
+        }
+
+        function initScrollProgress() {
+          var bar = document.querySelector('.scroll-progress');
+          if (!bar) return;
+          var ticking = false;
+          function update() {
+            var doc = document.documentElement;
+            var scrollable = doc.scrollHeight - doc.clientHeight;
+            bar.style.width = (scrollable > 0 ? (doc.scrollTop / scrollable) * 100 : 0) + '%';
+            ticking = false;
+          }
+          window.addEventListener('scroll', function () {
+            if (ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(update);
+          }, { passive: true });
+          update();
+        }
+
+        initProgressRail();
+        initScrollProgress();
+      })();
+    </script>
   </body>
 </html>

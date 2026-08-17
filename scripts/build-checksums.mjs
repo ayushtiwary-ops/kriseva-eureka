@@ -20,6 +20,8 @@ export const GOVERNED_ARTIFACTS = [
   'products/attest.html',
   'products/tas-wireframes.html',
   'products/evaluator-wireframes.html',
+  'products/proof.html',
+  'interactive/six-state-demo.html',
   'deck/index.html',
 ];
 

@@ -2,6 +2,22 @@
   box-sizing: border-box;
 }
 
+::selection {
+  background: var(--kriseva-brass);
+  color: var(--kriseva-paper-raised);
+}
+
+/* View transitions: a same-document navigation cross-fade. No other
+   transition types, durations, or per-element overrides. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+
 html {
   background: var(--kriseva-paper);
   color: var(--kriseva-ink);
@@ -9,6 +25,7 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   min-width: 320px;
   background: var(--kriseva-paper);
@@ -16,6 +33,31 @@ body {
   font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 17px;
   line-height: 1.55;
+}
+
+/* Paper grain: a full-viewport, near-invisible noise texture behind every
+   page that loads this sheet (deck/index.html is standalone and keeps its
+   own look). feTurbulence renders once as a small tile and repeats; opacity
+   is deliberately low so it reads as paper tooth, not visible static.
+   position:fixed + z-index:0 makes this a positioned layer, which would
+   otherwise paint above ordinary static content, so body's real children
+   are lifted onto their own z-index:1 stacking level below to sit above it.
+   inset:0 on a fixed element keeps it viewport-sized without adding to
+   document scroll width. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
 }
 
 .visually-hidden {
@@ -54,6 +96,7 @@ a {
 }
 
 a:focus-visible,
+button:focus-visible,
 [tabindex="-1"]:focus-visible {
   outline: 3px solid var(--kriseva-brass);
   outline-offset: 4px;
@@ -61,7 +104,8 @@ a:focus-visible,
 
 .masthead,
 main,
-footer {
+footer,
+.footnotes {
   width: min(1240px, calc(100% - 40px));
   margin-inline: auto;
 }
@@ -419,7 +463,8 @@ section {
 .boundary-section,
 .scope-section,
 .team-section,
-.faq-section {
+.faq-section,
+.thesis-section {
   padding: clamp(56px, 7vw, 96px) 0;
 }
 
@@ -705,11 +750,145 @@ footer p {
   margin: 0;
 }
 
+/* Sitewide colophon footer: a full exhibit index in the same understated,
+   monospace idiom the wireframe pages already used for their one-line
+   "hub-links" footer, extended into a numbered list. .hub-links has higher
+   specificity than the bare "footer" rule above, so it overrides the flex
+   layout there; on products/tas-wireframes.html and
+   products/evaluator-wireframes.html, which define their own page-local
+   ".hub-links" color/width rules, this block only adds the list mechanics
+   (ol/li/counter) those pages do not already define, and their local rules
+   keep winning for width and color, so the footer stays in each page's own
+   register instead of forcing navy-on-beige onto a grayscale wireframe page. */
+.hub-links {
+  display: block;
+  min-height: 0;
+  border-top: 1px solid var(--kriseva-navy);
+  padding-block: 28px 40px;
+  color: var(--kriseva-navy);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hub-links ol {
+  counter-reset: hub-links;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hub-links li {
+  counter-increment: hub-links;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 9px 0;
+  border-top: 1px solid rgba(10, 31, 68, 0.2);
+}
+
+.hub-links li:first-child {
+  border-top: 0;
+}
+
+.hub-links li::before {
+  content: counter(hub-links, decimal-leading-zero);
+  flex-shrink: 0;
+  color: var(--kriseva-brass);
+  font-weight: 750;
+}
+
+.hub-links a {
+  text-decoration: none;
+}
+
+.hub-links a:hover {
+  text-decoration: underline;
+}
+
+.hub-links .sep {
+  color: rgba(10, 31, 68, 0.4);
+}
+
+.hub-links [aria-current="page"] {
+  color: rgba(10, 31, 68, 0.55);
+}
+
+/* Source footnotes: a short, numbered reference list directly above the
+   colophon footer, styled in the same counter idiom as the rest of the hub
+   (compare .notes-flow li::before) but with a plain decimal count, since a
+   one- or two-entry footnote list reads oddly with zero-padded numbers. */
+.footnote-ref {
+  margin-left: 1px;
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+.footnote-ref a {
+  color: var(--kriseva-brass);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.footnote-ref a:hover {
+  text-decoration: underline;
+}
+
+.footnotes {
+  counter-reset: footnotes;
+  margin: 0 0 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--kriseva-navy);
+  color: #3f4858;
+  font-size: 15px;
+  line-height: 1.5;
+  list-style: none;
+}
+
+.footnotes li {
+  counter-increment: footnotes;
+  position: relative;
+  padding: 8px 0 8px 30px;
+}
+
+.footnotes li::before {
+  content: counter(footnotes) ".";
+  position: absolute;
+  left: 0;
+  color: var(--kriseva-navy);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.footnotes li:target {
+  padding-left: 26px;
+  border-left: 4px solid var(--kriseva-brass);
+  background: var(--kriseva-paper-raised);
+}
+
+.footnotes a {
+  color: var(--kriseva-navy);
+  font-weight: 700;
+}
+
+.footnote-back {
+  margin-left: 6px;
+  text-decoration: none;
+}
+
 @media (max-width: 940px) {
   .hero,
   .section-heading,
-  .team-section {
+  .team-section,
+  .thesis-section {
     grid-template-columns: 1fr;
+  }
+
+  .thesis-copy {
+    grid-column: 1;
   }
 
   .dossier-index {
@@ -726,7 +905,8 @@ footer p {
 @media (max-width: 680px) {
   .masthead,
   main,
-  footer {
+  footer,
+  .footnotes {
     width: min(100% - 28px, 1240px);
   }
 
@@ -791,5 +971,347 @@ footer p {
   .notes-list,
   .notes-flow {
     grid-column: 1;
+  }
+}
+
+/*
+ * Eureka hub upgrade (2026-08-17): hero opening, scroll choreography, left
+ * progress rail, thesis section, interactive-artifact status tag. Everything
+ * in this block renders a fully visible, static page with zero JS. The
+ * "JS-enhanced motion" rules further down only take effect once script sets
+ * .js on <html>, so a no-script visit sees the finished page immediately.
+ */
+
+.hero-logo {
+  width: clamp(60px, 7vw, 88px);
+  margin: 0 0 26px;
+}
+
+.hero-logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mono-shape {
+  fill: var(--kriseva-navy);
+  fill-opacity: 1;
+  stroke: var(--kriseva-navy);
+  stroke-width: 4;
+  stroke-opacity: 0;
+  stroke-linejoin: round;
+}
+
+.mono-accent {
+  fill: var(--kriseva-brass);
+  stroke: var(--kriseva-brass);
+}
+
+/* Two-column thesis layout is desktop-only; declared inside the query so it
+   cannot outrank the small-screen collapse through order alone. */
+@media (min-width: 941px) {
+  .thesis-section {
+    display: grid;
+    grid-template-columns: minmax(190px, 0.45fr) minmax(0, 1.55fr);
+    gap: 26px 40px;
+  }
+
+  .thesis-section .section-heading {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+
+  .thesis-copy {
+    grid-column: 2;
+  }
+}
+
+.thesis-copy {
+  max-width: 760px;
+  font-size: clamp(18px, 1.55vw, 22px);
+  line-height: 1.6;
+}
+
+.status-interactive {
+  /* Darker gold: the brass token fails AA for small text on light panels. */
+  color: #734e1c;
+}
+
+.progress-rail {
+  position: fixed;
+  left: 20px;
+  top: 50%;
+  z-index: 30;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transform: translateY(-50%);
+}
+
+.progress-rail a {
+  display: flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: rgba(10, 31, 68, 0.68);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 11px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: color 200ms ease, background-color 200ms ease;
+}
+
+.progress-rail a:hover,
+.progress-rail a:focus-visible {
+  color: var(--kriseva-navy);
+  background: var(--kriseva-paper-raised);
+}
+
+.progress-rail a.is-active {
+  color: var(--kriseva-paper-raised);
+  background: var(--kriseva-brass);
+}
+
+@media (min-width: 1360px) {
+  .progress-rail {
+    display: flex;
+  }
+}
+
+/* Top scroll-progress bar: gated behind .js (like the rest of this block)
+   so a no-script visit never shows an inert, permanently-empty bar. The
+   owning script sets .scroll-progress's inline width as the page scrolls. */
+.scroll-progress {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 0%;
+  height: 2px;
+  background: var(--kriseva-brass);
+}
+
+.js .scroll-progress {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .scroll-progress {
+    display: none;
+  }
+}
+
+/* JS-enhanced motion, scoped under .js so a no-script visit never hides
+   content: see the inline scripts in index.html that set this class. */
+
+.js .mono-shape {
+  fill-opacity: 0;
+  stroke-opacity: 0;
+  transition:
+    stroke-dashoffset 900ms cubic-bezier(0.65, 0, 0.35, 1),
+    stroke-opacity 220ms ease,
+    fill-opacity 420ms ease 620ms;
+}
+
+.js .hero-logo.is-drawing .mono-shape {
+  stroke-opacity: 1;
+  stroke-dashoffset: 0;
+  fill-opacity: 1;
+}
+
+/* :not(.hero-logo) because the logo is child 1 of .hero-copy and runs its
+   own stroke-draw animation above; the fade-rise stagger below applies only
+   to the eyebrow, h1, two summary paragraphs, and the CTA (children 2-6). */
+.js .hero-copy > *:not(.hero-logo) {
+  animation: eureka-rise 560ms ease both;
+}
+
+/* Below the rail breakpoint the hero monogram is hidden, so the long delays
+   that wait for its draw-in would leave a blank first screen. Short stagger
+   by default; the monogram-paced delays apply only where it is visible. */
+.js .hero-copy > *:nth-child(2) { animation-delay: 0.05s; }
+.js .hero-copy > *:nth-child(3) { animation-delay: 0.10s; }
+.js .hero-copy > *:nth-child(4) { animation-delay: 0.15s; }
+.js .hero-copy > *:nth-child(5) { animation-delay: 0.20s; }
+.js .hero-copy > *:nth-child(6) { animation-delay: 0.25s; }
+
+@media (min-width: 1360px) {
+  .js .hero-copy > *:nth-child(2) { animation-delay: 0.90s; }
+  .js .hero-copy > *:nth-child(3) { animation-delay: 0.98s; }
+  .js .hero-copy > *:nth-child(4) { animation-delay: 1.06s; }
+  .js .hero-copy > *:nth-child(5) { animation-delay: 1.14s; }
+  .js .hero-copy > *:nth-child(6) { animation-delay: 1.22s; }
+}
+
+@keyframes eureka-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.js .reveal-section {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 350ms ease, transform 350ms ease;
+}
+
+.js .reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .mono-shape {
+    transition: fill-opacity 400ms ease;
+  }
+
+  .js .hero-logo.is-drawing .mono-shape {
+    stroke-opacity: 0;
+  }
+
+  .js .hero-copy > * {
+    animation-name: eureka-fade;
+  }
+
+  @keyframes eureka-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .js .reveal-section {
+    transform: none;
+    transition: opacity 350ms ease;
+  }
+}
+
+/* Below the rail breakpoint the masthead already carries the monogram; the
+   large hero copy of it would repeat within one screen, so it yields. */
+@media (max-width: 1359px) {
+  .hero-logo { display: none; }
+}
+
+/*
+ * Print stylesheet, centralized (2026-08-17). Ported from the pattern
+ * proven on products/tas-wireframes.html's own @media print block so
+ * index.html, products/proof.html, products/tas.html, products/evaluator.html,
+ * and products/attest.html all print cleanly from one place. The two
+ * wireframe pages keep their own local @media print block (they need A3
+ * landscape and their own board width, not this sheet's portrait defaults)
+ * but still pick up the shared rules below, since they load this sheet too.
+ * !important is used deliberately here: print rules exist specifically to
+ * override screen-only, JS-driven visual states (scroll reveals, draw-in
+ * strokes) defined elsewhere, some of them in page-local <style> blocks that
+ * load after this sheet and would otherwise win the normal cascade.
+ */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #fff;
+  }
+
+  body::before {
+    display: none !important;
+  }
+
+  .progress-rail,
+  .skip-link,
+  .scroll-progress,
+  nav {
+    display: none !important;
+  }
+
+  /* Scroll-triggered and draw-in states, forced to their finished form.
+     Covers index.html's hero logo and section reveals, plus
+     products/proof.html's page-local reveal/stagger/draw/stamp classes:
+     without this, any section not yet scrolled into view at print time
+     would print blank. */
+  .reveal-section,
+  .js .reveal-section,
+  .proof-reveal,
+  .proof-pending,
+  .proof-stagger,
+  .js .hero-copy > * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* .proof-stamp keeps a permanent -5deg tilt even in its finished, fully
+     visible state (see products/proof.html: .proof-stamp is the base rule,
+     not a hidden-state override), so unlike the group above it must not be
+     flattened to transform:none, only reset to that finished rotation. */
+  .proof-stamp {
+    opacity: 1 !important;
+    transform: rotate(-5deg) !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .proof-draw {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .js .mono-shape {
+    fill-opacity: 1 !important;
+    stroke-opacity: 0 !important;
+  }
+
+  .proof-pending .proof-bar-fill {
+    width: 980px !important;
+  }
+
+  /* Cards and SVG figures should not split across a page break. */
+  .artifact-card,
+  .method-grid li,
+  .scope-box,
+  .boundary-grid article,
+  .faq-card,
+  .source-card,
+  .field-card,
+  .conflict-figure,
+  .dossier-index,
+  .proof-figure-wrap,
+  svg {
+    break-inside: avoid;
+  }
+
+  /* Black-on-white friendly: drop the warm paper tint and the two
+     inverted (light-text-on-navy-fill) components to plain navy-on-white,
+     rather than printing solid navy fills. The SVG diagrams on
+     products/proof.html keep their fills: color is the content there, not
+     decoration, and navy/brass ink on a white page already prints fine. */
+  .dossier-index,
+  .scope-box-attest,
+  .active-artifact,
+  .notes-return {
+    background: #fff !important;
+  }
+
+  .primary-action,
+  .field-card {
+    background: #fff !important;
+    border-color: var(--kriseva-navy) !important;
+  }
+
+  .primary-action,
+  .field-card,
+  .field-card strong,
+  .field-card span,
+  .field-card .evidence-reference {
+    color: var(--kriseva-navy) !important;
   }
 }

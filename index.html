@@ -5,28 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
     <meta name="description" content="KRISEVA AI's Eureka 2026 submission hub: evidence-first software for high-stakes institutional decisions, across defence procurement, tender evaluation, and GIFT IFSC fund compliance.">
+    <meta property="og:title" content="KRISEVA. Evidence-first institutional decisions">
+    <meta property="og:description" content="Three products, one substrate. Founder-built. Judged by the evidence.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ayushtiwary-ops.github.io/kriseva-eureka/">
+    <meta property="og:image" content="https://ayushtiwary-ops.github.io/kriseva-eureka/assets/og-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0A1F44">
+    <link rel="icon" type="image/svg+xml" href="assets/kriseva-logo.svg">
     <title>KRISEVA · Eureka 2026 submission hub</title>
     <link rel="stylesheet" href="styles/tokens.css">
     <link rel="stylesheet" href="styles/hub.css">
+    <script>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <a class="skip-link" href="#eureka-hub">Skip to submission hub</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
 
-    <header class="masthead">
+    <nav class="progress-rail" aria-label="Section navigation">
+      <a href="#top" aria-label="Jump to section 01: Open">01</a>
+      <a href="#hero-title" aria-label="Jump to section 02: Overview">02</a>
+      <a href="#substrate-title" aria-label="Jump to section 03: Substrate">03</a>
+      <a href="#products-title" aria-label="Jump to section 04: Products">04</a>
+      <a href="#artifacts-title" aria-label="Jump to section 05: Index">05</a>
+      <a href="#thesis-title" aria-label="Jump to section 06: The thesis">06</a>
+      <a href="#hub-boundary-title" aria-label="Jump to section 07: Operating boundary">07</a>
+    </nav>
+
+    <header class="masthead" id="top">
       <div class="wordmark" aria-label="KRISEVA">
         <img class="brand-logo" src="assets/kriseva-logo.svg" alt="KRISEVA monogram" width="44" height="44">
         <span>KRISEVA</span>
         <strong>EUREKA 2026</strong>
       </div>
-      <p class="classification">EUREKA 2026 · SUBMISSION EVIDENCE / 16 AUGUST 2026</p>
+      <p class="classification">EUREKA 2026 · SUBMISSION EVIDENCE / 17 AUGUST 2026</p>
     </header>
 
     <main id="eureka-hub" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
+          <div class="hero-logo" aria-hidden="true">
+            <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" focusable="false">
+              <circle class="mono-shape mono-accent" cx="141" cy="42" r="11"/>
+              <rect class="mono-shape" x="44" y="69" width="214" height="15" rx="7.5"/>
+              <rect class="mono-shape" x="61" y="76" width="22" height="166" rx="9"/>
+              <polygon class="mono-shape" points="73,137 219,81 229,107 83,163"/>
+              <polygon class="mono-shape" points="73,163 83,137 229,193 219,219"/>
+            </svg>
+          </div>
           <p class="eyebrow">KRISEVA AI Private Limited / Eureka 2026 submission</p>
           <h1 id="hero-title">One evidence substrate. Three high-stakes institutional decisions.</h1>
-          <p class="hero-summary">KRISEVA AI Private Limited builds evidence-first software for high-stakes institutional decisions. Founder-built, incorporated May 2026: roughly 200,000 lines of code (internal count, August 2026) and 5,826 automated tests collected across the two procurement repositories on 16 August 2026 (TAS 4,760, Evaluator 1,066, pytest collect, exit 0).</p>
+          <p class="hero-summary">KRISEVA AI Private Limited builds evidence-first software for high-stakes institutional decisions. Founder-built, incorporated May 2026: roughly 200,000 lines of code (internal count, August 2026)<sup class="footnote-ref"><a href="#fn-1" id="fnref-1">1</a></sup> and 5,826 automated tests collected across the two procurement repositories on 16 August 2026 (TAS 4,760, Evaluator 1,066, pytest collect, exit 0)<sup class="footnote-ref"><a href="#fn-2" id="fnref-2">2</a></sup>.</p>
           <p class="hero-summary">One substrate, five properties (source binding, preserved disagreement, explicit uncertainty states, named human accountability, tamper-evident records), runs under three applications: defence procurement bidding (TAS), tender evaluation committees (Evaluator), and fund compliance in GIFT IFSC (ATTEST, live and publicly documented today).</p>
           <a class="primary-action" href="#products-title">See the three products</a>
         </div>
@@ -42,7 +71,7 @@
         </aside>
       </section>
 
-      <section class="method-section" aria-labelledby="substrate-title">
+      <section class="method-section reveal-section" aria-labelledby="substrate-title">
         <div class="section-heading">
           <p class="eyebrow">The substrate / five properties</p>
           <h2 id="substrate-title">What every product is built on.</h2>
@@ -76,7 +105,7 @@
         </ol>
       </section>
 
-      <section class="artifacts-section" aria-labelledby="products-title">
+      <section class="artifacts-section reveal-section" aria-labelledby="products-title">
         <div class="section-heading">
           <p class="eyebrow">Three products, one substrate</p>
           <h2 id="products-title">What KRISEVA ships today.</h2>
@@ -109,10 +138,10 @@
         </div>
       </section>
 
-      <section class="evidence-section" aria-labelledby="artifacts-title">
+      <section class="evidence-section reveal-section" aria-labelledby="artifacts-title">
         <div class="section-heading">
           <p class="eyebrow">Submission index</p>
-          <h2 id="artifacts-title">Six artifacts behind this submission.</h2>
+          <h2 id="artifacts-title">Nine artifacts behind this submission.</h2>
         </div>
         <div class="artifact-grid">
           <article class="artifact-card active-artifact">
@@ -151,12 +180,38 @@
             <p class="artifact-description">The published ATTEST dossier: interactive prototype, demo video, deck, and 251 automated checks.</p>
             <a class="artifact-link" href="https://ayushtiwary-ops.github.io/kriseva-attest/" target="_blank" rel="noopener">Open the ATTEST dossier</a>
           </article>
+          <article class="artifact-card active-artifact">
+            <p class="artifact-status">ACTIVE / LOCAL</p>
+            <h3>Proof, visualized</h3>
+            <p class="artifact-description">Four infographics from verified numbers, and this site's own release gates.</p>
+            <a class="artifact-link" href="products/proof.html">View the proof visuals</a>
+          </article>
+          <article class="artifact-card active-artifact">
+            <p class="artifact-status status-interactive">INTERACTIVE</p>
+            <h3>Six-state evidence demo</h3>
+            <p class="artifact-description">Step through the evidence states yourself. No claim required.</p>
+            <a class="artifact-link" href="interactive/six-state-demo.html">Try the six-state evidence demo</a>
+          </article>
+          <article class="artifact-card active-artifact">
+            <p class="artifact-status status-interactive">INTERACTIVE</p>
+            <h3>Hash-chain demo</h3>
+            <p class="artifact-description">Edit a record and watch the chain react. No claim required.</p>
+            <span class="pending-control">Tamper demo: arriving in the next release</span>
+          </article>
         </div>
       </section>
 
-      <section class="boundary-section" aria-labelledby="hub-boundary-title">
+      <section class="thesis-section reveal-section" aria-labelledby="thesis-title">
+        <div class="section-heading">
+          <p class="eyebrow">06 / THE THESIS</p>
+          <h2 id="thesis-title">Why this matters for India.</h2>
+        </div>
+        <p class="thesis-copy">Defence procurement and regulated finance are where large public money moves. When those decisions are slow or unexplainable, the cost lands on the country's growth. KRISEVA's bet: give institutions decision infrastructure whose speed comes from automation and whose reliability comes from evidence, and the gains compound into national capacity. We state this as conviction and build toward it with the discipline this dossier demonstrates.</p>
+      </section>
+
+      <section class="boundary-section reveal-section" aria-labelledby="hub-boundary-title">
         <div class="section-heading compact-heading">
-          <p class="eyebrow">Operating boundary</p>
+          <p class="eyebrow">07 / Operating boundary</p>
           <h2 id="hub-boundary-title">What this hub is, and is not.</h2>
         </div>
         <div class="boundary-grid">
@@ -168,9 +223,121 @@
       </section>
     </main>
 
-    <footer>
-      <p>Ayush Tiwary, founder · KRISEVA AI Private Limited</p>
-      <p><a target="_blank" href="https://ayushtiwary-ops.github.io/kriseva-attest/" rel="noopener">ATTEST live dossier</a> · <a target="_blank" href="https://github.com/ayushtiwary-ops/kriseva-attest" rel="noopener">ATTEST repository</a></p>
+    <ol class="footnotes">
+      <li id="fn-1">Internal line count across the TAS and Evaluator repositories, August 2026. <a class="footnote-back" href="#fnref-1" aria-label="Back to reference 1">&#8617;</a></li>
+      <li id="fn-2">pytest --collect-only, exit code 0, both repositories, 16 August 2026. Method and growth timeline on the <a href="products/proof.html">proof page</a>. <a class="footnote-back" href="#fnref-2" aria-label="Back to reference 2">&#8617;</a></li>
+    </ol>
+
+    <footer class="hub-links" aria-label="Exhibit index">
+      <ol>
+        <li><a href="index.html" aria-current="page">Dossier</a></li>
+        <li><a href="products/tas.html">TAS</a></li>
+        <li><a href="products/tas-wireframes.html">TAS wireframes</a></li>
+        <li><a href="products/evaluator.html">Evaluator</a></li>
+        <li><a href="products/evaluator-wireframes.html">Evaluator wireframes</a></li>
+        <li><a href="products/attest.html">ATTEST</a></li>
+        <li><a href="products/proof.html">Proof visualized</a></li>
+        <li><a href="deck/">Company deck</a></li>
+        <li>Interactive demos: <a href="interactive/six-state-demo.html">Six-state evidence demo</a></li>
+      </ol>
     </footer>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function initHeroLogoDraw() {
+          var wrapper = document.querySelector('.hero-logo');
+          if (!wrapper) return;
+          var shapes = wrapper.querySelectorAll('.mono-shape');
+          if (prefersReducedMotion || !shapes.length) {
+            wrapper.classList.add('is-drawing');
+            return;
+          }
+          try {
+            var lengths = [];
+            for (var i = 0; i < shapes.length; i += 1) lengths.push(shapes[i].getTotalLength());
+            for (var j = 0; j < shapes.length; j += 1) {
+              var length = lengths[j];
+              shapes[j].style.strokeDasharray = String(length);
+              shapes[j].style.strokeDashoffset = String(length);
+            }
+            // Force layout once so the browser commits the "undrawn" state
+            // before the class below flips the CSS transition target.
+            void wrapper.offsetWidth;
+            window.requestAnimationFrame(function () {
+              wrapper.classList.add('is-drawing');
+            });
+          } catch (error) {
+            wrapper.classList.add('is-drawing');
+          }
+        }
+
+        function initSectionReveals() {
+          var sections = document.querySelectorAll('.reveal-section');
+          if (!sections.length) return;
+          if (!('IntersectionObserver' in window)) {
+            sections.forEach(function (section) { section.classList.add('is-visible'); });
+            return;
+          }
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            });
+          }, { threshold: 0.15 });
+          sections.forEach(function (section) { observer.observe(section); });
+        }
+
+        function initProgressRail() {
+          var links = Array.prototype.slice.call(document.querySelectorAll('.progress-rail a'));
+          if (!links.length || !('IntersectionObserver' in window)) return;
+          var targets = links.map(function (link) {
+            var id = link.getAttribute('href');
+            return id ? document.querySelector(id) : null;
+          });
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              var index = targets.indexOf(entry.target);
+              if (index === -1) return;
+              links.forEach(function (link) {
+                link.classList.remove('is-active');
+                link.removeAttribute('aria-current');
+              });
+              links[index].classList.add('is-active');
+              links[index].setAttribute('aria-current', 'true');
+            });
+          }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+          targets.forEach(function (target) { if (target) observer.observe(target); });
+        }
+
+        function initScrollProgress() {
+          var bar = document.querySelector('.scroll-progress');
+          if (!bar) return;
+          var ticking = false;
+          function update() {
+            var doc = document.documentElement;
+            var scrollable = doc.scrollHeight - doc.clientHeight;
+            bar.style.width = (scrollable > 0 ? (doc.scrollTop / scrollable) * 100 : 0) + '%';
+            ticking = false;
+          }
+          window.addEventListener('scroll', function () {
+            if (ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(update);
+          }, { passive: true });
+          update();
+        }
+
+        initHeroLogoDraw();
+        initSectionReveals();
+        initProgressRail();
+        initScrollProgress();
+      })();
+    </script>
   </body>
 </html>
